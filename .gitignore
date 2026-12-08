@@ -1,0 +1,11 @@
+# FICHIERS PRIVES : ne jamais publier sur GitHub (le dépôt est public)
+
+# Documents de travail (cahier des charges, synthèse, sauvegardes)
+docs/
+
+# Réglages de l'éditeur
+.vscode/
+
+# Documents officiels de l'épreuve (infos personnelles)
+*.xlsx
+*.docx
