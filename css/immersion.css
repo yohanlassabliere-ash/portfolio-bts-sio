@@ -358,6 +358,48 @@ body.immersif main a:focus-visible { outline: 3px solid #f0c060; outline-offset:
   .souffle { -webkit-mask-image: none; mask-image: none; }
 }
 
+/* ----- 8b. LE SOUFFLE EN FILAMENTS (js/souffle.js, prototype validé par Yohan, 2026-12-12) -----
+   Quand js/souffle.js tourne, il pose la classe "souffle-js" sur <html> et révèle LUI-MÊME
+   tous les textes (titres, puis chaque bloc à son entrée à l'écran). Les anciens effets CSS
+   ci-dessus (et le balayage .apparition de css/realisations.css) sont alors coupés, pour ne
+   pas jouer deux effets l'un sur l'autre. Sans JavaScript, ces règles ne s'appliquent pas. */
+html.souffle-js .souffle,
+html.souffle-js .souffle::after,
+html.souffle-js .apparition {
+  animation: none !important;
+  -webkit-mask-image: none;
+          mask-image: none;
+}
+html.souffle-js .souffle::after { display: none; }
+/* La toile où la poussière est dessinée : tout l'écran, sous le menu (55-60) et la porte (100) */
+.souffle-toile { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 50; pointer-events: none; }
+
+/* ----- 8c. TYPOGRAPHIE DES TITRES D'ÉTAPE (rendu validé dans le prototype) -----
+   l'heure en petites capitales espacées, le nom du lieu en italique, le grand titre à empattements. */
+body.immersif .heure {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.23em;
+  text-transform: uppercase;
+  color: #e8bc78;
+}
+body.immersif .heure__lieu {
+  margin-top: 0.55rem;
+  font: italic 400 clamp(1.15rem, 2.4vw, 1.6rem) / 1.3 Georgia, "Times New Roman", serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #ead4af;
+  opacity: 1;
+}
+body.page-domaine > header h1,
+.panorama h1,
+body.page-liste main > h1 {
+  margin: 0.5rem 0 0.4rem;
+  font: 400 clamp(2.3rem, 5.6vw, 4.6rem) / 1.04 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.035em;
+  color: #faecd3;
+}
+
 
 /* ===== 6. « CONTINUER LA TRAVERSÉE » : PRÉSENT SUR CHAQUE ÉTAPE ===== */
 /* Le site simule la traversée de la Douât : chaque catégorie est une étape, et ce lien
@@ -401,4 +443,67 @@ body.immersif main a:focus-visible { outline: 3px solid #f0c060; outline-offset:
   body.page-domaine.immersif {
     --fond-voile: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.62));
   }
+}
+
+
+/* ===== 9. ANIMATIONS D'AMBIANCE ET TRANSITIONS ENTRE LES HEURES (js/ambiance.js) ===== */
+/* 9a. Zones déformées : une copie du décor, au même cadrage et sous le même voile que body::before,
+   découpée par js/ambiance.js au contour de l'eau, du blé ou des flammes, puis déformée par un
+   filtre SVG (l'eau ondule, les épis plient, l'air tremble). Placée juste au-dessus du décor. */
+.ambiance-zone {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    var(--fond-voile, linear-gradient(transparent, transparent)),
+    var(--fond-image) var(--fond-cadrage, center) / cover no-repeat;
+}
+.ambiance-filtres { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* 9b. Lumières et particules : toile plein écran, au-dessus du décor, SOUS les textes */
+.ambiance-toile {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 9c. Transitions entre les heures (clic sur « Continuer la traversée », 2 à 3 s au total) :
+   l'interface s'efface, un voile couvre l'écran (1,3 s), la page suivante se dévoile (1,4 s).
+   Le voile change selon le passage : ténèbres, tempête de sable, ou lumière dorée du jugement. */
+html.traversee-en-cours main,
+html.traversee-en-cours footer,
+html.traversee-en-cours body > header {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.traversee-voile {
+  position: fixed;
+  inset: 0;
+  z-index: 90;                 /* au-dessus du menu, sous la porte de l'accueil (100) */
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease, transform 1.4s ease;
+}
+.traversee-voile.est-plein { opacity: 1; }
+.traversee-voile--tenebres { background: radial-gradient(ellipse at 50% 60%, #120d09 0%, #050403 70%); }
+.traversee-voile--sable {
+  background:
+    radial-gradient(ellipse 60% 40% at 30% 60%, rgba(214, 160, 98, 0.9), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 75% 40%, rgba(170, 112, 62, 0.95), transparent 70%),
+    linear-gradient(100deg, #6b4524, #b07a44 45%, #5a3a1e);
+  transform: translateX(-8%) scale(1.15);
+}
+.traversee-voile--sable.est-plein { transform: translateX(0) scale(1.15); }
+.traversee-voile--or {
+  background: radial-gradient(ellipse at 50% 45%, #fff3d0 0%, #f0c060 35%, #8a5a20 75%, #2a1a08 100%);
+}
+
+/* Mouvement réduit : ni voile ni effacement (navigation directe), ni animation d'ambiance */
+@media (prefers-reduced-motion: reduce) {
+  .traversee-voile, .ambiance-zone, .ambiance-toile { display: none; }
+  html.traversee-en-cours main, html.traversee-en-cours footer, html.traversee-en-cours body > header { opacity: 1; }
 }

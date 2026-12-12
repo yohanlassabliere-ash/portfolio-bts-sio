@@ -1,0 +1,394 @@
+/* ================================================================
+   FICHIER : js/ambiance.js
+   RÔLE    : les ANIMATIONS D'AMBIANCE de chaque heure, et les TRANSITIONS entre les heures.
+   AUTEUR  : Yohan Lassablière (code intégré avec Claude, 2026-12-12)
+   CADRAGE : animations validées par Yohan (LIAISON, sections « Animation de la première heure »,
+             « quatrième », « onzième », « douzième », « Transitions immersives » et section 39).
+   LIÉ À   : css/immersion.css, section 9 (calques d'animation) ; chargé (defer) sur les pages
+             I (accueil), IV (Veille), XI (Compétences), XII (Contact). VII (Apophis) : à part.
+
+   PRINCIPE : AUCUNE IMAGE NOUVELLE N'EST CRÉÉE. On anime l'illustration validée elle-même :
+     a. des DÉFORMATIONS douces de zones précises de l'image (filtres SVG feTurbulence +
+        feDisplacementMap) : l'eau ondule, le blé et les roseaux plient sous la brise, l'air
+        tremble au-dessus des flammes. Chaque zone est une copie du décor, au même cadrage,
+        découpée (clip-path) au contour de l'eau, du blé ou de la flamme ;
+     b. des LUMIÈRES qui respirent sur les sources de l'image (soleil, flammes, cœur, plume) ;
+     c. des PARTICULES dessinées par le code : poussière, braises, grains de sable, éclats
+        dorés sur l'eau, poussière dans les faisceaux de lumière.
+   La barque reste sur place pendant la lecture (règle validée) : le décor ne bouge pas en bloc.
+
+   COORDONNÉES : toutes les positions sont données dans l'image d'origine (1672 × 941 px),
+   comme dans les calques de Work. Le script les convertit selon le cadrage « cover » de l'écran.
+   Pour régler une zone : modifier ses points dans SCENES ci-dessous.
+
+   ACCESSIBILITÉ : rien ne se lance en mouvement réduit ; tout est décoratif (aria-hidden,
+   aucun clic capté) ; les animations s'arrêtent quand l'onglet est caché.
+   ================================================================ */
+
+(function () {
+  "use strict";
+
+  var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var IMG_L = 1672, IMG_H = 941;     /* taille de toutes les illustrations */
+
+  /* ================================================================
+     1. LES SCÈNES : ce qui s'anime dans chaque heure
+        zones   : déformations de l'image (type "eau", "vent" ou "chaleur", contour en points)
+        lueurs  : lumières qui respirent (x, y, rayon, couleur, période en secondes)
+        sources : particules (type, zone ou point d'émission, nombre)
+     ================================================================ */
+  var SCENES = {
+    /* I — L'entrée dans la nuit : ondulations et reflets, halo du soleil couchant, brume et poussière */
+    "fond-barque": {
+      zones: [
+        { type: "eau", points: [[470, 478], [1365, 478], [1365, 690], [1110, 715], [1085, 800], [720, 805], [520, 700], [470, 560]] }
+      ],
+      lueurs: [
+        { x: 928, y: 446, r: 120, couleur: "255,150,70", force: 0.32, periode: 9 },
+        { x: 928, y: 560, r: 70, couleur: "255,140,60", force: 0.18, periode: 7 }
+      ],
+      sources: [
+        { type: "eclats", zone: [880, 485, 980, 760], nombre: 46 },          /* reflets du soleil sur l'eau */
+        { type: "poussiere", zone: [340, 300, 1400, 720], nombre: 60, couleur: "236,173,110" },
+        { type: "brume", zone: [380, 430, 1420, 520], nombre: 14 }
+      ]
+    },
+    /* IV — Ro-Sétaou : flammes irrégulières, distorsions thermiques, braises, volutes de sable au sol */
+    "fond-sokar": {
+      zones: [
+        { type: "chaleur", points: [[620, 470], [790, 470], [800, 585], [630, 590]] },
+        { type: "chaleur", points: [[925, 380], [995, 380], [995, 450], [925, 450]] },
+        { type: "chaleur", points: [[1150, 380], [1225, 380], [1225, 450], [1150, 450]] }
+      ],
+      lueurs: [
+        { x: 700, y: 545, r: 110, couleur: "255,140,40", force: 0.38, periode: 1.7, vacille: true },
+        { x: 958, y: 432, r: 55, couleur: "255,150,50", force: 0.34, periode: 1.3, vacille: true },
+        { x: 1188, y: 432, r: 55, couleur: "255,150,50", force: 0.34, periode: 1.5, vacille: true },
+        { x: 1336, y: 218, r: 40, couleur: "255,150,50", force: 0.28, periode: 1.9, vacille: true }
+      ],
+      sources: [
+        { type: "braises", points: [[720, 545], [958, 430], [1188, 430], [1336, 218], [745, 185], [1050, 228]], nombre: 70 },
+        { type: "sable", zone: [520, 600, 1150, 860], nombre: 34 },
+        { type: "poussiere", zone: [900, 520, 1160, 610], nombre: 40, couleur: "198,139,85" }
+      ]
+    },
+    /* XI — La pesée du cœur : pulsation rouge du cœur, rayonnement doré de la plume, poussière dans les faisceaux */
+    "fond-pesee": {
+      zones: [],
+      lueurs: [
+        { x: 958, y: 486, r: 42, couleur: "255,60,40", force: 0.55, periode: 1.1, battement: true },
+        { x: 1218, y: 488, r: 70, couleur: "255,215,140", force: 0.42, periode: 5 },
+        { x: 1185, y: 120, r: 230, couleur: "255,190,110", force: 0.16, periode: 11 }
+      ],
+      sources: [
+        { type: "faisceau", zone: [1040, 0, 1340, 420], nombre: 90 },
+        { type: "poussiere", zone: [560, 380, 1320, 640], nombre: 50, couleur: "255,215,145" }
+      ]
+    },
+    /* XII — Les champs de roseaux : roseaux et blé sous la brise, reflets dorés, soleil, pulsations de Khépri */
+    "fond-roseaux": {
+      zones: [
+        { type: "eau", points: [[880, 495], [990, 495], [1075, 585], [1205, 640], [1240, 822], [760, 822], [715, 705], [800, 600], [860, 535]] },
+        { type: "vent", points: [[1005, 498], [1470, 478], [1470, 655], [1210, 650], [1060, 605]] },
+        { type: "vent", points: [[560, 470], [860, 470], [840, 530], [700, 560], [575, 640]] }
+      ],
+      lueurs: [
+        { x: 928, y: 420, r: 150, couleur: "255,175,80", force: 0.34, periode: 10 },
+        { x: 96, y: 294, r: 75, couleur: "255,190,90", force: 0.36, periode: 4.5 }
+      ],
+      sources: [
+        { type: "eclats", zone: [880, 500, 990, 800], nombre: 50 },
+        { type: "poussiere", zone: [600, 300, 1450, 700], nombre: 70, couleur: "255,225,163" }
+      ]
+    }
+  };
+
+  var nomScene = Object.keys(SCENES).filter(function (c) { return document.body.classList.contains(c); })[0];
+
+  /* ================================================================
+     2. LA TRANSITION D'ARRIVÉE (fin de la transition commencée sur la page précédente)
+     ================================================================ */
+  var CLE_TRANSITION = "douat-transition";
+  var arrivee = null;
+  try { arrivee = window.sessionStorage.getItem(CLE_TRANSITION); window.sessionStorage.removeItem(CLE_TRANSITION); } catch (e) { /* ignoré */ }
+  if (arrivee && !reduit) {
+    var voileArrivee = document.createElement("div");
+    voileArrivee.className = "traversee-voile traversee-voile--" + arrivee + " est-plein";
+    voileArrivee.setAttribute("aria-hidden", "true");
+    document.body.appendChild(voileArrivee);
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      voileArrivee.classList.remove("est-plein");   /* la nouvelle heure se dévoile (css section 9) */
+      setTimeout(function () { voileArrivee.remove(); }, 1600);
+    }); });
+  }
+
+  /* ================================================================
+     3. LA TRANSITION DE DÉPART, au clic sur « Continuer la traversée » (et « Achever » en XII)
+        Le menu reste une navigation directe, sans transition (règle validée).
+        Le voile dépend de la destination : I→IV ténèbres, IV→VII tempête de sable,
+        VII→XI voile de ténèbres, XI→XII lumière dorée du jugement.
+     ================================================================ */
+  var TYPES = { "veille.html": "tenebres", "realisations.html": "sable", "competences.html": "tenebres", "contact.html": "or" };
+  document.addEventListener("click", function (e) {
+    var lien = e.target.closest && e.target.closest("a.traversee__lien--suite");
+    if (!lien || reduit || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) { return; }
+    var cible = (lien.getAttribute("href") || "").split("#")[0];
+    var type = TYPES[cible];
+    if (!type) { return; }
+    e.preventDefault();
+    try { window.sessionStorage.setItem(CLE_TRANSITION, type); } catch (err) { /* ignoré */ }
+    document.documentElement.classList.add("traversee-en-cours");   /* l'interface s'efface (css section 9) */
+    var voile = document.createElement("div");
+    voile.className = "traversee-voile traversee-voile--" + type;
+    voile.setAttribute("aria-hidden", "true");
+    document.body.appendChild(voile);
+    requestAnimationFrame(function () { voile.classList.add("est-plein"); });
+    setTimeout(function () { window.location.href = lien.href; }, 1300);
+  });
+  /* Retour arrière du navigateur : la page revient du cache, on retire l'état de départ */
+  window.addEventListener("pageshow", function (ev) {
+    if (!ev.persisted) { return; }
+    document.documentElement.classList.remove("traversee-en-cours");
+    Array.prototype.forEach.call(document.querySelectorAll(".traversee-voile"), function (v) { v.remove(); });
+  });
+
+  if (reduit || !nomScene) { return; }
+  var scene = SCENES[nomScene];
+
+  /* ================================================================
+     4. LE CADRAGE « COVER » : image (1672 × 941) → écran
+     ================================================================ */
+  var echelle = 1, decalX = 0, decalY = 0, vw = 0, vh = 0;
+  function cadrer() {
+    vw = window.innerWidth; vh = window.innerHeight;
+    echelle = Math.max(vw / IMG_L, vh / IMG_H);
+    decalX = (vw - IMG_L * echelle) / 2;
+    decalY = (vh - IMG_H * echelle) / 2;
+  }
+  function ecranX(x) { return decalX + x * echelle; }
+  function ecranY(y) { return decalY + y * echelle; }
+  cadrer();
+
+  /* ================================================================
+     5. LES DÉFORMATIONS (eau, vent, chaleur) : filtres SVG sur une copie découpée du décor
+     ================================================================ */
+  var NS = "http://www.w3.org/2000/svg";
+  var svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("class", "ambiance-filtres");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("width", "0"); svg.setAttribute("height", "0");
+  /* Réglages par type : fréquence du bruit (x y), amplitude en px, et animation lente de la fréquence */
+  var FILTRES = {
+    eau:     { freq: ["0.006 0.055", "0.0075 0.068", "0.006 0.055"], echelle: 7,  duree: "9s",  octaves: 2 },
+    vent:    { freq: ["0.018 0.004", "0.024 0.006", "0.018 0.004"], echelle: 6,  duree: "6s",  octaves: 1, horizontal: true },
+    chaleur: { freq: ["0.03 0.09",   "0.036 0.12",  "0.03 0.09"],   echelle: 4,  duree: "1.6s", octaves: 2 }
+  };
+  var defs = document.createElementNS(NS, "defs");
+  Object.keys(FILTRES).forEach(function (nom) {
+    var F = FILTRES[nom];
+    var f = document.createElementNS(NS, "filter");
+    f.setAttribute("id", "ambiance-" + nom);
+    f.setAttribute("x", "0"); f.setAttribute("y", "0"); f.setAttribute("width", "100%"); f.setAttribute("height", "100%");
+    var turb = document.createElementNS(NS, "feTurbulence");
+    turb.setAttribute("type", "fractalNoise");
+    turb.setAttribute("baseFrequency", F.freq[0]);
+    turb.setAttribute("numOctaves", String(F.octaves));
+    turb.setAttribute("seed", nom === "eau" ? "3" : nom === "vent" ? "8" : "5");
+    turb.setAttribute("result", "bruit");
+    var anim = document.createElementNS(NS, "animate");   /* le bruit évolue lentement : l'eau « vit » */
+    anim.setAttribute("attributeName", "baseFrequency");
+    anim.setAttribute("values", F.freq.join(";"));
+    anim.setAttribute("dur", F.duree);
+    anim.setAttribute("repeatCount", "indefinite");
+    turb.appendChild(anim);
+    f.appendChild(turb);
+    var entree = "bruit";
+    if (F.horizontal) {   /* vent : le canal vertical est neutralisé, la déformation est seulement horizontale */
+      var cm = document.createElementNS(NS, "feColorMatrix");
+      cm.setAttribute("in", "bruit");
+      cm.setAttribute("type", "matrix");
+      cm.setAttribute("values", "1 0 0 0 0  0 0 0 0 0.5  0 0 0 0 0  0 0 0 1 0");
+      cm.setAttribute("result", "bruitH");
+      f.appendChild(cm);
+      entree = "bruitH";
+    }
+    var dep = document.createElementNS(NS, "feDisplacementMap");
+    dep.setAttribute("in", "SourceGraphic");
+    dep.setAttribute("in2", entree);
+    dep.setAttribute("scale", String(F.echelle));
+    dep.setAttribute("xChannelSelector", "R");
+    dep.setAttribute("yChannelSelector", "G");
+    f.appendChild(dep);
+    defs.appendChild(f);
+  });
+  svg.appendChild(defs);
+  document.body.appendChild(svg);
+
+  var calquesZones = scene.zones.map(function (z) {
+    var d = document.createElement("div");
+    d.className = "ambiance-zone ambiance-zone--" + z.type;
+    d.setAttribute("aria-hidden", "true");
+    d.style.filter = "url(#ambiance-" + z.type + ")";
+    document.body.appendChild(d);
+    return { el: d, zone: z };
+  });
+  function decouperZones() {
+    var amplitude = 10;   /* marge pour que la déformation ne laisse pas de bord vide */
+    calquesZones.forEach(function (c) {
+      var pts = c.zone.points.map(function (p) { return ecranX(p[0]).toFixed(1) + "px " + ecranY(p[1]).toFixed(1) + "px"; });
+      c.el.style.clipPath = "polygon(" + pts.join(",") + ")";
+      c.el.style.webkitClipPath = c.el.style.clipPath;
+      c.el.style.setProperty("--ambiance-marge", amplitude + "px");
+    });
+  }
+  decouperZones();
+
+  /* ================================================================
+     6. LUMIÈRES ET PARTICULES : une toile fixe, derrière le texte
+     ================================================================ */
+  var toile = document.createElement("canvas");
+  toile.className = "ambiance-toile";
+  toile.setAttribute("aria-hidden", "true");
+  document.body.appendChild(toile);
+  var ctx = toile.getContext("2d");
+  var dpr = 1;
+  function dimensionner() {
+    cadrer();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    toile.width = Math.round(vw * dpr); toile.height = Math.round(vh * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    decouperZones();
+  }
+  dimensionner();
+  window.addEventListener("resize", dimensionner);
+
+  function hasard(a, b) { return a + Math.random() * (b - a); }
+
+  /* Création d'une particule selon son type (positions dans l'image d'origine) */
+  function naitre(src, p, auDemarrage) {
+    var z = src.zone, pt;
+    p.type = src.type; p.age = 0;
+    switch (src.type) {
+      case "poussiere":   /* grain qui dérive lentement, monte et redescend */
+        p.x = hasard(z[0], z[2]); p.y = hasard(z[1], z[3]);
+        p.vx = hasard(2, 7); p.vy = hasard(-2.5, 1.5); p.r = hasard(0.6, 1.7);
+        p.vie = hasard(7, 14); p.alpha = hasard(0.35, 0.75); p.couleur = src.couleur; break;
+      case "eclats":      /* reflet qui scintille sur l'eau, sur la colonne du soleil */
+        var t = Math.random();
+        p.y = z[1] + (z[3] - z[1]) * t;
+        p.x = (z[0] + z[2]) / 2 + hasard(-1, 1) * (z[2] - z[0]) / 2 * (0.4 + t);
+        p.vx = hasard(-1.5, 1.5); p.vy = 0; p.r = hasard(0.8, 2.2) * (0.6 + t * 0.6);
+        p.vie = hasard(0.8, 2.4); p.alpha = hasard(0.5, 1); p.couleur = "255,215,150"; break;
+      case "brume":       /* nappe de brume très douce, glisse au ras de l'eau */
+        p.x = hasard(z[0], z[2]); p.y = hasard(z[1], z[3]);
+        p.vx = hasard(3, 8); p.vy = 0; p.r = hasard(60, 130);
+        p.vie = hasard(14, 24); p.alpha = hasard(0.05, 0.1); p.couleur = "210,170,140"; break;
+      case "braises":     /* braise qui monte d'une flamme en vacillant */
+        pt = src.points[Math.floor(Math.random() * src.points.length)];
+        p.x = pt[0] + hasard(-14, 14); p.y = pt[1] + hasard(-6, 6);
+        p.vx = hasard(-6, 10); p.vy = hasard(-38, -16); p.r = hasard(0.8, 2);
+        p.vie = hasard(1.4, 3.4); p.alpha = hasard(0.6, 1); p.couleur = Math.random() < 0.5 ? "255,170,70" : "255,110,40"; break;
+      case "sable":       /* volute de sable : traînée allongée qui file au ras du sol */
+        p.x = hasard(z[0], z[2]); p.y = hasard(z[1], z[3]);
+        p.vx = hasard(14, 30); p.vy = hasard(-3, 1); p.r = hasard(18, 46);
+        p.vie = hasard(3, 6); p.alpha = hasard(0.08, 0.16); p.couleur = "205,150,95"; break;
+      case "faisceau":    /* poussière dorée qui flotte dans le rayon de lumière */
+        p.y = hasard(z[1], z[3]);
+        var largeurRayon = 60 + (p.y - z[1]) * 0.55;
+        p.x = z[0] + (z[2] - z[0]) * 0.55 - (p.y - z[1]) * 0.35 + hasard(-1, 1) * largeurRayon / 2;
+        p.vx = hasard(-2, 2); p.vy = hasard(1, 4); p.r = hasard(0.6, 1.6);
+        p.vie = hasard(6, 12); p.alpha = hasard(0.4, 0.9); p.couleur = "255,222,160"; break;
+    }
+    if (auDemarrage) { p.age = Math.random() * p.vie; }   /* pas d'« éclosion » simultanée au chargement */
+    return p;
+  }
+
+  var particules = [];
+  scene.sources.forEach(function (src) {
+    var n = vw < 700 ? Math.ceil(src.nombre * 0.6) : src.nombre;   /* moins de particules sur téléphone */
+    for (var i = 0; i < n; i++) { particules.push({ src: src, p: naitre(src, {}, true) }); }
+  });
+
+  /* Halo doux, pré-dessiné une fois (plus rapide que de recréer un dégradé à chaque image) */
+  var halo = (function () {
+    var c = document.createElement("canvas"); c.width = c.height = 64;
+    var b = c.getContext("2d"), g = b.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.4, "rgba(255,255,255,.45)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    b.fillStyle = g; b.fillRect(0, 0, 64, 64); return c;
+  })();
+
+  var precedent = null, enPause = false;
+  document.addEventListener("visibilitychange", function () {
+    enPause = document.hidden;
+    if (!enPause) { precedent = null; requestAnimationFrame(image); }
+  });
+
+  function image(maintenant) {
+    if (enPause) { return; }
+    var dt = precedent === null ? 0.016 : Math.min((maintenant - precedent) / 1000, 0.05);
+    precedent = maintenant;
+    var t = maintenant / 1000;
+    ctx.clearRect(0, 0, vw, vh);
+
+    /* b. Les lumières qui respirent (mode « lighter » : elles éclairent sans masquer) */
+    ctx.globalCompositeOperation = "lighter";
+    scene.lueurs.forEach(function (L, i) {
+      var phase = (t / L.periode + i * 0.37) * Math.PI * 2;
+      var niveau;
+      if (L.battement) {          /* cœur : deux battements rapprochés, puis repos */
+        var c = (t / L.periode) % 1;
+        niveau = Math.max(Math.exp(-Math.pow((c - 0.12) / 0.05, 2)), 0.7 * Math.exp(-Math.pow((c - 0.32) / 0.06, 2)));
+        niveau = 0.25 + 0.75 * niveau;
+      } else if (L.vacille) {     /* flamme : vacillement irrégulier */
+        niveau = 0.62 + 0.22 * Math.sin(phase) + 0.12 * Math.sin(phase * 2.7 + 1.3) + 0.06 * Math.sin(phase * 6.1);
+      } else {                    /* respiration lente */
+        niveau = 0.6 + 0.4 * Math.sin(phase);
+      }
+      var r = L.r * echelle * (L.vacille ? 1 + 0.05 * Math.sin(phase * 3.3) : 1);
+      ctx.globalAlpha = Math.max(0, L.force * niveau);
+      ctx.drawImage(tinte(L.couleur), ecranX(L.x) - r, ecranY(L.y) - r, r * 2, r * 2);
+    });
+
+    /* c. Les particules */
+    for (var i = 0; i < particules.length; i++) {
+      var q = particules[i], p = q.p;
+      p.age += dt;
+      if (p.age >= p.vie) { naitre(q.src, p, false); }
+      var k = p.age / p.vie;
+      var fondu = Math.min(k * 5, 1) * Math.min((1 - k) * 4, 1);    /* apparaît puis s'éteint en douceur */
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      var ox = 0, oy = 0, a = p.alpha * fondu;
+      if (p.type === "poussiere" || p.type === "faisceau") { ox = Math.sin(t * 0.7 + i) * 3; oy = Math.cos(t * 0.5 + i * 1.3) * 2; }
+      if (p.type === "braises") { ox = Math.sin(t * 5 + i) * 2.5; p.vy *= 0.995; }
+      if (p.type === "eclats") { a *= 0.5 + 0.5 * Math.sin(t * 9 + i * 2.1); }
+      var x = ecranX(p.x) + ox, y = ecranY(p.y) + oy, r = p.r * Math.max(echelle, 0.6);
+      ctx.globalAlpha = Math.max(0, a);
+      if (p.type === "brume" || p.type === "sable") {
+        ctx.globalCompositeOperation = "source-over";
+        var w = r * (p.type === "sable" ? 3.2 : 2.6), h = r * (p.type === "sable" ? 0.35 : 0.5);
+        ctx.drawImage(tinte(p.couleur), x - w, y - h, w * 2, h * 2);
+        ctx.globalCompositeOperation = "lighter";
+      } else {
+        ctx.drawImage(tinte(p.couleur), x - r * 2, y - r * 2, r * 4, r * 4);
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+    requestAnimationFrame(image);
+  }
+
+  /* Un halo par couleur, mis en cache */
+  var cacheTeintes = {};
+  function tinte(couleur) {
+    if (cacheTeintes[couleur]) { return cacheTeintes[couleur]; }
+    var c = document.createElement("canvas"); c.width = c.height = 64;
+    var b = c.getContext("2d");
+    b.drawImage(halo, 0, 0);
+    b.globalCompositeOperation = "source-in";
+    b.fillStyle = "rgb(" + couleur + ")"; b.fillRect(0, 0, 64, 64);
+    cacheTeintes[couleur] = c;
+    return c;
+  }
+
+  requestAnimationFrame(image);
+})();

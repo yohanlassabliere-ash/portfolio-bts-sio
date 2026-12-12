@@ -845,3 +845,17 @@ Pour les trois projets complémentaires, aucun intitulé du référentiel n'est 
 
 → Pour Work : fournir les blessures glpi, stay-shift et ashn, avec leur placement, ou décider avec Yohan des réalisations qui comptent.
 → Pour Yohan : valider la sélection et les textes ; fournir les liens AshN et, si possible, des captures GLPI publiables.
+
+## 48. Animations des heures et souffle en filaments intégrés — Claude Code, 12 décembre 2026
+
+**Ambiances (I, IV, XI, XII)** — `js/ambiance.js` anime l'illustration validée elle-même, sans nouvelle image ni déplacement du décor en bloc : déformation de zones précises par filtres SVG (eau en I et XII ; blé et roseaux en XII ; air chaud des flammes en IV), lumières qui respirent sur les sources (soleil, flammes, cœur qui bat, plume, Khépri), particules dessinées par le code (reflets, poussière, brume, braises, volutes de sable, poussière du faisceau en XI). Les calques SVG de Work restent en place par-dessous. Les zones sont réglées dans le repère 1672 × 941, dans l'objet `SCENES` du script.
+
+**Transitions** — Au clic sur « Continuer la traversée » : l'interface s'efface, un voile couvre l'écran (ténèbres I→IV et VII→XI, tempête de sable IV→VII, lumière dorée XI→XII), puis la page suivante se dévoile ; 2,7 s au total. Le menu reste une navigation directe. La barque ne bouge pas pendant la lecture.
+
+**Souffle de sable** — `js/souffle.js` reprend à l'identique l'algorithme du prototype validé (`apercu-poussiere-douat-filaments.html`) : titres de l'étape révélés ensemble (après la lumière de la porte sur l'accueil), puis chaque bloc de texte révélé un par un à son entrée à l'écran. Typographie des titres alignée sur le prototype.
+
+**Accessibilité** — Rien ne bouge en mouvement réduit ; sans JavaScript, tout reste visible ; un lien caché qui reçoit le focus apparaît aussitôt ; à l'impression, tout le texte est montré.
+
+**Pour Work** — Si des détourages arrivent (barque, babouins, roseaux au premier plan, plateaux de la balance), ils pourront remplacer ou compléter les zones déformées. VII reste en attente de la finalisation d'Apophis.
+
+→ Pour Yohan : vérifier le rendu sur ordinateur et téléphone avant publication. → Pour Work : régler les zones si un contour ne tombe pas juste.
