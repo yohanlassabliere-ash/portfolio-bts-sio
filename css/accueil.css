@@ -12,6 +12,7 @@
      5. Textes de la porte, curseur et focus (plus de bouton)
      6. Les étapes de l'animation (pilotées par js/accueil.js)
      7. Mouvement réduit
+     8. Le contenu de l'accueil, posé sur le paysage (décor fixe : css/immersion.css)
    ================================================================ */
 
 
@@ -44,7 +45,10 @@
 .panorama {
   min-height: 100vh;          /* repli pour les vieux navigateurs */
   min-height: 100svh;         /* un écran entier, même avec la barre du téléphone */
-  background: var(--panorama-fond);
+  /* Le paysage lui-même est le décor FIXE de toute la page (css/immersion.css, .fond-barque).
+     Ici, on ne pose qu'un voile en bas pour lire les deux lignes : la barque reste visible
+     et le reste de l'accueil défile ensuite sur ce même paysage, sans rupture. */
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15) 0%, transparent 35%, rgba(0, 0, 0, 0.75) 100%);
   color: var(--texte-clair);
   display: flex;
   flex-direction: column;
@@ -216,6 +220,23 @@ body.intro-ouverte { overflow: hidden; }
    classe .intro-vue sur <html> AVANT l'affichage. Pas de porte, lignes déjà visibles. */
 .js.intro-vue .porte { display: none; }
 .js.intro-vue .panorama__ligne { opacity: 1; transition: none; }
+
+
+/* ===== 8. LE CONTENU DE L'ACCUEIL, POSÉ SUR LE PAYSAGE ===== */
+/* À propos, passions, objectifs… défilent par-dessus la barque (décor fixe).
+   Le voile est LOCALISÉ : un dégradé sombre à gauche, sous les textes seulement,
+   qui s'efface vers la droite. Pas de panneau opaque, pas de fond blanc ni marron. */
+body.immersif main {
+  max-width: 40rem;
+  margin: 0;
+  padding: 4rem clamp(1rem, 6vw, 6rem) 5rem;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.5) 60%, transparent 100%);
+}
+body.immersif main section { margin: 0 0 2.5rem; }
+body.immersif main h2 { color: var(--or); font-weight: 600; }
+body.immersif main img { max-width: 100%; height: auto; }
+body.immersif main a:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+body.immersif footer { padding: 1rem clamp(1rem, 6vw, 6rem); font-size: 0.9rem; opacity: 0.85; }
 
 
 /* ===== 7. MOUVEMENT RÉDUIT ===== */

@@ -344,3 +344,23 @@ Cette décision prévaut sur les liens et ordres indiqués aux sections 13 à 16
 Yohan indique que Claude a réalisé les corrections de fond immersif ; les animations restent à faire et le rendu n'a pas été vérifié directement par ChatGPT. Le bouton « Poursuivre la traversée » est présent dans les fiches de réalisation mais absent de la page qui regroupe les réalisations. Correction demandée : ajouter le bouton sur realisations.html après la liste, vers Compétences (Pesée du cœur), ou vers Cybersécurité uniquement si cette étape est effectivement prête. Ne pas supprimer automatiquement les boutons des fiches ; conserver le retour à la liste et éviter toute navigation forcée.
 
 Priorité immédiate : clôturer Accueil / À propos. Vérifier l'intégration complète des textes et rubriques validés en section 16, avec le fond immersif de la section 19. Ne pas réécrire le contenu sans accord. Le bouton final doit mener à veille.html (Bibliothèque de Thot), conformément à la section 17. Les animations définitives seront traitées séparément. Ensuite seulement, passer au contenu de Veille ; illustration générée, contenu de veille non encore cadré. Aucun code modifié par ChatGPT dans ce commit.
+
+## 21. Intégration Claude Code : décor plein écran (application de la section 19) — 12 décembre 2026
+
+Publié avec l'accord de Yohan. Aucun bandeau ne subsiste sur le site.
+
+| Élément | Ce qui est fait | Où |
+|---|---|---|
+| Principe | Nouvelle feuille partagée. Le décor du domaine est un calque fixe (`body::before`, `position: fixed`) qui couvre tout l'écran : le texte défile par-dessus et le paysage reste en place. Une page immersive porte `immersif` et une classe d'illustration sur `<body>`. | `css/immersion.css` |
+| Illustrations | Copies WebP allégées, les originaux PNG restant à la racine du dossier local, non publiés. Sokar : 222 Ko au lieu de 2,4 Mo. Thot : 286 Ko au lieu de 2,6 Mo. | `assets/visuels/domaine-sokar.webp`, `assets/visuels/bibliotheque-thot.webp` |
+| Accueil | La barque est le décor fixe de toute la page. Le panorama est transparent, avec un voile en bas pour les deux lignes. À propos, passions et la suite défilent sur ce même paysage, avec un voile en dégradé localisé sous les textes à gauche. Il n'y a plus de fond blanc. | `index.html` (`immersif fond-barque`), `css/accueil.css` section 8 |
+| Veille | La Bibliothèque de Thot occupe tout l'écran. Le menu latéral remplace l'ancienne liste de liens. Le titre et le tableau sont posés sur le décor, avec des filets d'or et sans cases opaques. | `veille.html` (`page-domaine immersif fond-thot`) |
+| Mes réalisations | Le domaine de Sokar occupe tout l'écran. Les textes sont en colonne à gauche, sous un voile dégradé, et la barque, Seth et le domaine restent visibles à droite. Le survol est une lueur dorée transparente. | `realisations.html` (`page-liste immersif fond-sokar`), `css/realisations.css` section 4 |
+| Fiches | Sokar en fond, avec un voile plus dense pour la lecture longue (74 à 80 %), l'image restant perceptible. | les deux fiches (`page-fiche immersif fond-sokar`) |
+| Section 17 | L'ordre du menu devient Accueil, Veille, Réalisations, Compétences, Contact. « Continuer la traversée » des fiches mène aux Compétences, l'étape Cybersécurité n'existant pas encore. | menus des pages, bas des fiches |
+
+**Pas encore fait ou à vérifier :**
+- **Compétences et Contact** n'ont ni illustration (Pesée du cœur, Champs de roseaux), ni style, ni menu latéral.
+- **Le bouton « Continuer la traversée »** n'existe pas encore sur l'accueil et sur la Veille. Il viendra avec le brief éditorial de l'accueil, section 16.
+- **L'animation de transition** entre domaines (section 18) n'est pas faite.
+- **Les tests** : le site n'a pas été vu dans un navigateur, faute de serveur local autorisé. Il faut vérifier le contraste, le cadrage sur mobile et le défilement sur iPhone.

@@ -1,0 +1,125 @@
+/* ================================================================
+   FICHIER : css/immersion.css
+   RÔLE    : le DÉCOR PLEIN ÉCRAN de chaque domaine, derrière le contenu
+   AUTEUR  : Yohan Lassablière (code intégré avec Claude, 2026-12-12)
+   LIÉ À   : index.html, realisations.html, les deux fiches de réalisation
+             (et plus tard Veille, Compétences, Contact, Cybersécurité)
+
+   RÈGLE DE DIRECTION ARTISTIQUE (LIAISON, section 19) :
+     l'illustration n'est JAMAIS un bandeau. Elle couvre tout l'écran et reste
+     visible pendant la lecture ; les textes sont posés directement dessus.
+     Pas de grand panneau opaque, pas d'image suivie d'un fond marron.
+     La lisibilité vient d'un voile léger et d'une ombre sous les lettres.
+
+   COMMENT ÇA MARCHE
+     Une page immersive porte deux classes sur <body> :
+       - "immersif"             → active le décor plein écran ;
+       - "fond-barque", "fond-sokar"… → choisit l'illustration du domaine.
+     Le décor est un pseudo-élément body::before, FIXÉ à l'écran (position: fixed) :
+     quand on fait défiler la page, le texte glisse et le paysage reste en place,
+     comme si l'on restait dans la barque. (On n'utilise pas "background-attachment:
+     fixed", qui ne fonctionne pas sur iPhone.)
+
+   PLAN DU FICHIER
+     1. Les illustrations de chaque domaine
+     2. Le décor plein écran (body::before)
+     3. Le texte posé sur le décor
+     4. Les voiles de lecture, page par page
+     4b. Disposition des pages de domaine (Veille…) et tableaux sur le décor
+     5. Téléphone
+   ================================================================ */
+
+
+/* ===== 1. LES ILLUSTRATIONS DE CHAQUE DOMAINE ===== */
+/* Pour un nouveau domaine : ajouter une ligne ici, puis la classe sur <body>. */
+.fond-barque { --fond-image: url("../assets/visuels/panorama-douat.webp"); }   /* I — Première heure (Accueil) */
+.fond-thot   { --fond-image: url("../assets/visuels/bibliotheque-thot.webp"); } /* Bibliothèque de Thot (Veille) */
+.fond-sokar  { --fond-image: url("../assets/visuels/domaine-sokar.webp"); }    /* IV — Domaine de Sokar (Réalisations) */
+/* À venir : .fond-apophis (Cybersécurité), .fond-pesee (Compétences),
+   .fond-roseaux (Contact), quand les illustrations seront validées et déposées. */
+
+
+/* ===== 2. LE DÉCOR PLEIN ÉCRAN ===== */
+html { background: #050403; }            /* nuit presque noire, si l'image tarde à charger */
+
+body.immersif {
+  margin: 0;
+  background: transparent;               /* laisse voir le décor, derrière */
+  color: #f6ecd6;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+}
+
+body.immersif::before {
+  content: "";
+  position: fixed;
+  inset: 0;                              /* tout l'écran, en permanence */
+  z-index: -1;                           /* derrière tout le contenu */
+  background:
+    var(--fond-voile, linear-gradient(transparent, transparent)),   /* voile de lecture (section 4) */
+    var(--fond-image) var(--fond-cadrage, center) / cover no-repeat, /* l'illustration */
+    #050403;
+}
+
+
+/* ===== 3. LE TEXTE POSÉ SUR LE DÉCOR ===== */
+/* Une ombre douce sous les lettres : lisible sur l'image sans cacher le paysage. */
+body.immersif main,
+body.immersif footer {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 14px rgba(0, 0, 0, 0.7);
+}
+body.immersif a { color: #f0c060; }
+
+
+/* ===== 4. LES VOILES DE LECTURE ===== */
+/* Liste « Mes réalisations » : on assombrit la GAUCHE, où sont les textes ;
+   la droite du paysage (Seth, le domaine) reste pleinement visible. */
+body.page-liste.immersif {
+  --fond-voile: linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.45) 40%, rgba(0, 0, 0, 0.05) 75%);
+}
+
+/* Fiches (texte long) : voile plus dense pour une lecture confortable,
+   mais l'illustration reste perceptible derrière. */
+body.page-fiche.immersif {
+  --fond-voile: linear-gradient(rgba(5, 4, 3, 0.74), rgba(5, 4, 3, 0.8));
+}
+
+/* Pages de domaine (Veille, puis Compétences, Contact…) : même voile que la liste,
+   sombre à gauche sous les textes, transparent à droite. */
+body.page-domaine.immersif {
+  --fond-voile: linear-gradient(90deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0.08) 80%);
+}
+
+/* Accueil : pas de voile sur tout l'écran (le panorama reste intact).
+   Le voile est posé SOUS le contenu seulement : voir css/accueil.css, section 8. */
+
+
+/* ===== 4b. DISPOSITION DES PAGES DE DOMAINE ===== */
+/* Titre et contenu en colonne à gauche, directement sur le décor. */
+body.page-domaine > header { padding: 1rem 7.5rem 0 clamp(1rem, 6vw, 6rem); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95); }
+body.page-domaine > header h1 { margin: 0.6rem 0; color: #f0c060; font-weight: 600; font-size: clamp(1.5rem, 4.5vw, 2.4rem); }
+body.page-domaine main {
+  max-width: 46rem;
+  margin: 0;
+  padding: 1rem clamp(1rem, 6vw, 6rem) 3rem;
+  min-height: 70vh;
+}
+body.page-domaine main h2 { color: #f0c060; font-weight: 600; }
+body.page-domaine footer { padding: 1rem clamp(1rem, 6vw, 6rem); font-size: 0.9rem; opacity: 0.85; }
+
+/* Tableaux posés sur le décor : de simples filets d'or, pas de cases opaques */
+body.immersif table { width: 100%; border-collapse: collapse; }
+body.immersif th,
+body.immersif td { padding: 0.7rem 0.6rem; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(240, 192, 96, 0.45); }
+body.immersif th { color: #f0c060; font-weight: 600; border-bottom-color: #f0c060; }
+
+
+/* ===== 5. TÉLÉPHONE ===== */
+/* En hauteur, l'image est recadrée sur son centre et les textes prennent toute la
+   largeur : le voile devient uniforme et un peu plus dense. */
+@media (max-width: 700px) {
+  body.page-liste.immersif,
+  body.page-domaine.immersif {
+    --fond-voile: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.62));
+  }
+}

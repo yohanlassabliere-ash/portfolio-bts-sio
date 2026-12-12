@@ -7,7 +7,8 @@
   AUTEUR  : Yohan Lassablière (code intégré avec Claude, 2026-12-12)
   STYLE   : css/realisations.css (page) et css/menu.css (panneau de navigation)
   SCRIPT  : js/menu.js (confort du menu : Échap, clic à côté)
-  IMAGE   : aucune pour l'instant (illustration du domaine de Sokar à venir)
+  IMAGE   : assets/visuels/domaine-sokar.webp, en FOND PLEIN ÉCRAN (css/immersion.css,
+            classes "immersif fond-sokar" sur <body>). Jamais en bandeau (LIAISON, section 19).
   SAUVEGARDES : docs/sauvegarde-2026-12-12/ puis docs/sauvegarde-2026-12-12-c/
 
   TRAVERSÉE (brief du 2026-12-12) : la porte de l'accueil s'ouvre directement sur
@@ -22,7 +23,7 @@
   PLAN DE LA PAGE
     1. head   : réglages invisibles pour le navigateur
     2. header : le menu (panneau latéral ouvrant)
-    3. emplacement de l'illustration du domaine de Sokar (vide pour l'instant)
+    3. décor plein écran du domaine de Sokar (via css/immersion.css)
     4. main   : la Quatrième heure, le titre et les deux lignes cliquables
     5. footer : copyright
 
@@ -43,12 +44,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mes réalisations</title>
   <link rel="stylesheet" href="css/realisations.css">
+  <link rel="stylesheet" href="css/immersion.css">
   <link rel="stylesheet" href="css/menu.css">
   <script src="js/menu.js" defer></script>
 </head>
 
 
-<body class="page-liste">
+<body class="page-liste immersif fond-sokar">
 
   <!-- ===== 2. HEADER : le menu, même bloc sur chaque page =====
        Plus de bandeau horizontal : un cartouche « Menu » ouvre un panneau latéral. -->
@@ -58,18 +60,17 @@
       <nav class="menu__panneau" aria-label="Navigation principale">
         <ul>
           <li><a href="index.html">Accueil</a></li>
+          <li><a href="veille.html">Veille</a></li>
           <li><a href="realisations.html" aria-current="page">Réalisations</a></li>
           <li><a href="competences.html">Compétences</a></li>
-          <li><a href="veille.html">Veille</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
     </details>
   </header>
 
-  <!-- ===== 3. EMPLACEMENT DE L'ILLUSTRATION (vide pour l'instant) =====
-       Le bandeau de la barque a été retiré le 2026-12-12 : cette image appartient à la
-       Première heure (l'accueil). L'illustration du domaine de Sokar viendra ici. -->
+  <!-- ===== 3. DÉCOR : le domaine de Sokar couvre tout l'écran, derrière le contenu =====
+       Il n'est pas dans le HTML : c'est le fond fixe posé par css/immersion.css. -->
 
 
 
