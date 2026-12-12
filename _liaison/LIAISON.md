@@ -364,3 +364,4 @@ Publié avec l'accord de Yohan. Aucun bandeau ne subsiste sur le site.
 - **Le bouton « Continuer la traversée »** n'existe pas encore sur l'accueil et sur la Veille. Il viendra avec le brief éditorial de l'accueil, section 16.
 - **L'animation de transition** entre domaines (section 18) n'est pas faite.
 - **Les tests** : le site n'a pas été vu dans un navigateur, faute de serveur local autorisé. Il faut vérifier le contraste, le cadrage sur mobile et le défilement sur iPhone.
+- **Ajouté ensuite, à la demande de Yohan (section 20 de ChatGPT) :** bouton « Continuer la traversée » sur `realisations.html`, après la liste, vers `competences.html`. Il apparaît en dernier dans le balayage de sable (`apparition--5`). Les boutons des fiches sont conservés.

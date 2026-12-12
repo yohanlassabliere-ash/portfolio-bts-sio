@@ -126,6 +126,7 @@ main a:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
 .apparition--2 { animation-delay: calc(var(--apparition-debut) + var(--apparition-pas)); }
 .apparition--3 { animation-delay: calc(var(--apparition-debut) + 2 * var(--apparition-pas)); }
 .apparition--4 { animation-delay: calc(var(--apparition-debut) + 3 * var(--apparition-pas)); }
+.apparition--5 { animation-delay: calc(var(--apparition-debut) + 4 * var(--apparition-pas)); }   /* bouton « Continuer » */
 
 /* Seul l'état de départ est décrit : à l'arrivée, l'élément retrouve son style normal. */
 @keyframes balayage-sable {
@@ -163,6 +164,8 @@ main a:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
 .traversee__bouton--suite { background: var(--or); color: var(--pierre); }   /* l'action principale : avancer */
 .traversee__bouton--suite::after { content: " \2192"; white-space: pre; }
 .traversee__bouton--suite:hover { background: #ffd982; }
+/* Sur la page liste : un seul bouton, aligné à droite, sans second filet (la liste a déjà le sien) */
+.traversee--liste { justify-content: flex-end; border-top: none; margin-top: 2rem; padding-top: 0; }
 
 
 /* ===== 7. PIED DE PAGE ===== */
