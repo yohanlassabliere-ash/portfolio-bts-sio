@@ -29,6 +29,7 @@
      5. Téléphone
      6. « Continuer la traversée » : lien souligné, présent sur chaque étape
      7. Décor avec calques : Apophis et ses blessures (page « Mes réalisations »)
+     8. Souffle de sable : révélation de l'heure, du titre et du premier lien de chaque scène
    ================================================================ */
 
 
@@ -41,9 +42,10 @@
 .fond-sokar  { --fond-image: url("../assets/visuels/douat-heure-04-ro-setaou.webp"); }    /* IV — Ro-Sétaou, domaine de Sokar (Veille) : désert, barque serpent tractée (sections 28-29) */
 .fond-apophis { --fond-image: url("../assets/visuels/douat-heure-07-apophis-maat-sans-lance.webp"); }   /* VII — Apophis (fiches de réalisation) */
 .fond-pesee  { --fond-image: url("../assets/visuels/douat-heure-11-pesee-du-coeur-raccord.webp"); }   /* XI — La pesée du cœur (Compétences) */
+.fond-roseaux { --fond-image: url("../assets/visuels/douat-heure-12-champs-de-roseaux-khepri-vertical.webp"); }   /* XII — Les champs de roseaux, Khépri (Contact) */
 /* Anciennes versions, gardées dans assets/visuels/ pour revenir en arrière : panorama-douat.webp (I), domaine-sokar.webp (IV). */
 /* À venir, quand les illustrations seront validées et déposées :
-   .fond-roseaux (XII, Contact). (VII Apophis et XI Pesée : en place.)
+   aucune : les cinq étapes ont leur illustration (I, IV, VII, XI, XII).
    La Bibliothèque de Thot est retirée du parcours (section 24) : sa classe .fond-thot a été supprimée,
    l'image assets/visuels/bibliotheque-thot.webp reste dans le dossier tant que Yohan ne l'a pas retirée. */
 
@@ -227,6 +229,87 @@ body.immersif th { color: #f0c060; font-weight: 600; border-bottom-color: #f0c06
   .blessure.est-infligee,
   .blessure.est-nouvelle { animation: none; }       /* mouvement réduit : la fissure apparaît, lumineuse mais immobile */
   .decor-scene__apophis { transition: none; }       /* et Apophis passe directement à sa nouvelle opacité */
+}
+
+
+/* ===== 8. SOUFFLE DE SABLE : RÉVÉLATION DES TITRES (brief docs/consignes-en-cours.md) ===== */
+/* Un titre (classe "souffle") se révèle de GAUCHE À DROITE, avec un bord irrégulier et doux,
+   pendant qu'un fin liseré de poussière ambrée court sur le front du balayage puis s'éteint.
+   Les lettres ne bougent pas et finissent nettes, dans leur couleur normale.
+   Réglages du brief : 650 ms par ligne, 150 ms entre deux départs, flou de 1,5 px au plus.
+
+   COMMENT ÇA MARCHE
+     - Un MASQUE (mask-image) deux fois plus large que le titre : à gauche opaque (texte visible),
+       au milieu un bord irrégulier (paliers inégaux, légèrement penché à 100°), à droite transparent.
+       Il glisse de 120 % à 0 % : le texte apparaît par la gauche. (Parti du masque de Réalisations.)
+     - Le liseré est un pseudo-élément ::after : une fine bande de lueur ambrée, grainée de petits
+       points, qui glisse de −10 % à 110 % au même rythme que le front, puis disparaît.
+     - Sur les scènes, l'effet part au chargement ; sur l'accueil, il attend la fin de la porte
+       (classe textes-visibles posée par js/accueil.js, voir css/accueil.css section 2).
+     - Seuls l'heure, le titre et le premier lien de scène sont concernés : menu, paragraphes
+       et tableaux sont lisibles tout de suite. Le lien reste accessible au clavier pendant l'effet. */
+:root {
+  --souffle-duree: 650ms;   /* durée du balayage d'une ligne */
+  --souffle-pas: 150ms;     /* écart entre deux départs */
+  --souffle-debut: 300ms;   /* attente avant la première ligne, sur les scènes */
+  --souffle-rythme: cubic-bezier(0.35, 0.1, 0.35, 1);
+}
+.souffle {
+  position: relative;          /* repère du liseré */
+  width: fit-content;          /* le balayage couvre le texte, pas toute la largeur de la page */
+  -webkit-mask-image: linear-gradient(100deg, #000 50%, rgba(0, 0, 0, 0.75) 52%, rgba(0, 0, 0, 0.9) 53.5%, rgba(0, 0, 0, 0.4) 56%, rgba(0, 0, 0, 0.6) 57.5%, transparent 60%);
+          mask-image: linear-gradient(100deg, #000 50%, rgba(0, 0, 0, 0.75) 52%, rgba(0, 0, 0, 0.9) 53.5%, rgba(0, 0, 0, 0.4) 56%, rgba(0, 0, 0, 0.6) 57.5%, transparent 60%);
+  -webkit-mask-size: 200% 100%;
+          mask-size: 200% 100%;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0;  /* état final : entièrement visible */
+          mask-position: 0 0;
+}
+/* Le liseré de poussière ambrée, invisible hors animation */
+.souffle::after {
+  content: "";
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  left: -10%;
+  width: 0.9em;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    /* grains : trois trames de tailles et de pas différents, décalées, pour éviter une grille régulière */
+    radial-gradient(circle, rgba(255, 220, 160, 0.85) 0.5px, transparent 1.1px) 1px 2px / 7px 11px,
+    radial-gradient(circle, rgba(255, 200, 120, 0.7) 0.7px, transparent 1.3px) 4px 0 / 11px 7px,
+    radial-gradient(circle, rgba(255, 230, 180, 0.6) 0.4px, transparent 1px) 2px 5px / 5px 13px,
+    radial-gradient(ellipse at center, rgba(255, 186, 96, 0.55), rgba(240, 160, 70, 0.18) 45%, transparent 72%);
+  -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);   /* bords haut et bas fondus */
+          mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+  filter: blur(0.8px);
+}
+
+/* Le mouvement lui-même (utilisé par les classes de déclenchement ci-dessous) */
+@keyframes souffle-texte {
+  from { -webkit-mask-position: 120% 0; mask-position: 120% 0; filter: blur(1.5px); }
+  to   { -webkit-mask-position: 0 0;    mask-position: 0 0;    filter: blur(0); }
+}
+@keyframes souffle-lisere {
+  0%   { left: -10%; opacity: 0; }
+  12%  { opacity: 1; }
+  80%  { opacity: 0.8; }
+  100% { left: 110%; opacity: 0; }   /* il s'éteint en sortant à droite */
+}
+
+/* Sur les scènes : départ automatique, lignes décalées de 150 ms (souffle--1, --2, --3) */
+.souffle--auto { animation: souffle-texte var(--souffle-duree) var(--souffle-rythme) both; }
+.souffle--auto::after { animation: souffle-lisere var(--souffle-duree) var(--souffle-rythme) both; }
+.souffle--1, .souffle--1::after { animation-delay: var(--souffle-debut); }
+.souffle--2, .souffle--2::after { animation-delay: calc(var(--souffle-debut) + var(--souffle-pas)); }
+.souffle--3, .souffle--3::after { animation-delay: calc(var(--souffle-debut) + 2 * var(--souffle-pas)); }
+
+/* Mouvement réduit : le texte est là tout de suite, sans balayage ni liseré */
+@media (prefers-reduced-motion: reduce) {
+  .souffle, .souffle::after { animation: none !important; }
+  .souffle { -webkit-mask-image: none; mask-image: none; }
 }
 
 

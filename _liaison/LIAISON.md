@@ -598,3 +598,23 @@ Changements dans `css/immersion.css`, section 7 :
 - **Vérifications :** dans le navigateur intégré, j'ai figé l'animation à mi-course (seul le bas de la fissure est visible) et relevé les inclinaisons. La finesse du rendu reste limitée par la petite taille des PNG : les fissures haute définition sont toujours demandées en section 36.
 
 → Pour Yohan : juger l'effet en ligne (fiche, puis retour). Les tailles et les angles se règlent en une ligne chacun.
+
+## 38. Souffle de sable sur les titres ; XIIe heure en fond de Contact — Claude Code, 12 décembre 2026
+
+**Souffle de sable** (brief `docs/consignes-en-cours.md`, finition validée par Yohan) :
+- **Effet commun** dans `css/immersion.css`, section 8 (classe `souffle`) :
+  - révélation de gauche à droite par un masque au bord irrégulier et doux ;
+  - liseré de poussière ambrée grainée sur le front du balayage, qui s'éteint à la fin ;
+  - les lettres restent en place et finissent nettes, dans leur couleur normale ;
+  - réglages : 650 ms par ligne, 150 ms entre deux départs, flou de 1,5 px au plus.
+- **Accueil** (`css/accueil.css`, section 2) : « Première heure de la nuit », puis « À propos », révélés dès que la barque est visible, grâce au signal `textes-visibles` de `js/accueil.js`.
+  - Au retour sur l'accueil (`intro-vue`) et en mouvement réduit, le texte s'affiche tout de suite.
+  - Sans JavaScript, tout reste visible.
+- **Scènes :** l'heure et le titre de la Veille, des Compétences et du Contact (classes `souffle--auto`, `souffle--1` et `souffle--2`). Le menu, les paragraphes et les tableaux sont lisibles immédiatement.
+- **Écart avec le brief :** le brief cite « Mes réalisations » comme deuxième ligne de l'accueil. Depuis la refonte (sections 16 et 20), cette ligne est le lien « À propos ». L'effet lui est appliqué, sans changer aucun texte.
+- **Non modifié :** la page Réalisations garde son balayage de sable d'origine (`css/realisations.css`, section 5b), dont le souffle est dérivé.
+- **Vérifié** dans le navigateur intégré, avec l'animation figée à mi-course : le texte est caché avant la porte, révélé de gauche à droite, avec les délais 0 et 0,15 s, et l'état final est net. Le contraste final est inchangé et le lien reste dans l'ordre de tabulation.
+
+**XIIe heure :** `assets/visuels/douat-heure-12-champs-de-roseaux-khepri-vertical.webp` (1672 × 941, panoramique malgré son nom) est posé en fond de `contact.html` (classe `.fond-roseaux`). L'image est conforme à la section 35 : Khépri, le pharaon de dos à la proue, Maât assise à droite, et les champs de roseaux au soleil levant entre deux montagnes. Les cinq étapes ont désormais leur illustration.
+
+→ Pour Yohan : juger le souffle en ligne (porte de l'accueil, puis chaque scène) et dire s'il faut l'étendre aux lignes de Réalisations.

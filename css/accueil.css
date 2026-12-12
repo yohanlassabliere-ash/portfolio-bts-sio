@@ -73,6 +73,22 @@
 .js .panorama.textes-visibles .panorama__ligne { opacity: 1; }
 .js .panorama.textes-visibles .panorama__ligne + .panorama__ligne { transition-delay: 1s; } /* 2e ligne décalée */
 
+/* SOUFFLE DE SABLE (brief docs/consignes-en-cours.md ; effet commun : css/immersion.css section 8).
+   Les lignes portant la classe "souffle" n'utilisent plus le fondu ci-dessus : elles restent
+   cachées par leur masque, puis, dès que la barque est visible (textes-visibles), le souffle
+   les révèle de gauche à droite : « Première heure de la nuit », puis « À propos » 150 ms après. */
+.panorama__ligne.souffle { margin-inline: auto; }   /* centrées, comme avant */
+.js .panorama .souffle {
+  opacity: 1;
+  transition: none;
+  -webkit-mask-position: 120% 0;                    /* caché tant que la porte n'est pas ouverte */
+          mask-position: 120% 0;
+}
+.js .panorama.textes-visibles .souffle { animation: souffle-texte var(--souffle-duree) var(--souffle-rythme) both; }
+.js .panorama.textes-visibles .souffle::after { animation: souffle-lisere var(--souffle-duree) var(--souffle-rythme) both; }
+.js .panorama.textes-visibles .souffle + .souffle,
+.js .panorama.textes-visibles .souffle + .souffle::after { animation-delay: var(--souffle-pas); }
+
 
 /* ===== 3. EN-TÊTE POSÉ SUR LE PANORAMA ===== */
 /* L'en-tête (titre + cartouche « Menu ») flotte en haut du panorama.
@@ -220,6 +236,9 @@ body.intro-ouverte { overflow: hidden; }
    classe .intro-vue sur <html> AVANT l'affichage. Pas de porte, lignes déjà visibles. */
 .js.intro-vue .porte { display: none; }
 .js.intro-vue .panorama__ligne { opacity: 1; transition: none; }
+/* Retour sur l'accueil : texte affiché tout de suite, sans souffle (brief) */
+.js.intro-vue .panorama .souffle { -webkit-mask-position: 0 0; mask-position: 0 0; animation: none; }
+.js.intro-vue .panorama .souffle::after { animation: none; }
 
 
 /* ===== 8. LE CONTENU DE L'ACCUEIL, POSÉ SUR LE PAYSAGE ===== */
