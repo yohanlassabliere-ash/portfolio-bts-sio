@@ -29,8 +29,6 @@
   --texte-clair: #f6ecd6;     /* blanc chaud lisible sur fond sombre */
   --pierre: #17140f;          /* fond de pierre sombre */
   --pierre-claire: #221d15;   /* fond d'une ligne survolée */
-  --hauteur-bandeau: 30vh;    /* profondeur du bandeau du fleuve */
-  --position-fleuve: 58%;     /* quelle bande de l'image on montre (0% haut, 100% bas) */
 }
 
 
@@ -56,16 +54,11 @@ main a:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
 .page-liste > header { padding: 0; }
 
 
-/* ===== 4. BANDEAU DU FLEUVE ===== */
-/* Image du panorama, peu profonde, cadrée sur l'eau. Le bas se fond dans la pierre. */
-.bandeau {
-  height: var(--hauteur-bandeau);
-  min-height: 12rem;
-  background:
-    linear-gradient(to bottom, transparent 55%, var(--pierre) 100%),
-    url("../assets/visuels/panorama-douat.webp") center var(--position-fleuve) / cover no-repeat,
-    #0b1020;                  /* couleur de repli si l'image ne charge pas */
-}
+/* ===== 4. HAUT DE LA PAGE LISTE ===== */
+/* Le bandeau de la barque est retiré (2026-12-12) : la page commence sur la pierre.
+   On laisse de l'espace en haut pour que le titre ne colle pas au cartouche « Menu ».
+   L'illustration du domaine de Sokar prendra cette place quand elle sera prête. */
+.page-liste main { padding-top: 5rem; }
 
 
 /* ===== 5. LES DEUX LIGNES CLIQUABLES ===== */
