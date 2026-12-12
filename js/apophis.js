@@ -19,7 +19,7 @@
         de particules (dissipation-apophis.svg). Ensuite, il reste disparu.
      4. Fiche ouverte sans passer par la liste (lien direct) : le coup est noté sur la fiche
         ("portee") et joué au retour sur la liste, avec la fissure qui court.
-     5. NOUVEAU CYCLE (Apophis intact, sans cicatrice) : en rechargeant la liste (F5), ou en ouvrant un nouvel onglet.
+     5. NOUVEAU CYCLE (Apophis intact, sans cicatrice) : en rechargeant la liste ou l'accueil (F5), ou en ouvrant un nouvel onglet.
      Mémoire : sessionStorage (propre à l'onglet).
 
    LA TÊTE QUI RECULE, SANS IMAGE FANTÔME (retour de Yohan, 2026-12-12)
@@ -45,6 +45,9 @@
   function lire(cle) { try { return window.sessionStorage.getItem(PREFIXE + cle); } catch (e) { return null; } }
   function ecrire(cle, valeur) { try { window.sessionStorage.setItem(PREFIXE + cle, valeur); } catch (e) { /* ignoré */ } }
 
+  /* --- 0. Recharger l'ACCUEIL (F5) = nouveau cycle, comme recharger la liste (demande de Yohan,
+     2026-12-12) : on repart du début de la traversée, Apophis sera intact en VIIe heure. --- */
+  if (document.querySelector(".panorama") && estUnRechargement()) { nouveauCycle(); }
   /* --- 1. Sur une fiche : noter le coup s'il n'a pas déjà été porté depuis la liste --- */
   var fiche = document.body && document.body.getAttribute("data-blessure");
   if (fiche && !lire(fiche)) { ecrire(fiche, "portee"); }
@@ -238,11 +241,14 @@
       return !!nav && nav.type === "reload";
     } catch (e) { return false; }
   }
+  /* Efface toute la mémoire d'Apophis (toutes les clés "apophis-blessure-…") */
   function nouveauCycle() {
-    blessures.forEach(function (img) {
-      try { window.sessionStorage.removeItem(PREFIXE + img.getAttribute("data-blessure")); } catch (e) { /* ignoré */ }
-    });
-    try { window.sessionStorage.removeItem(PREFIXE + "fin"); } catch (e) { /* ignoré */ }
+    try {
+      for (var i = window.sessionStorage.length - 1; i >= 0; i--) {
+        var cle = window.sessionStorage.key(i);
+        if (cle && cle.indexOf(PREFIXE) === 0) { window.sessionStorage.removeItem(cle); }
+      }
+    } catch (e) { /* ignoré */ }
   }
 
   function afficher(evenement) {

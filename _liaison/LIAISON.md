@@ -917,3 +917,7 @@ Retour de Yohan : la fin du clip « sautait » vers la page. Trois écarts en ca
 Correction : le clip reste figé sur sa dernière image pendant le chargement. La Veille affiche cette même image dès son premier affichage (`assets/visuels/animations-douat/transition-i-iv-derniere-image.webp`, extraite du clip ; le MP4 n'est pas modifié), puis la fond en 1,4 s dans la page. Le souffle révèle ensuite le titre. Le fondu est en CSS pur : il se fait même si un script échoue.
 
 → Pour Work : si d'autres clips de transition arrivent, prévoir une dernière image la plus proche possible du décor d'arrivée (flamme, lumière) ; le même raccord sera appliqué.
+
+## 56. Recharger l'accueil relance aussi le cycle d'Apophis — Claude Code, 12 décembre 2026
+
+Demande de Yohan : F5 sur l'accueil doit aussi remettre Apophis à neuf. Recharger l'accueil ou la liste « Mes réalisations » efface désormais toute la mémoire d'Apophis : à l'entrée suivante en VIIe heure, il est intact, sans cicatrice. Version des CSS et JS : `?v=20261212-6`.
