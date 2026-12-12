@@ -248,3 +248,17 @@ Cette section complète et prime sur les dispositions contradictoires antérieur
 **Souhait exprimé par Yohan :** animer les falaises latérales du panorama validé de la barque pour donner la sensation d'avancer sur le fleuve, en cohérence avec la traversée. Conserver la scène et son identité visuelle.
 
 **Proposition technique à valider sur aperçu :** parallaxe en profondeur ; falaises proches défilant lentement vers les bords, reliefs éloignés moins mobiles, horizon quasi stable, eau animée, barque et divinités relativement stables avec éventuellement un balancement léger. Éviter un zoom uniforme de toute l'image, les déformations des personnages, les raccords de boucle visibles et tout déplacement du texte HTML. Une image unique ne contient pas les zones occultées : un rendu vidéo image-vers-vidéo ou des calques séparés peuvent être nécessaires. Tester la boucle, le cadrage mobile, le poids et le mode mouvement réduit. Le mouvement doit rester discret pour le jury. L'outil et la méthode définitive restent à choisir après comparaison des rendus ; Gemini est envisagé avec Yohan, sans accès ni génération confirmés à ce stade. Aucun code ni visuel modifié dans ce commit documentaire.
+
+## 13. Ordre narratif de la traversée — 12 décembre 2026
+
+Cette section prévaut sur les ordres narratifs antérieurs. Yohan souhaite intégrer « À propos » à l'accueil, avant la première heure, et préfère explicitement la Bibliothèque de Thot à la simple appellation « Écrits de Thot ».
+
+Ordre retenu pour le cadrage :
+1. Seuil : porte et introduction cinématographique.
+2. Accueil / À propos : présentation et contexte du parcours, avant les réalisations.
+3. Première heure : Mes réalisations, liste et fiches.
+4. Bibliothèque de Thot : Veille.
+5. Pesée du cœur : Compétences.
+6. Contact : conclusion du parcours, associée aux Champs de roseaux conformément au concept antérieur.
+
+Le panneau latéral conserve l'accès direct aux cinq sections. « Continuer la traversée » suit cet ordre ; dans les fiches de réalisation, maintenir aussi le retour à la liste. La scène exacte du prologue, la répartition des visuels existants entre accueil et réalisations, les transitions, les textes et la place de la rencontre avec Apophis restent à préciser avec Yohan. Proposition non validée : progression visuelle de l'obscurité vers la lumière au fil du parcours. Ne pas modifier le code à partir de ces seules orientations sans brief d'intégration validé.
