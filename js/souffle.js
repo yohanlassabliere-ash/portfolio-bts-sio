@@ -179,13 +179,14 @@
 
   /* Les blocs : tout élément de texte du contenu et du pied de page, sans doublon
      (un paragraphe dans une liste suit sa liste ; les titres sont déjà traités). */
-  /* Ajout 2026-12-13 (retour de Yohan) : la liste dépliable des compétences (main .competences) et
-     les formulaires (main form) sont aussi révélés par le sable, comme un bloc chacun. */
-  var SELECTEUR_BLOCS = "main p, main h2, main h3, main ul, main ol, main dl, main table, main figure, main .traversee, main .competences, main form, footer p";
+  /* Ajout 2026-12-13 (retours de Yohan) : chaque compétence dépliable (main details) est révélée par
+     son propre nuage, une par une comme des paragraphes (et non toute la liste d'un seul bloc) ;
+     les formulaires (main form) aussi. */
+  var SELECTEUR_BLOCS = "main p, main h2, main h3, main ul, main ol, main dl, main table, main figure, main .traversee, main details, main form, footer p";
   var blocs = Array.prototype.slice.call(document.querySelectorAll(SELECTEUR_BLOCS)).filter(function (el) {
     if (titres.indexOf(el) !== -1) { return false; }
     if (el.closest(".menu, .porte, .decor-scene")) { return false; }
-    var parent = el.parentElement && el.parentElement.closest("main ul, main ol, main dl, main table, main figure, main .traversee, main .competences, main form, main p");
+    var parent = el.parentElement && el.parentElement.closest("main ul, main ol, main dl, main table, main figure, main .traversee, main details, main form, main p");
     return !parent;
   });
 

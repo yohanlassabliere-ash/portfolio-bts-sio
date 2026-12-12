@@ -1082,3 +1082,7 @@ Version des CSS et JS : `?v=20261213-2`.
 Retour de Yohan : pas de nuage de sable sur la page Compétences. Le sable était bien dessiné. Mais en arrivant par « Continuer la traversée », le voile de ténèbres, posé au-dessus de la toile du sable, se retirait pendant 1,2 s pendant que le titre se révélait : le nuage jouait sous le voile.
 
 Correction (`js/souffle.js`) : après un voile de transition, le souffle démarre à 1,1 s, une fois le voile levé. Cela vaut aussi pour l'arrivée sur Réalisations (voile de sable) et sur Contact (voile doré). Version des CSS et JS : `?v=20261213-3`.
+
+## 67. Un nuage de sable par compétence — Claude Code, 13 décembre 2026
+
+Retour de Yohan : le nuage de sable de la page Compétences n'était pas le même que sur les autres pages. La liste des six compétences était révélée comme un seul bloc, avec un grand nuage étalé sur toute la liste. Chaque compétence (`<details>`) a maintenant son propre nuage, l'une après l'autre, comme les paragraphes ailleurs (`js/souffle.js`). Version des CSS et JS : `?v=20261213-4`.
