@@ -705,3 +705,18 @@ Retour de Yohan : sur l'accueil, il ne voyait pas le souffle de sable.
 - **Correction** (`css/accueil.css`, section 6f) : quand la porte a déjà été vue, le souffle se joue dès l'arrivée, comme sur les autres étapes (heure, puis titre 150 ms après). Après la porte, rien ne change. En mouvement réduit, le texte reste immédiat.
 
 → Pour Yohan : juger en ligne, porte vue ou non.
+
+## 43. Souffle de sable rendu visible — Claude Code, 12 décembre 2026
+
+Yohan ne voyait toujours pas le souffle sur les titres. J'ai vérifié que Windows autorise bien les animations : le mouvement réduit n'est pas en cause. C'est le réglage du brief (650 ms, flou de 1,5 px, liseré fin) qui était trop bref et trop discret.
+
+Nouveaux réglages dans `css/immersion.css`, section 8 (variables en tête de section) :
+- **Durées :** 1,6 s par ligne, 450 ms entre deux lignes, 600 ms d'attente au départ.
+- **Flou :** le texte sort d'un flou de 4 px.
+- **Liseré :** il devient une traînée de sable de 2,4 em, avec des grains denses, une lueur plus forte au front et des grains plus rares vers l'arrière.
+
+Rien d'autre ne change. Le principe reste le même : les lettres ne bougent pas, l'effet se joue sur l'heure et le titre seulement, et il est désactivé en mouvement réduit.
+
+**Calques de Work** (`assets/visuels/animations-douat/`, quatre SVG pour I, IV, XI et XII, plus le décor `douat-heure-07-sans-apophis.webp`) : reçus, pas encore intégrés.
+
+→ Pour Yohan : juger le nouveau souffle en ligne et donner le feu vert pour intégrer les calques de Work.

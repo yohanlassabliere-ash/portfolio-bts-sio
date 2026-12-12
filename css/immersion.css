@@ -236,7 +236,9 @@ body.immersif th { color: #f0c060; font-weight: 600; border-bottom-color: #f0c06
 /* Un titre (classe "souffle") se révèle de GAUCHE À DROITE, avec un bord irrégulier et doux,
    pendant qu'un fin liseré de poussière ambrée court sur le front du balayage puis s'éteint.
    Les lettres ne bougent pas et finissent nettes, dans leur couleur normale.
-   Réglages du brief : 650 ms par ligne, 150 ms entre deux départs, flou de 1,5 px au plus.
+   Réglages : d'abord ceux du brief (650 ms par ligne, 150 ms d'écart, flou de 1,5 px).
+   Yohan ne voyait pas l'effet (2026-12-12) : il dure maintenant 1,6 s par ligne, avec 450 ms
+   d'écart et un flou de départ de 4 px, et le liseré devient une large traînée de sable.
 
    COMMENT ÇA MARCHE
      - Un MASQUE (mask-image) deux fois plus large que le titre : à gauche opaque (texte visible),
@@ -249,9 +251,9 @@ body.immersif th { color: #f0c060; font-weight: 600; border-bottom-color: #f0c06
      - Seuls l'heure, le titre et le premier lien de scène sont concernés : menu, paragraphes
        et tableaux sont lisibles tout de suite. Le lien reste accessible au clavier pendant l'effet. */
 :root {
-  --souffle-duree: 650ms;   /* durée du balayage d'une ligne */
-  --souffle-pas: 150ms;     /* écart entre deux départs */
-  --souffle-debut: 300ms;   /* attente avant la première ligne, sur les scènes */
+  --souffle-duree: 1600ms;  /* durée du balayage d'une ligne (brief : 650 ms, jugé invisible) */
+  --souffle-pas: 450ms;     /* écart entre deux départs (brief : 150 ms) */
+  --souffle-debut: 600ms;   /* attente avant la première ligne : laisse le décor s'afficher */
   --souffle-rythme: cubic-bezier(0.35, 0.1, 0.35, 1);
 }
 .souffle {
@@ -273,30 +275,36 @@ body.immersif th { color: #f0c060; font-weight: 600; border-bottom-color: #f0c06
   top: -15%;
   bottom: -15%;
   left: -10%;
-  width: 0.9em;
+  width: 2.4em;                /* traînée large : le front est à droite, le sable retombe à gauche */
+  margin-left: -2em;           /* le bord droit de la traînée suit le front du texte */
   pointer-events: none;
   opacity: 0;
   background:
     /* grains : trois trames de tailles et de pas différents, décalées, pour éviter une grille régulière */
-    radial-gradient(circle, rgba(255, 220, 160, 0.85) 0.5px, transparent 1.1px) 1px 2px / 7px 11px,
-    radial-gradient(circle, rgba(255, 200, 120, 0.7) 0.7px, transparent 1.3px) 4px 0 / 11px 7px,
-    radial-gradient(circle, rgba(255, 230, 180, 0.6) 0.4px, transparent 1px) 2px 5px / 5px 13px,
-    radial-gradient(ellipse at center, rgba(255, 186, 96, 0.55), rgba(240, 160, 70, 0.18) 45%, transparent 72%);
-  -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);   /* bords haut et bas fondus */
-          mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
-  filter: blur(0.8px);
+    radial-gradient(circle, rgba(255, 224, 170, 1) 0.7px, transparent 1.4px) 1px 2px / 6px 9px,
+    radial-gradient(circle, rgba(255, 196, 110, 0.9) 0.9px, transparent 1.6px) 4px 0 / 9px 6px,
+    radial-gradient(circle, rgba(255, 235, 190, 0.8) 0.5px, transparent 1.2px) 2px 5px / 4px 11px,
+    /* lueur ambrée, plus forte au front (à droite) qu'à la traîne (à gauche) */
+    linear-gradient(90deg, transparent, rgba(240, 160, 70, 0.25) 55%, rgba(255, 190, 100, 0.6) 85%, transparent);
+  /* bords fondus en haut et en bas, et grains de plus en plus rares vers la traîne */
+  -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent), linear-gradient(90deg, transparent, #000 70%);
+          mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent), linear-gradient(90deg, transparent, #000 70%);
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
+  filter: blur(0.6px);
 }
 
 /* Le mouvement lui-même (utilisé par les classes de déclenchement ci-dessous) */
 @keyframes souffle-texte {
-  from { -webkit-mask-position: 120% 0; mask-position: 120% 0; filter: blur(1.5px); }
+  from { -webkit-mask-position: 120% 0; mask-position: 120% 0; filter: blur(4px); }
+  70%  { filter: blur(0.6px); }
   to   { -webkit-mask-position: 0 0;    mask-position: 0 0;    filter: blur(0); }
 }
 @keyframes souffle-lisere {
-  0%   { left: -10%; opacity: 0; }
-  12%  { opacity: 1; }
-  80%  { opacity: 0.8; }
-  100% { left: 110%; opacity: 0; }   /* il s'éteint en sortant à droite */
+  0%   { left: 0;    opacity: 0; }
+  10%  { opacity: 1; }
+  80%  { opacity: 0.9; }
+  100% { left: 115%; opacity: 0; }   /* la traînée dépasse la fin du mot puis s'éteint */
 }
 
 /* Sur les scènes : départ automatique, lignes décalées de 150 ms (souffle--1, --2, --3) */
