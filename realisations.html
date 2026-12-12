@@ -16,8 +16,8 @@
   (css/realisations.css, section 5b), dans cet ordre :
     a. « Septième heure de la nuit » + « L'affrontement contre Apophis »   classe apparition--1 (LIAISON section 24)
     b. « Mes réalisations »                  classe apparition--2
-    c. « Atelier Nexi : Infection »          classe apparition--3
-    d. « Enquête SOC »                       classe apparition--4
+    c. groupe « Réalisations professionnelles SISR » (Enquête SOC, GLPI)          classe apparition--3
+    d. groupe « Projets complémentaires » (Stay Shift !, Nexi : Infection, AshN) classe apparition--4
     e. bouton « Continuer la traversée »     classe apparition--5 (vers Compétences)
   Sans animation possible (mouvement réduit), tout est visible d'emblée.
 
@@ -25,7 +25,7 @@
     1. head   : réglages invisibles pour le navigateur
     2. header : le menu (panneau latéral ouvrant)
     3. décor plein écran de la VIIe heure : Apophis et ses blessures (css/immersion.css section 7)
-    4. main   : la Septième heure, le titre et les deux lignes cliquables
+    4. main   : la Septième heure, le titre et les deux groupes de réalisations
     5. footer : copyright
 
   RÈGLES DU COURS
@@ -33,8 +33,7 @@
     - Tout doit être VRAI et REFAISABLE par Yohan devant le jury.
     - Les captures et explications vont dans les fiches, pas ici.
 
-  TEXTES A VALIDER PAR YOHAN : les deux
-  descriptifs, et les étiquettes SLAM / SISR.
+  TEXTES A VALIDER PAR YOHAN : la sélection des cinq réalisations et leurs descriptifs (brief VII).
   ================================================================
 -->
 
@@ -96,33 +95,62 @@
 
 
 
-  <!-- ===== 4. MAIN : chaque élément porte sa classe d'apparition (ordre a, b, c, d) ===== -->
+  <!-- ===== 4. MAIN : chaque élément porte sa classe d'apparition (ordre a à e) ===== -->
   <main>
     <!-- L'heure de la nuit + ce à quoi elle correspond dans la traversée de la Douât -->
     <p class="heure apparition apparition--1">Septième heure de la nuit <span class="heure__lieu">L'affrontement contre Apophis</span></p>
     <!-- Titre principal de la page (h1) : il manquait jusqu'ici -->
     <h1 class="apparition apparition--2">Mes réalisations</h1>
 
-    <!-- Deux lignes. Chaque <a> remplit toute la ligne : toute la ligne est cliquable.
-         Le filet d'or vient du CSS (bordures des <li>). -->
-    <ul class="projets">
-      <li class="apparition apparition--3">
-        <a class="projet" href="realisation-nexi-infection.html">
-          <span class="projet__nom">Atelier Nexi : Infection</span>
-          <span class="projet__desc">Modifier un jeu par le code · SLAM</span>
-        </a>
-      </li>
-      <li class="apparition apparition--4">
-        <a class="projet" href="realisation-enquete-soc.html">
-          <span class="projet__nom">Enquête SOC</span>
-          <span class="projet__desc">Découvrir l'analyse d'un incident · SISR</span>
-        </a>
-      </li>
-    </ul>
+    <!-- DEUX GROUPES (brief VII, LIAISON du 12 décembre 2026) : les réalisations professionnelles SISR
+         d'abord, puis les projets complémentaires, clairement distingués (pas présentés comme des AP SISR).
+         Chaque <a> remplit toute la ligne : toute la ligne est cliquable. Filet d'or : bordures des <li>.
+         Chaque groupe apparaît d'un bloc par le balayage de sable (apparition--3 puis --4). -->
+    <section class="groupe-projets apparition apparition--3" aria-labelledby="groupe-sisr">
+      <h2 id="groupe-sisr">Réalisations professionnelles SISR</h2>
+      <ul class="projets">
+        <li>
+          <a class="projet" href="realisation-enquete-soc.html">
+            <span class="projet__nom">Enquête SOC</span>
+            <span class="projet__desc">Atelier de sensibilisation et kiosque virtualisé</span>
+          </a>
+        </li>
+        <li>
+          <a class="projet" href="realisation-glpi.html">
+            <span class="projet__nom">GLPI</span>
+            <span class="projet__desc">Gestion de parc et assistance multisite</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="groupe-projets apparition apparition--4" aria-labelledby="groupe-complementaires">
+      <h2 id="groupe-complementaires">Projets complémentaires</h2>
+      <ul class="projets">
+        <li>
+          <a class="projet" href="realisation-stay-shift.html">
+            <span class="projet__nom">Stay Shift !</span>
+            <span class="projet__desc">Projet entrepreneurial · management gamifié</span>
+          </a>
+        </li>
+        <li>
+          <a class="projet" href="realisation-nexi-infection.html">
+            <span class="projet__nom">Nexi : Infection</span>
+            <span class="projet__desc">Création numérique · modifier un jeu par le code</span>
+          </a>
+        </li>
+        <li>
+          <a class="projet" href="realisation-ashn.html">
+            <span class="projet__nom">AshN</span>
+            <span class="projet__desc">Création musicale · mythologie égyptienne</span>
+          </a>
+        </li>
+      </ul>
+    </section>
 
     <!-- SUITE DE LA TRAVERSÉE (LIAISON, sections 25 et 26) : après la VIIe heure (Apophis) vient
          la XIe heure, la Pesée du cœur (Compétences).
-         Il apparaît en 5e, après « Enquête SOC » (classe apparition--5). Facultatif : le menu
+         Il apparaît en 5e, après les deux groupes (classe apparition--5). Facultatif : le menu
          permet toujours d'aller ailleurs. -->
     <nav class="traversee traversee--seul apparition apparition--5" aria-label="Suite de la traversée">
       <a class="traversee__lien traversee__lien--suite" href="competences.html">Continuer la traversée</a>

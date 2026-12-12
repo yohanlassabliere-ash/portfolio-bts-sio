@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<!--
+  ================================================================
+  PAGE : realisation-ashn.html (fiche de réalisation)
+  CATÉGORIE : Création personnelle · complémentaire, hors réalisations professionnelles SISR
+  CONTENU : brief pédagogique « VII — Fiches de réalisations, version initiale » (LIAISON, 12 décembre 2026),
+            vérifié et complété avec : brief uniquement (aucun lien public vérifié pour l'instant)
+  RÈGLE : rien d'inventé. Ce qui reste à faire ou à vérifier est dit sur la page.
+
+  STYLE : css/realisations.css (rubriques de fiche, section 6), css/immersion.css (décor, liens de traversée)
+
+  PLAN DE LA PAGE
+    1. head   : réglages invisibles pour le navigateur
+    2. header : titre principal et menu latéral
+    3. main   : étiquette de catégorie, puis les 7 rubriques
+                A. Contexte  B. Objectif  C. Démarche  D. Résultat
+                E. Compétences mobilisées  F. Preuves  G. Bilan
+    4. footer : copyright
+  ================================================================
+-->
+
+
+<!-- ===== 1. HEAD : réglages invisibles (titre de l'onglet, accents, mobile) ===== -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AshN</title>
+  <link rel="stylesheet" href="css/realisations.css">
+  <link rel="stylesheet" href="css/immersion.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <script src="js/menu.js" defer></script>
+  <script src="js/apophis.js" defer></script>   <!-- porte le coup à Apophis (data-blessure sur <body>) -->
+</head>
+
+
+<!-- ===== CORPS DE LA PAGE ===== -->
+<!-- VIIe heure (Apophis) en fond. data-blessure : ouvrir cette fiche porte un coup au serpent.
+     La fissure n'apparaît sur la liste que si une image de blessure porte le même nom dans
+     realisations.html (section 3) : à fournir par la session artistique (LIAISON). -->
+<body class="page-fiche immersif fond-apophis" data-blessure="ashn">
+
+  <!-- ===== 2. HEADER : titre principal et menu ===== -->
+  <header>
+    <h1>AshN</h1>
+
+    <!-- MENU : panneau latéral ouvrant (css/menu.css, js/menu.js), même bloc sur chaque page -->
+    <details class="menu">
+      <summary class="menu__declencheur"><span class="menu__icone" aria-hidden="true"></span>Menu</summary>
+      <nav class="menu__panneau" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="veille.html">Veille</a></li>
+          <li><a href="realisations.html">Réalisations</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </details>
+  </header>
+
+
+  <!-- ===== 3. MAIN : les 7 rubriques de la fiche ===== -->
+  <main class="fiche">
+
+    <!-- Lien de retour vers la liste des réalisations -->
+    <p class="retour"><a href="realisations.html">&larr; Retour à mes réalisations</a></p>
+
+    <!-- Étiquette : réalisation professionnelle SISR ou projet complémentaire (css/realisations.css, .fiche__categorie) -->
+    <p class="fiche__categorie">Création personnelle · complémentaire, hors réalisations professionnelles SISR</p>
+
+    <!-- *** A. CONTEXTE *** -->
+    <section>
+      <h2>Contexte</h2>
+      <p>AshN est mon projet artistique musical indépendant, inspiré de la mythologie égyptienne.</p>
+    </section>
+
+    <!-- *** B. OBJECTIF *** -->
+    <section>
+      <h2>Objectif</h2>
+      <p>Concevoir une identité artistique et publier des créations musicales, avec des outils numériques et une assistance par intelligence artificielle.</p>
+    </section>
+
+    <!-- *** C. DÉMARCHE *** -->
+    <section>
+      <h2>Démarche</h2>
+      <ul>
+        <li>Conception des thèmes, autour de la mythologie égyptienne.</li>
+        <li>Création musicale assistée par IA.</li>
+        <li>Préparation des visuels.</li>
+        <li>Distribution par DistroKid.</li>
+      </ul>
+    </section>
+
+    <!-- *** D. RÉSULTAT : état exact des sorties à vérifier (brief) *** -->
+    <section>
+      <h2>Résultat</h2>
+      <p>Des morceaux sont préparés pour la diffusion. L'état exact des sorties sera précisé avec les liens d'écoute.</p>
+    </section>
+
+    <!-- *** E. COMPÉTENCES : pas assimilé à une réalisation informatique (brief) *** -->
+    <section>
+      <h2>Compétences mobilisées</h2>
+      <p>Création personnelle : elle n'est pas présentée comme une réalisation informatique. Elle m'a fait travailler :</p>
+      <ul>
+        <li>l'organisation d'un projet créatif ;</li>
+        <li>la prise en main d'outils de création et de publication ;</li>
+        <li>la cohérence d'une identité, du nom aux visuels.</li>
+      </ul>
+    </section>
+
+    <!-- *** F. PREUVES : aucune trouvée publiquement, on n'en invente pas *** -->
+    <section>
+      <h2>Preuves</h2>
+      <p>Les liens d'écoute publics et les traces de publication datées seront ajoutés une fois vérifiés.</p>
+    </section>
+
+    <!-- *** G. BILAN *** -->
+    <section>
+      <h2>Bilan</h2>
+      <p>Ce projet prolonge mon goût pour la mythologie égyptienne, la même qui donne son univers à ce portfolio.</p>
+    </section>
+
+    <!-- *** SUITE DE LA TRAVERSÉE : revenir à la liste ou avancer vers la XIe heure (Compétences) *** -->
+    <nav class="traversee" aria-label="Suite de la traversée">
+      <a class="traversee__lien" href="realisations.html">Retour aux réalisations</a>
+      <a class="traversee__lien traversee__lien--suite" href="competences.html">Continuer la traversée</a>
+    </nav>
+
+  </main>
+
+
+  <!-- ===== 4. FOOTER : pied de page ===== -->
+  <footer>
+    <p>&copy; 2026 - Yohan Lassablière</p>
+  </footer>
+
+</body>
+</html>

@@ -3,31 +3,21 @@
 
 <!--
   ================================================================
-  PAGE : realisation-enquete-soc.html (fiche de réalisation : OSSATURE)
-  Ossature créée le 2026-12-12 sur le modèle de realisation-nexi-infection.html.
-  AUCUN fait, preuve ou résultat n'est inscrit : tout est à compléter par Yohan.
+  PAGE : realisation-enquete-soc.html (fiche de réalisation)
+  CATÉGORIE : Réalisation professionnelle · SISR
+  CONTENU : brief pédagogique « VII — Fiches de réalisations, version initiale » (LIAISON, 12 décembre 2026),
+            vérifié et complété avec : fiche descriptive AP1 (annexe VII-1-A), cahier des charges et procès-verbal de recette du 08/12/2026
+  RÈGLE : rien d'inventé. Ce qui reste à faire ou à vérifier est dit sur la page.
 
-  STYLE : css/realisations.css (lien de retour vers realisations.html)
+  STYLE : css/realisations.css (rubriques de fiche, section 6), css/immersion.css (décor, liens de traversée)
 
   PLAN DE LA PAGE
     1. head   : réglages invisibles pour le navigateur
-    2. header : titre principal et navigation
-    3. main   : les 7 rubriques de la fiche, dans cet ordre
-                A. Contexte
-                B. Objectif
-                C. Démarche
-                D. Résultat
-                E. Compétences mobilisées
-                F. Preuves
-                G. Bilan
+    2. header : titre principal et menu latéral
+    3. main   : étiquette de catégorie, puis les 7 rubriques
+                A. Contexte  B. Objectif  C. Démarche  D. Résultat
+                E. Compétences mobilisées  F. Preuves  G. Bilan
     4. footer : copyright
-
-  RÈGLES DU COURS
-    - Tout doit être VRAI et REFAISABLE par Yohan devant le jury.
-    - Pas de bilan vague du type "tout s'est bien passé".
-    - 2 à 4 preuves, dont au moins une trace datée.
-
-  Les zones marquées "A COMPLETER" attendent un texte de Yohan.
   ================================================================
 -->
 
@@ -45,17 +35,17 @@
 </head>
 
 
-<!-- ===== CORPS DE LA PAGE : tout ce que le visiteur voit ===== -->
-<!-- VIIe heure (Apophis) en fond. data-blessure : ouvrir cette fiche porte un coup au serpent ;
-     la fissure apparaîtra au retour sur « Mes réalisations » (js/apophis.js). -->
+<!-- ===== CORPS DE LA PAGE ===== -->
+<!-- VIIe heure (Apophis) en fond. data-blessure : ouvrir cette fiche porte un coup au serpent.
+     La fissure n'apparaît sur la liste que si une image de blessure porte le même nom dans
+     realisations.html (section 3) : à fournir par la session artistique (LIAISON). -->
 <body class="page-fiche immersif fond-apophis" data-blessure="enquete-soc">
 
-  <!-- ===== 2. HEADER : titre principal et navigation ===== -->
+  <!-- ===== 2. HEADER : titre principal et menu ===== -->
   <header>
     <h1>Enquête SOC</h1>
 
-    <!-- MENU : panneau latéral ouvrant (css/menu.css, js/menu.js), même bloc sur chaque page.
-         <details> s'ouvre au clic sur <summary>, même sans JavaScript. Les 5 sections du cours. -->
+    <!-- MENU : panneau latéral ouvrant (css/menu.css, js/menu.js), même bloc sur chaque page -->
     <details class="menu">
       <summary class="menu__declencheur"><span class="menu__icone" aria-hidden="true"></span>Menu</summary>
       <nav class="menu__panneau" aria-label="Navigation principale">
@@ -77,54 +67,86 @@
     <!-- Lien de retour vers la liste des réalisations -->
     <p class="retour"><a href="realisations.html">&larr; Retour à mes réalisations</a></p>
 
+    <!-- Étiquette : réalisation professionnelle SISR ou projet complémentaire (css/realisations.css, .fiche__categorie) -->
+    <p class="fiche__categorie">Réalisation professionnelle · SISR</p>
+
     <!-- *** A. CONTEXTE *** -->
     <section>
       <h2>Contexte</h2>
-      <p class="a-completer">A COMPLETER : de quoi s'agissait-il, pour quel besoin, dans quel cadre, à quelle période ?</p>
+      <p>À mon initiative, j'ai proposé à NEXA Digital School un atelier interactif pour le salon Your Future : faire découvrir aux visiteurs le métier d'analyste SOC et les sensibiliser aux risques de l'hameçonnage. Je l'ai réalisé seul, à partir du 4 novembre 2026.</p>
+      <p>Le kiosque autonome sous Ubuntu et l'atelier forment une seule et même infrastructure : ils sont présentés ensemble ici.</p>
     </section>
 
     <!-- *** B. OBJECTIF *** -->
     <section>
       <h2>Objectif</h2>
-      <p class="a-completer">A COMPLETER : quel résultat précis devait être obtenu ?</p>
+      <p>Mettre en place un environnement virtualisé et contrôlé, qui héberge une simulation d'incident de cybersécurité pour un public non initié, sans véritable logiciel malveillant. La solution doit :</p>
+      <ul>
+        <li>restreindre les accès au système ;</li>
+        <li>fonctionner sans Internet ;</li>
+        <li>séparer les services ;</li>
+        <li>se remettre à zéro rapidement entre deux visiteurs ;</li>
+        <li>limiter la collecte de données personnelles.</li>
+      </ul>
+      <p>Un dispositif complémentaire remet un souvenir de participation en PDF, récupérable sur un téléphone connecté à un Wi-Fi local.</p>
     </section>
 
-    <!-- *** C. DEMARCHE *** -->
+    <!-- *** C. DÉMARCHE (et environnement) *** -->
     <section>
       <h2>Démarche</h2>
-      <p class="a-completer">A COMPLETER : comment as-tu procédé ? Au moins une phrase du type "j'ai choisi X plutôt que Y parce que ..."</p>
+      <p><strong>Environnement :</strong> ordinateur portable Dell sous Windows 11, Oracle VirtualBox, Ubuntu 26.04 LTS, Firefox en mode kiosque, Python pour les services web locaux, scripts Bash et Batch, pare-feu Windows, point d'accès Wi-Fi local.</p>
+      <h3>1. Conception</h3>
+      <p>Un poste hôte Windows 11 et une machine virtuelle Ubuntu. Le service de simulation et le service de distribution des PDF sont séparés.</p>
+      <h3>2. Installation et déploiement</h3>
+      <p>Création de la machine virtuelle « AtelierSOC », serveur web local en Python, Firefox en mode kiosque, installation et lancement automatisés par scripts.</p>
+      <h3>3. Sécurisation</h3>
+      <ul>
+        <li>Accès au système restreints et raccourcis clavier désactivés.</li>
+        <li>Le serveur de simulation n'écoute que sur la boucle locale de la machine virtuelle (127.0.0.1) : il n'est pas joignable depuis le Wi-Fi des visiteurs.</li>
+        <li>Relance automatique du navigateur s'il est fermé.</li>
+        <li>Collecte et conservation des données des visiteurs limitées.</li>
+      </ul>
+      <h3>4. Exploitation</h3>
+      <p>Instantanés de la machine virtuelle et restauration automatisée, vérification du fonctionnement sans Internet, tests fonctionnels et correction d'anomalies.</p>
     </section>
 
-    <!-- *** D. RESULTAT *** -->
+    <!-- *** D. RÉSULTAT : le PV de recette n'est PAS présenté comme intégralement réussi (brief) *** -->
     <section>
       <h2>Résultat</h2>
-      <p class="a-completer">A COMPLETER : ce que tu as produit, avec renvoi aux preuves ci-dessous</p>
+      <p>La machine virtuelle AtelierSOC, les scripts d'installation, de verrouillage et de restauration, l'application de simulation et le service local de distribution des PDF sont réalisés.</p>
+      <p>La génération du diplôme et sa récupération sur téléphone ont été confirmées en usage. La recette complète reste à finaliser : les résultats des cas restants doivent encore être consignés dans le procès-verbal.</p>
     </section>
 
-    <!-- *** E. COMPETENCES MOBILISEES *** -->
+    <!-- *** E. COMPÉTENCES : celles cochées par Yohan sur sa fiche AP1 (bloc SISR) *** -->
     <section>
       <h2>Compétences mobilisées</h2>
-      <p class="a-completer">A COMPLETER : 2 à 4 compétences, intitulés exacts du référentiel, une phrase de justification chacune</p>
+      <ul>
+        <li><strong>Concevoir une solution d'infrastructure réseau :</strong> architecture hôte et machine virtuelle, séparation des services, Wi-Fi local dédié.</li>
+        <li><strong>Installer, tester et déployer une solution d'infrastructure réseau :</strong> machine virtuelle, serveur web local, mode kiosque, scripts d'installation.</li>
+        <li><strong>Exploiter, dépanner et superviser une solution d'infrastructure réseau :</strong> instantanés et restauration, tests sans Internet, correction d'anomalies.</li>
+      </ul>
     </section>
 
-    <!-- *** F. PREUVES *** -->
+    <!-- *** F. PREUVES : documents réels retrouvés sur le poste de Yohan, présentés à l'oral (pas publiés en ligne) *** -->
     <section>
       <h2>Preuves</h2>
-      <p class="a-completer">A COMPLETER : 2 à 4 preuves, dont au moins une trace datée (captures, journal, rapport). Aucune n'est ajoutée tant que Yohan ne les fournit pas.</p>
+      <p>Documents présentés au jury le jour de l'épreuve :</p>
+      <ul>
+        <li>Cahier des charges de l'atelier « Enquête SOC », daté du 8 décembre 2026.</li>
+        <li>Procès-verbal de recette, daté du 8 décembre 2026 (recette en cours).</li>
+        <li>Guide de l'atelier SOC.</li>
+        <li>La machine virtuelle AtelierSOC et ses scripts, consultables sur mon poste.</li>
+      </ul>
     </section>
 
     <!-- *** G. BILAN *** -->
     <section>
       <h2>Bilan</h2>
-      <p class="a-completer">A COMPLETER : difficultés rencontrées, ce que tu as appris, ce que tu ferais autrement</p>
+      <p>Ce projet m'a fait pratiquer la virtualisation, la sécurisation d'un poste laissé en libre accès et la remise en état rapide par instantané. Il m'a aussi appris à rédiger un cahier des charges et un procès-verbal de recette.</p>
+      <p>Prochaine étape : terminer la recette et consigner les résultats de tous les cas de test.</p>
     </section>
 
-    <!-- *** SUITE DE LA TRAVERSÉE : revenir à la liste ou avancer (css/immersion.css, section 6) ***
-         Ce sont de simples liens soulignés (style voulu par Yohan).
-         « Continuer » suit l'ordre de la traversée (LIAISON, sections 24 à 26) :
-         Seuil → I Accueil → IV Domaine de Sokar (Veille) → VII Apophis (Réalisations)
-         → XI Pesée du cœur (Compétences) → XII Champs de roseaux (Contact). (LIAISON, sections 24 à 26)
-         L'étape Cybersécurité n'existe pas encore : après les réalisations, on va aux Compétences. -->
+    <!-- *** SUITE DE LA TRAVERSÉE : revenir à la liste ou avancer vers la XIe heure (Compétences) *** -->
     <nav class="traversee" aria-label="Suite de la traversée">
       <a class="traversee__lien" href="realisations.html">Retour aux réalisations</a>
       <a class="traversee__lien traversee__lien--suite" href="competences.html">Continuer la traversée</a>

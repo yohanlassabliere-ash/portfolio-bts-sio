@@ -5,7 +5,15 @@
              au retour sur « Mes réalisations », une fissure apparaît sur lui.
    AUTEUR  : Yohan Lassablière (code intégré avec Claude, 2026-12-12)
    LIÉ À   : realisations.html (affiche les blessures)
-             realisation-nexi-infection.html, realisation-enquete-soc.html (portent le coup)
+             les cinq fiches portent le coup (data-blessure sur <body>) :
+               realisation-enquete-soc.html "enquete-soc", realisation-glpi.html "glpi",
+               realisation-stay-shift.html "stay-shift", realisation-nexi-infection.html "nexi",
+               realisation-ashn.html "ashn"
+             ADAPTATION À LA LISTE (brief VII, 2026-12-12) : le nombre de coups pour abattre Apophis
+             est le nombre d'IMAGES de blessure présentes dans realisations.html. Aujourd'hui : 2
+             (nexi, enquete-soc). Une fiche sans image correspondante note son coup sans rien
+             afficher ni bloquer. Pour l'ajouter : une <img class="blessure" data-blessure="glpi">
+             dans realisations.html + sa position dans css/immersion.css section 7 (visuels : Work).
              css/immersion.css, section 7 (position et éclat des blessures)
    CONSIGNE : assets/visuels/apophis/blessures-statiques/README.md
 

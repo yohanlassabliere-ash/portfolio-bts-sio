@@ -150,6 +150,27 @@ main a:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
 .fiche img { max-width: 100%; height: auto; }
 .a-completer { font-style: italic; opacity: 0.85; }   /* texte « A COMPLETER » visible pour Yohan */
 
+/* 6a. Brief VII (2026-12-12) : étiquette de catégorie en tête de fiche
+   (« Réalisation professionnelle · SISR » ou « … complémentaire, hors réalisations professionnelles SISR ») */
+.fiche__categorie {
+  display: inline-block;
+  margin: 0 0 1.5rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--or);
+  border-radius: 3px;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--or);
+}
+.fiche h3 { margin: 1.1rem 0 0.3rem; font-size: 1.1rem; color: var(--or); }
+/* Captures avec légende (figure + figcaption) */
+.fiche__capture { margin: 1rem 0 1.5rem; }
+.fiche__capture figcaption { margin-top: 0.4rem; font-size: 0.9rem; font-style: italic; opacity: 0.85; }
+
+/* 6c. Liste des réalisations : les deux groupes (SISR, puis projets complémentaires) */
+.groupe-projets { margin: 0 0 2.2rem; }
+.groupe-projets h2 { margin: 0 0 0.6rem; font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+
 /* 6b. Les liens « Retour aux réalisations » et « Continuer la traversée » :
    leur style est commun à toutes les étapes, il est dans css/immersion.css (section 6). */
 

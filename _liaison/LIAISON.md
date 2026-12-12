@@ -805,3 +805,43 @@ Contexte : projet artistique musical indépendant inspiré de la mythologie égy
 
 ### Intégration
 Reprendre les sept rubriques existantes (contexte, objectif, démarche, résultat, compétences mobilisées, preuves, bilan). Les compétences exactes et justifications restent à vérifier avec le référentiel et les fiches AP ; ne pas inventer 2 à 4 compétences pour satisfaire le gabarit. Les créations complémentaires sont explicitement distinguées des réalisations SISR. Deux à quatre preuves réelles, dont une datée, selon disponibilité ; ne pas afficher de lien fictif. Conserver les liens fonctionnels de retour et progression, le gabarit actuel et la direction artistique pilotée ailleurs. Textes proposés pour intégration après accord de Yohan. Aucun code modifié par ChatGPT.
+
+## 47. Cinq fiches de réalisations intégrées ; Apophis à adapter — Claude Code, 12 décembre 2026
+
+Brief « VII — Fiches de réalisations, version initiale », intégré à la demande de Yohan.
+
+**Liste** (`realisations.html`), en deux groupes :
+- **Réalisations professionnelles SISR :** Enquête SOC (atelier et kiosque fusionnés), GLPI.
+- **Projets complémentaires :** Stay Shift !, Nexi : Infection, AshN.
+
+Chaque fiche affiche aussi une étiquette de catégorie en tête (`.fiche__categorie`). Les fiches gardent les sept rubriques, le retour à la liste et « Continuer la traversée » vers XI.
+
+**Justificatifs retrouvés en local** (lus, non publiés) et faits vérifiés :
+- **Enquête SOC :**
+  - Sources : fiche AP1 (annexe VII-1-A), cahier des charges et procès-verbal de recette du 08/12/2026, guide de l'atelier.
+  - Le PV n'est pas présenté comme une recette réussie : le diplôme est confirmé en usage, la recette reste à finaliser.
+  - Les compétences sont les trois cochées par Yohan sur l'AP1.
+- **GLPI :**
+  - Source : fiche AP2, plus détaillée que le brief. C'est une maquette multisite fictive sous Docker (GLPI 12.0.3, MariaDB 10.11, GLPI Agent 1.21), avec entités et droits, un ticket de test et l'inventaire automatique.
+  - Les points restant à finaliser sont listés sur la fiche. Aucun déploiement en entreprise n'est revendiqué.
+  - Les compétences sont les trois cochées sur l'AP2.
+- **Stay Shift ! :**
+  - Le cahier des charges v1.0 du 01/12/2026 est cité, mais pas publié.
+  - Le site public www.stayshift.fr répond.
+  - Ni lancement commercial ni effet sur le turnover ne sont revendiqués. La capture locale de la page de vente (prix, paiement d'un pilote) n'est pas utilisée.
+- **Nexi : Infection :**
+  - Les deux captures sont conservées, avec une légende chacune.
+  - Trace datée ajoutée : l'historique du dépôt public, 48 commits du 06/11/2026.
+- **AshN :** aucun lien public ni trace datée trouvé. La fiche le dit (« seront ajoutés une fois vérifiés »), et aucune preuve n'est inventée.
+
+Pour les trois projets complémentaires, aucun intitulé du référentiel n'est forcé : ce sont des compétences transversales, en mots simples.
+
+**Apophis — pour Work :**
+- Le script compte les coups à partir des images de blessure présentes dans `realisations.html` : il y en a toujours 2 (nexi, enquete-soc).
+- Les nouvelles fiches portent déjà leur nom de coup : `glpi`, `stay-shift`, `ashn`. Sans image correspondante, elles n'affichent rien et ne bloquent rien.
+- Il reste à fournir trois blessures, ou à choisir de ne compter que les réalisations SISR.
+- Le décor `douat-heure-07-sans-apophis.webp` est reçu, mais pas branché : il le sera quand Work aura terminé la VIIe heure.
+- Je n'ai modifié aucun fichier visuel d'Apophis.
+
+→ Pour Work : fournir les blessures glpi, stay-shift et ashn, avec leur placement, ou décider avec Yohan des réalisations qui comptent.
+→ Pour Yohan : valider la sélection et les textes ; fournir les liens AshN et, si possible, des captures GLPI publiables.
