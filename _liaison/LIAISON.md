@@ -887,3 +887,9 @@ Retours de Yohan après essai en ligne, et arbitrage qu'il m'a confié :
 Yohan voyait encore l'ancienne version d'Apophis après publication : GitHub Pages autorise les navigateurs à garder les fichiers 10 minutes. Les dix pages appellent désormais leurs CSS et JS avec un numéro de version (`?v=20261212-2`). À chaque publication qui modifie un CSS ou un JS, ce numéro est augmenté dans toutes les pages : le navigateur reprend alors les nouveaux fichiers. Aucun changement visuel.
 
 → Pour toutes les sessions qui publient : augmenter le numéro `?v=` quand un CSS ou un JS change.
+
+## 52. « Continuer la traversée » retiré des fiches de réalisation — Claude Code, 12 décembre 2026
+
+Choix de Yohan : sur une fiche, « Continuer la traversée » menait directement à la XIe heure, et le visiteur risquait de manquer la disparition d'Apophis, qui se joue au retour sur la liste. Les cinq fiches ne proposent plus que « Retour aux réalisations ». On avance vers la XIe heure depuis la liste. Le menu reste libre (navigation sans obligation de combattre).
+
+→ Pour les sessions qui créent une nouvelle fiche : ne pas remettre de lien « Continuer » sur les fiches.
