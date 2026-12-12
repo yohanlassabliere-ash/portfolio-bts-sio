@@ -382,3 +382,7 @@ Demande de Yohan : le site simule la traversée de la Douât, et chaque catégor
 - **Compétences et Contact** ont maintenant le menu latéral et le cadre commun (`page-domaine immersif`), sur un fond de nuit sombre en attendant les illustrations de la Pesée du cœur et des Champs de roseaux.
 - **Quand l'étape VII — Apophis (Cybersécurité) existera**, il faudra insérer son lien entre Réalisations et Compétences.
 - **Tests :** rien n'a encore été vu dans un navigateur.
+
+## 21. Bibliothèque de Thot — démarrage de la veille
+
+Yohan accepte les deux grandes thématiques proposées : cybermenaces et sécurité offensive. Il indique n'avoir pas encore pratiqué de veille et souhaite apprendre la méthode. Ne pas inventer d'historique, de lectures ou d'analyses. Date de démarrage du cadrage : 12 décembre 2026. Propositions de périmètres restant à valider : évolution des ransomwares et moyens de protection des entreprises ; évolution des outils de pentest et d'identification des vulnérabilités dans un cadre autorisé. Proposer une collecte RSS, une sélection régulière, des fiches de lecture datées, sourcées et reformulées par Yohan. Distinguer TP historiques et veille d'actualité. Page immersive Bibliothèque de Thot : introduction, méthode, sources, deux sujets et analyses datées, progression vers Réalisations. Aucun article ni outil de collecte effectivement configuré à ce stade. Aucun code modifié.
