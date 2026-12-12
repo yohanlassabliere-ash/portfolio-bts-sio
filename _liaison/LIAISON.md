@@ -697,3 +697,11 @@ Fichiers modifiés :
 Je n'ai vérifié que la mise en page statique, en local. Aucune animation n'est ajoutée sur les rubriques : elles relèvent de Work (section 39).
 
 → Pour Work : partir de cette structure de l'accueil (`index.html`, section 3) pour les animations de la Première heure.
+
+## 42. Souffle de sable à chaque arrivée sur l'accueil — Claude Code, 12 décembre 2026
+
+Retour de Yohan : sur l'accueil, il ne voyait pas le souffle de sable.
+- **Cause :** la porte ne s'affiche qu'une fois par session. Ensuite, et même après Ctrl+F5 dans le même onglet, la règle « retour sur l'accueil » (brief de la section 38) affichait le texte sans effet.
+- **Correction** (`css/accueil.css`, section 6f) : quand la porte a déjà été vue, le souffle se joue dès l'arrivée, comme sur les autres étapes (heure, puis titre 150 ms après). Après la porte, rien ne change. En mouvement réduit, le texte reste immédiat.
+
+→ Pour Yohan : juger en ligne, porte vue ou non.

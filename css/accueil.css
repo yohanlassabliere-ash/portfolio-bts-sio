@@ -237,9 +237,13 @@ body.intro-ouverte { overflow: hidden; }
    classe .intro-vue sur <html> AVANT l'affichage. Pas de porte, lignes déjà visibles. */
 .js.intro-vue .porte { display: none; }
 .js.intro-vue .panorama__ligne { opacity: 1; transition: none; }
-/* Retour sur l'accueil : texte affiché tout de suite, sans souffle (brief) */
-.js.intro-vue .panorama .souffle { -webkit-mask-position: 0 0; mask-position: 0 0; animation: none; }
-.js.intro-vue .panorama .souffle::after { animation: none; }
+/* Retour sur l'accueil (porte déjà vue dans la session) : comme sur les autres étapes,
+   le souffle se joue dès l'arrivée, sans attendre la porte (retour de Yohan, 2026-12-12 ;
+   le brief prévoyait un affichage immédiat, mais l'accueil paraissait alors sans effet). */
+.js.intro-vue .panorama .souffle { animation: souffle-texte var(--souffle-duree) var(--souffle-rythme) var(--souffle-debut) both; }
+.js.intro-vue .panorama .souffle::after { animation: souffle-lisere var(--souffle-duree) var(--souffle-rythme) var(--souffle-debut) both; }
+.js.intro-vue .panorama .souffle + .souffle,
+.js.intro-vue .panorama .souffle + .souffle::after { animation-delay: calc(var(--souffle-debut) + var(--souffle-pas)); }
 
 
 /* ===== 8. LE CONTENU DE L'ACCUEIL, POSÉ SUR LE PAYSAGE ===== */
