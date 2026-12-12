@@ -7,7 +7,7 @@
 
   PLAN DE LA PAGE
     1. head   : réglages invisibles pour le navigateur
-    2. header : titre principal et navigation
+    2. header : titre principal et menu latéral (dernière étape : les Champs de roseaux)
     3. main   : le contenu, en 3 sections
                 A. Introduction
                 B. Mes logiciels (tableau)
@@ -24,27 +24,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mon champ de roseaux</title>
+
+  <!-- Cadre commun des étapes (css/immersion.css) et panneau de navigation latéral (css/menu.css, js/menu.js) -->
+  <link rel="stylesheet" href="css/immersion.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <script src="js/menu.js" defer></script>
 </head>
 
 
-<!-- ===== CORPS DE LA PAGE : tout ce que le visiteur voit ===== -->
-<body>
+<!-- ===== CORPS DE LA PAGE : tout ce que le visiteur voit =====
+     "page-domaine immersif" : même cadre que les autres étapes.
+     DERNIÈRE ÉTAPE de la traversée (les Champs de roseaux) : pas de « Continuer la traversée ».
+     Pas encore d'illustration : fond de nuit sombre. Quand elle sera prête, ajouter "fond-roseaux". -->
+<body class="page-domaine immersif">
 
-  <!-- ===== 2. HEADER : titre principal et navigation ===== -->
+  <!-- ===== 2. HEADER : titre principal et menu ===== -->
   <header>
     <h1>Contact</h1>
     <p>Mon champ de roseaux</p>
 
-    <!-- Navigation : même bloc sur chaque page. Les 5 sections imposées par le cours du professeur. -->
-    <nav>
-      <ul>
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="competences.html">Compétences</a></li>
-        <li><a href="realisations.html">Réalisations</a></li>
-        <li><a href="veille.html">Veille</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
+    <!-- MENU : panneau latéral ouvrant (css/menu.css, js/menu.js), même bloc sur chaque page.
+         <details> s'ouvre au clic sur <summary>, même sans JavaScript. Les 5 sections du cours. -->
+    <details class="menu">
+      <summary class="menu__declencheur"><span class="menu__icone" aria-hidden="true"></span>Menu</summary>
+      <nav class="menu__panneau" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="veille.html">Veille</a></li>
+          <li><a href="realisations.html">Réalisations</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </details>
   </header>
 
 

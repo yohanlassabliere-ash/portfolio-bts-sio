@@ -365,3 +365,20 @@ Publié avec l'accord de Yohan. Aucun bandeau ne subsiste sur le site.
 - **L'animation de transition** entre domaines (section 18) n'est pas faite.
 - **Les tests** : le site n'a pas été vu dans un navigateur, faute de serveur local autorisé. Il faut vérifier le contraste, le cadrage sur mobile et le défilement sur iPhone.
 - **Ajouté ensuite, à la demande de Yohan (section 20 de ChatGPT) :** bouton « Continuer la traversée » sur `realisations.html`, après la liste, vers `competences.html`. Il apparaît en dernier dans le balayage de sable (`apparition--5`). Les boutons des fiches sont conservés.
+
+## 22. « Continuer la traversée » sur chaque étape, en lien souligné — 12 décembre 2026
+
+Demande de Yohan : le site simule la traversée de la Douât, et chaque catégorie en est une étape. Le lien « Continuer la traversée » doit donc figurer partout. Style voulu : un texte souligné de type lien, et non plus un bouton jaune.
+
+| Étape | « Continuer la traversée » mène à |
+|---|---|
+| I — Accueil / À propos (`index.html`) | Veille |
+| Bibliothèque de Thot (`veille.html`) | Réalisations |
+| IV — Domaine de Sokar (`realisations.html` et les deux fiches) | Compétences ; les fiches gardent aussi « Retour aux réalisations » |
+| Pesée du cœur (`competences.html`) | Contact |
+| Champs de roseaux (`contact.html`) | Aucun lien : c'est la dernière étape |
+
+- **Style :** il est commun à toutes les étapes et se trouve dans `css/immersion.css`, section 6, et non plus dans `realisations.css`. Le texte est souligné, en or et un peu plus grand pour « Continuer », suivi d'une flèche. « Retour » est en blanc chaud. Il n'y a ni cadre ni fond plein.
+- **Compétences et Contact** ont maintenant le menu latéral et le cadre commun (`page-domaine immersif`), sur un fond de nuit sombre en attendant les illustrations de la Pesée du cœur et des Champs de roseaux.
+- **Quand l'étape VII — Apophis (Cybersécurité) existera**, il faudra insérer son lien entre Réalisations et Compétences.
+- **Tests :** rien n'a encore été vu dans un navigateur.

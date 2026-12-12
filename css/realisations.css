@@ -151,21 +151,8 @@ main a:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
 .fiche img { max-width: 100%; height: auto; }
 .a-completer { font-style: italic; opacity: 0.85; }   /* texte « A COMPLETER » visible pour Yohan */
 
-/* 6b. Bas de fiche : revenir ou avancer dans la traversée (deux liens en forme de bouton) */
-.traversee { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; margin: 2.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--or); }
-.traversee__bouton {
-  display: inline-flex; align-items: center;
-  min-height: 44px; padding: 0.6rem 1.4rem; box-sizing: border-box;
-  border: 1px solid var(--or); border-radius: 999px;   /* même forme de cartouche que le menu */
-  color: var(--texte-clair); text-decoration: none;
-}
-.traversee__bouton:hover { background: rgba(240, 192, 96, 0.12); }   /* lueur transparente */
-.traversee__bouton--suite { text-shadow: none; }                      /* texte sombre sur or : pas d'ombre */
-.traversee__bouton--suite { background: var(--or); color: var(--pierre); }   /* l'action principale : avancer */
-.traversee__bouton--suite::after { content: " \2192"; white-space: pre; }
-.traversee__bouton--suite:hover { background: #ffd982; }
-/* Sur la page liste : un seul bouton, aligné à droite, sans second filet (la liste a déjà le sien) */
-.traversee--liste { justify-content: flex-end; border-top: none; margin-top: 2rem; padding-top: 0; }
+/* 6b. Les liens « Retour aux réalisations » et « Continuer la traversée » :
+   leur style est commun à toutes les étapes, il est dans css/immersion.css (section 6). */
 
 
 /* ===== 7. PIED DE PAGE ===== */
