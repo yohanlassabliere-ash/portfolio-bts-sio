@@ -665,3 +665,10 @@ VII — Apophis : arrivée intacte, respiration profonde, mouvements organiques,
 ## Animation de la onzième heure — validation Yohan
 
 XI — Pesée du cœur : oscillations lentes des plateaux, battements subtils du cœur et pulsation rouge, ondulation et rayonnement doré de la plume de Maât, gestes discrets d'Anubis et de Thot écrivant, respiration d'Ammit et regard fixé sur le cœur, Osiris immobile et majestueux, flammes vacillantes, poussières dorées et faisceaux sacrés. Au clic sur Poursuivre la traversée : stabilisation de la balance à l'équilibre, illumination de la plume, propagation de lumière dorée dans le tribunal, Ammit baisse la tête, puis départ de la barque vers XII. Jugement favorable, défunt juste de voix (Maâ-Kherou). Séquence artistique non conditionnée à la consultation de toutes les compétences ; navigation libre et mouvement réduit. Work vérifie la faisabilité du détourage et des mouvements, coordonne l'intégration avec Claude. Aucun code ni visuel modifié par ChatGPT.
+
+
+## Animation de la douzième heure et clôture — validation Yohan
+
+XII — Champs de roseaux : ondulations naturelles des roseaux et du blé, reflets dorés et petites vagues, rayonnement solaire doux, pulsations dorées de Khépri, mouvements subtils de la plume et des vêtements de Maât, pharaon immobile contemplant l'horizon avec vêtements animés par la brise, particules dorées, oiseaux lointains et faisceaux lumineux. Rythme apaisant. Barque stationnaire pendant la lecture.
+
+Clôture validée : bouton « Achever la traversée », puis progression lente de la barque vers le soleil levant, envahissement progressif de l'écran par la lumière et fondu doré. Écran final : « XII — L'ACCOMPLISSEMENT », « Toute fin est une renaissance. », « Merci d'avoir partagé ma traversée. », Yohan Lassablière, BTS SIO — SISR, lien fonctionnel « Recommencer la traversée ». Coordonnées accessibles sans déclencher la séquence ; navigation libre, alternative sans mouvement et sans blocage. Work réalise les animations selon faisabilité, Claude intègre en coordination. Aucun code ni visuel modifié par ChatGPT.
