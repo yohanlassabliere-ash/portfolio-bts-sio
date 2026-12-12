@@ -552,3 +552,14 @@ Hors image, une remarque déjà présente avant ce changement : la page affiche 
 → Pour Yohan : il reste l'illustration de la XIIe heure (Champs de roseaux, page Contact) et le décor de la VIIe heure sans Apophis (section 33).
 
 **Correctif, même jour :** Yohan constate en ligne que les blessures n'apparaissent pas au retour. La cause : les fissures sont posées sur la couche d'Apophis, qui s'efface. Faute de décor sans Apophis, seules les fissures s'estompaient, à moitié après la première fiche, puis totalement après la seconde. L'effacement est donc suspendu (``data-effacement="attente"`` sur ``.decor-scene`` dans ``realisations.html``, vérifié par ``js/apophis.js``), et les fissures restent pleinement visibles. Une fois le décor sans Apophis déposé, il faudra brancher son adresse dans ``css/immersion.css``, section 7, puis passer l'attribut à ``"actif"``.
+
+
+## 35. XIIe heure — composition finale validée par Yohan — 12 décembre 2026
+
+Contact : La renaissance solaire / Les Champs de roseaux. Fusion artistique assumée de la fin du voyage solaire de l'Amdouat et des Champs de roseaux du Livre des morts (chapitre 110), sans présenter la scène comme une restitution historique littérale.
+
+Composition validée : même point de vue immersif depuis la barque ; Rê sous sa forme de Khépri (scarabée), à gauche à son emplacement habituel, sans second scarabée ; Maât assise à droite, remplaçant Seth, symbolisant l'ordre cosmique restauré ; un pharaon debout de dos à la proue, coiffé du némès, vêtu de lin blanc et d'ornements dorés, contemplant les Champs de roseaux. Le pharaon symbolise le défunt justifié et le visiteur arrivé au terme de son parcours. Cette configuration de l'équipage est une liberté artistique.
+
+La barque quitte les dernières ténèbres de la Douât, avec des parois évoquant le passage du serpent régénérateur, vers un paysage monumental de champs fertiles, roseaux, blé, palmiers et canaux paisibles. Soleil levant entre deux montagnes, lumière dorée et halo autour du pharaon ; symétrie narrative avec l'horizon occidental de la première heure. Palette or, vert et ambre, réalisme cinématographique, atmosphère sacrée et apaisée, sans aspect touristique. Shou accueillant le soleil à l'horizon reste une option non arbitrée, non obligatoire. Préserver la lisibilité du contenu HTML, le cadrage panoramique et la cohérence des illustrations existantes.
+
+Correction de continuité confirmée par Yohan : Maât remplace Oupouaout à la proue des heures VII et XI ; Seth reste à droite dans ces deux scènes. Les visuels VII et XI ont été produits. La XIIe heure peut être générée immédiatement sur cette base. Aucun code ni visuel modifié par ChatGPT.
