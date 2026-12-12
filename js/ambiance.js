@@ -123,7 +123,8 @@
   var CLE_TRANSITION = "douat-transition";
   var arrivee = null;
   try { arrivee = window.sessionStorage.getItem(CLE_TRANSITION); window.sessionStorage.removeItem(CLE_TRANSITION); } catch (e) { /* ignoré */ }
-  if (arrivee && !reduit) {
+  /* "video" : on arrive de la vidéo I → IV, dont la dernière image est déjà ce décor : pas de voile */
+  if (arrivee && arrivee !== "video" && !reduit) {
     var voileArrivee = document.createElement("div");
     voileArrivee.className = "traversee-voile traversee-voile--" + arrivee + " est-plein";
     voileArrivee.setAttribute("aria-hidden", "true");
@@ -147,6 +148,7 @@
     var cible = (lien.getAttribute("href") || "").split("#")[0];
     var type = TYPES[cible];
     if (!type) { return; }
+    if (VIDEOS[cible] && lireVideo(e, lien, VIDEOS[cible])) { return; }   /* I → IV : vidéo (section 3b) */
     e.preventDefault();
     try { window.sessionStorage.setItem(CLE_TRANSITION, type); } catch (err) { /* ignoré */ }
     document.documentElement.classList.add("traversee-en-cours");   /* l'interface s'efface (css section 9) */
@@ -157,11 +159,83 @@
     requestAnimationFrame(function () { voile.classList.add("est-plein"); });
     setTimeout(function () { window.location.href = lien.href; }, 1300);
   });
+  /* ================================================================
+     3b. LES TRANSITIONS EN VIDÉO (brief docs/consignes-en-cours.md « I → IV — Première traversée »)
+        I → IV : clip Gemini de 7,8 s (assets/visuels/animations-douat/transition-i-iv-gemini.mp4),
+        muet, sans son, plein écran, cadrage « cover » comme le décor ; il contient déjà la brume
+        et le feu de la barque serpentine, et sa dernière image est Ro-Sétaou : la Veille s'ouvre
+        dessus, et son titre est révélé par le souffle de sable.
+        Sécurités : bouton « Passer la séquence » ; si la lecture échoue ou tarde, la Veille s'ouvre
+        directement ; sans JavaScript ou en mouvement réduit, le lien mène directement à la Veille.
+     ================================================================ */
+  var VIDEOS = { "veille.html": "assets/visuels/animations-douat/transition-i-iv-gemini.mp4" };
+
+  /* Préchargement : quand le bouton « Continuer » approche de l'écran, le navigateur télécharge déjà le clip */
+  var prechargees = {};
+  function precharger(src) {
+    if (prechargees[src]) { return; }
+    var v = document.createElement("video");
+    v.preload = "auto"; v.muted = true; v.src = src;
+    prechargees[src] = v;
+  }
+  if (!reduit && "IntersectionObserver" in window) {
+    Array.prototype.forEach.call(document.querySelectorAll("a.traversee__lien--suite"), function (a) {
+      var src = VIDEOS[(a.getAttribute("href") || "").split("#")[0]];
+      if (!src) { return; }
+      var obs = new IntersectionObserver(function (entrees) {
+        if (entrees[0].isIntersecting) { obs.disconnect(); precharger(src); }
+      }, { rootMargin: "0px 0px 600px 0px" });
+      obs.observe(a);
+    });
+  }
+
+  function lireVideo(e, lien, src) {
+    e.preventDefault();
+    var parti = false;
+    function partir(type) {
+      if (parti) { return; }
+      parti = true;
+      try { window.sessionStorage.setItem(CLE_TRANSITION, type); } catch (err) { /* ignoré */ }
+      window.location.href = lien.href;
+    }
+    document.documentElement.classList.add("traversee-en-cours");   /* l'interface s'efface */
+    var bloc = document.createElement("div");
+    bloc.className = "traversee-video";
+    var video = document.createElement("video");
+    video.setAttribute("aria-hidden", "true");
+    video.muted = true;                  /* muet : obligatoire pour la lecture automatique */
+    video.playsInline = true;            /* iPhone : dans la page, pas en plein écran natif */
+    video.setAttribute("playsinline", "");
+    video.preload = "auto";
+    video.src = src;
+    var passer = document.createElement("button");
+    passer.type = "button";
+    passer.className = "traversee-video__passer";
+    passer.textContent = "Passer la séquence";
+    passer.addEventListener("click", function () { partir("video"); });
+    bloc.appendChild(video);
+    bloc.appendChild(passer);
+    document.body.appendChild(bloc);
+    requestAnimationFrame(function () { bloc.classList.add("est-visible"); });
+    passer.focus({ preventScroll: true });
+
+    video.addEventListener("ended", function () { partir("video"); });   /* fin du clip : la Veille s'ouvre */
+    video.addEventListener("error", function () { partir("tenebres"); });  /* fichier introuvable : direct */
+    var lecture = video.play();
+    if (lecture && lecture.catch) { lecture.catch(function () { partir("tenebres"); }); }
+    /* Filet : si le clip ne démarre pas dans les 4 s (réseau lent), ou dure trop, on part quand même */
+    var demarre = false;
+    video.addEventListener("playing", function () { demarre = true; });
+    setTimeout(function () { if (!demarre) { partir("tenebres"); } }, 4000);
+    setTimeout(function () { partir("video"); }, 12000);
+    return true;
+  }
+
   /* Retour arrière du navigateur : la page revient du cache, on retire l'état de départ */
   window.addEventListener("pageshow", function (ev) {
     if (!ev.persisted) { return; }
     document.documentElement.classList.remove("traversee-en-cours");
-    Array.prototype.forEach.call(document.querySelectorAll(".traversee-voile"), function (v) { v.remove(); });
+    Array.prototype.forEach.call(document.querySelectorAll(".traversee-voile, .traversee-video"), function (v) { v.remove(); });
   });
 
   if (reduit || !nomScene) { return; }

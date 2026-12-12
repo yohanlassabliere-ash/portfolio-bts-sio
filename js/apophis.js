@@ -49,6 +49,35 @@
   var fiche = document.body && document.body.getAttribute("data-blessure");
   if (fiche && !lire(fiche)) { ecrire(fiche, "portee"); }
 
+  /* --- 1b. Sur une fiche : le décor montre Apophis TEL QU'IL EST (retour de Yohan, 2026-12-12) ---
+     Mêmes calques que sur la liste (css/immersion.css section 7), construits ici : chaque
+     cicatrice déjà portée, y compris celle de la fiche ouverte, et l'opacité correspondante.
+     Image fixe : pas d'animation pendant la lecture. */
+  var FISSURES = [
+    ["enquete-soc", "blessure-enquete-soc-hd.png"], ["glpi", "blessure-enquete-soc-hd.png"],
+    ["stay-shift", "blessure-nexi-hd.png"], ["nexi", "blessure-nexi-hd.png"], ["ashn", "blessure-nexi-hd.png"]
+  ];
+  if (fiche && document.body.classList.contains("fond-apophis")) {
+    var scene = document.createElement("div");
+    scene.className = "decor-scene decor-scene--fiche";
+    scene.setAttribute("aria-hidden", "true");
+    var html = '<div class="decor-scene__cadre"><div class="decor-scene__apophis">' +
+      '<img class="apophis-veille" src="assets/visuels/apophis/effets/veille-apophis.svg" alt="">';
+    var coups = 0;
+    FISSURES.forEach(function (f) {
+      var porte = !!lire(f[0]);
+      if (porte) { coups++; }
+      html += '<img class="blessure blessure--' + f[0] + (porte ? " est-infligee" : "") + '" src="assets/visuels/apophis/effets/' + f[1] + '" alt="">';
+    });
+    html += "</div></div>";
+    scene.innerHTML = html;
+    /* Opacité comme sur la liste ; au dernier coup, Apophis reste visible (à 60 %) : sa disparition
+       se joue au retour sur la liste, pour être vue. */
+    scene.querySelector(".decor-scene__apophis").style.opacity = String(coups >= FISSURES.length && lire("fin") === "jouee" ? 0 : 1 - 0.1 * Math.min(coups, FISSURES.length - 1));
+    document.body.insertBefore(scene, document.body.firstChild);
+    return;
+  }
+
   var decor = document.querySelector(".decor-scene");
   if (!decor) { return; }   /* pas la liste : rien d'autre à faire */
   var apophis = decor.querySelector(".decor-scene__apophis");

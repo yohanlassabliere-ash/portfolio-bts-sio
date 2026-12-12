@@ -238,7 +238,7 @@ body.immersif main a:focus-visible { outline: 3px solid #f0c060; outline-offset:
      glpi        : centre (800 ; 445),    120 × 115,     −58°           (boucle haute, à gauche)
      stay-shift  : centre (1135 ; 220),   104 × 122,     miroir + 32°   (cou)
      nexi        : centre (790.5 ; 614.5), 177 × 207,    −22°           (anneau du bas, à gauche)
-     ashn        : centre (1335 ; 505),   118 × 138,     miroir − 12°   (anneau de droite) */
+     ashn        : centre (1320 ; 548),   105 × 123,     miroir − 12°   (anneau de droite ; abaissée, elle dépassait du corps) */
 .blessure { position: absolute; z-index: 2; display: none; }   /* z-index 2 : au-dessus du voile */
 .blessure.est-infligee { display: block; }
 .blessure--enquete-soc {
@@ -262,8 +262,8 @@ body.immersif main a:focus-visible { outline: 3px solid #f0c060; outline-offset:
   transform: rotate(-22deg);
 }
 .blessure--ashn {
-  left: calc(1276 / 1672 * 100%); top: calc(436 / 941 * 100%);
-  width: calc(118 / 1672 * 100%); height: calc(138 / 941 * 100%);
+  left: calc(1267.5 / 1672 * 100%); top: calc(486.5 / 941 * 100%);
+  width: calc(105 / 1672 * 100%); height: calc(123 / 941 * 100%);
   transform: scaleX(-1) rotate(-12deg);
 }
 
@@ -285,6 +285,10 @@ body.immersif main a:focus-visible { outline: 3px solid #f0c060; outline-offset:
   15%  { clip-path: inset(80% 0 0 0);  filter: brightness(1.5) drop-shadow(0 0 14px #ff9a2e); }   /* le coup frappe : la base s'ouvre */
   100% { clip-path: inset(0 0 0 0);    filter: brightness(1.1) drop-shadow(0 0 3px rgba(255, 150, 40, 0.95)) drop-shadow(0 0 8px rgba(255, 100, 10, 0.8)); }
 }
+
+/* Sur une fiche (décor construit par js/apophis.js) : les cicatrices sont là, mais fixes et un peu
+   atténuées, pour ne pas gêner la lecture du texte posé dessus. */
+.decor-scene--fiche .blessure.est-infligee { animation: none; opacity: 0.8; }
 
 /* ----- 7c. DISSIPATION FINALE (dernier coup) -----
    dissipation-apophis.svg : particules sombres et dorées qui se dispersent (1,4 s), au-dessus du voile.
@@ -539,8 +543,35 @@ html.traversee-en-cours body > header {
   background: radial-gradient(ellipse at 50% 45%, #fff3d0 0%, #f0c060 35%, #8a5a20 75%, #2a1a08 100%);
 }
 
+/* 9d. Transition en vidéo (I → IV, js/ambiance.js section 3b) : clip plein écran, cadrage « cover »
+   comme le décor (même image d'arrivée), fondu d'entrée 0,4 s ; bouton « Passer la séquence ». */
+.traversee-video {
+  position: fixed;
+  inset: 0;
+  z-index: 95;                 /* au-dessus du menu et des voiles, sous la porte de l'accueil (100) */
+  background: #050403;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.traversee-video.est-visible { opacity: 1; }
+.traversee-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.traversee-video__passer {
+  position: absolute;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 4vh, 2rem);
+  padding: 0.55em 1em;
+  border: 1px solid rgba(240, 192, 96, 0.7);
+  border-radius: 4px;
+  background: rgba(10, 7, 4, 0.75);
+  color: #f6ecd6;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.traversee-video__passer:hover, .traversee-video__passer:focus-visible { background: rgba(40, 26, 12, 0.9); outline: 2px solid #f0c060; outline-offset: 3px; }
+
 /* Mouvement réduit : ni voile ni effacement (navigation directe), ni animation d'ambiance */
 @media (prefers-reduced-motion: reduce) {
-  .traversee-voile, .ambiance-zone, .ambiance-toile { display: none; }
+  .traversee-voile, .traversee-video, .ambiance-zone, .ambiance-toile { display: none; }
   html.traversee-en-cours main, html.traversee-en-cours footer, html.traversee-en-cours body > header { opacity: 1; }
 }

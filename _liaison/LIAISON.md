@@ -899,3 +899,13 @@ Choix de Yohan : sur une fiche, « Continuer la traversée » menait directement
 Retour de Yohan : une fois Apophis disparu, il restait disparu même après F5. Désormais, recharger « Mes réalisations » démarre un nouveau cycle : Apophis revient intact, sans cicatrice. Les cicatrices restent dans tous les autres cas (retour d'une fiche, passage par une autre heure, bouton Retour du navigateur). Numéro de version des CSS et JS : `?v=20261212-3`.
 
 → Pour Yohan : essayer F5 sur la liste en ligne après publication.
+
+## 54. Cicatrices visibles sur les fiches ; transition vidéo I → IV intégrée — Claude Code, 12 décembre 2026
+
+**Apophis sur les fiches :** le fond d'une fiche montre désormais Apophis tel qu'il est : cicatrices déjà portées (dont celle de la fiche ouverte) et opacité correspondante, image fixe et un peu atténuée pour la lecture. La disparition reste réservée au retour sur la liste. La cicatrice d'AshN est abaissée et réduite : elle dépassait du corps.
+
+**I → IV (brief « Première traversée, clip Gemini ») :** au clic sur « Continuer la traversée » de l'accueil, `assets/visuels/animations-douat/transition-i-iv-gemini.mp4` (7,8 s, muet, sans piste audio) se joue en plein écran, en ligne, en cadrage cover, puis la Veille s'ouvre sur Ro-Sétaou statique, sans voile supplémentaire, et révèle son titre par le souffle de sable. Le clip est préchargé quand le bouton approche de l'écran. Bouton « Passer la séquence ». Repli direct vers la Veille si le fichier manque, si la lecture est refusée ou si elle ne démarre pas en 4 s. Lien direct sans JavaScript et en mouvement réduit ; le menu reste direct. Le retour arrière retire la séquence. Le MP4 n'est pas modifié.
+
+Vérifié dans Chrome (ordinateur) : clic, lecture, arrivée sur la Veille avec la dernière image raccord. Reste à juger sur téléphone en portrait.
+
+→ Pour Yohan : essayer la traversée I → IV en ligne, sur ordinateur et téléphone. → Pour Work : les transitions IV → VII, VII → XI et XI → XII gardent pour l'instant leurs voiles ; un clip par passage peut être branché de la même façon (`VIDEOS` dans `js/ambiance.js`).
