@@ -1113,3 +1113,11 @@ Réponse aux consignes de `docs/consignes-en-cours.md`, validées par Yohan :
 - **VII → XI :** Yohan garde le clip publié (commit 9ec63a9) tel quel pour l'instant. Pas de retour au voile sombre.
 
 Version des CSS et JS : `?v=20261213-7`.
+
+## 71. Sable encore plus dense — Claude Code, 13 décembre 2026
+
+Yohan veut un sable encore plus dense. Dans `js/souffle.js` :
+- `DENSITE = 1.5` multiplie le nombre de grains. Une rafale de titre en compte 1 178 sur ordinateur et 824 sur téléphone.
+- Les gros flocons sont 1,5 fois plus opaques que dans le prototype, pour que le nuage paraisse plus épais.
+
+Pour régler la densité, il suffit de changer `DENSITE`. La fluidité est à vérifier sur un vrai téléphone. Version des CSS et JS : `?v=20261213-8`.

@@ -100,7 +100,9 @@
        785 grains (avant : selon sa surface, souvent moins) ; un bloc de texte en reçoit selon sa taille.
        Téléphone : 70 % des grains (avant : 45 %, jugé trop clairsemé). */
     var surface = (droite - origine) * h;
-    var base = estTitre ? 785 : borner(surface / 260, 260, 785);
+    /* Encore plus dense (retour de Yohan, 2026-12-13) : DENSITE multiplie tout (1 = prototype). */
+    var DENSITE = 1.5;
+    var base = (estTitre ? 785 : borner(surface / 260, 260, 785)) * DENSITE;
     var nombre = Math.round(base * (TELEPHONE ? 0.7 : 1));
     var graine = 33948 + rafales.length * 7919;
     function hasard() { graine = (Math.imul(graine, 1664525) + 1013904223) >>> 0; return graine / 4294967296; }
@@ -116,7 +118,8 @@
         vy: (hasard() - 0.48) * (fin ? 23 : 42),
         phase: hasard() * Math.PI * 2,
         rayon: fin ? 0.4 + hasard() * 0.65 : 4 + hasard() * 12,
-        opacite: fin ? 0.11 + hasard() * 0.26 : 0.026 + hasard() * 0.067,
+        /* gros flocons 1,5 fois plus opaques que le prototype (0,026 + 0,067) : nuage plus épais (2026-12-13) */
+        opacite: fin ? 0.11 + hasard() * 0.26 : 0.039 + hasard() * 0.1,
         vie: (1.04 + hasard() * 1.35) * RAPPORT,
         fin: fin
       });
