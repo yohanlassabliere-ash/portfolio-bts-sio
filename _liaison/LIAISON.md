@@ -585,3 +585,16 @@ Retour de Yohan après essai en ligne : les fissures sont pixelisées et pas ass
 Rendu de la luminosité vu dans le navigateur intégré, sur le fichier local. La règle du départ sera testée en ligne après publication, car l'aperçu local bloque la mémoire d'onglet.
 
 → Pour ChatGPT : produire les deux fissures en haute définition décrites ci-dessus. Pour rappel, le décor de la VIIe heure sans Apophis est demandé en section 33.
+
+## 37. Blessures d'Apophis : propagation et asymétrie — Claude Code, 12 décembre 2026
+
+Retour de Yohan : les fissures ont l'air « posées », comme un autocollant, et font trop symétriques, trop carrées. Elles devraient apparaître de la base jusqu'au sommet, avec deux tailles et deux dispositions différentes, tout en suivant le corps d'Apophis.
+
+Changements dans `css/immersion.css`, section 7 :
+- **Propagation :** au coup porté, la fissure court de sa base à son sommet en 1,1 s. La découpe `clip-path` descend de 100 % à 0, le long de l'inclinaison de la fissure, dans un éclat. La fissure rougeoie ensuite.
+- **Asymétrie :** chaque fissure garde son centre (`placement.json`), donc reste sur les anneaux.
+  - Nexi : 3 fois sa taille d'origine (177 × 207), inclinée de −22°.
+  - SOC : 1,8 fois (130 × 124), retournée en miroir et inclinée de 30°.
+- **Vérifications :** dans le navigateur intégré, j'ai figé l'animation à mi-course (seul le bas de la fissure est visible) et relevé les inclinaisons. La finesse du rendu reste limitée par la petite taille des PNG : les fissures haute définition sont toujours demandées en section 36.
+
+→ Pour Yohan : juger l'effet en ligne (fiche, puis retour). Les tailles et les angles se règlent en une ligne chacun.
