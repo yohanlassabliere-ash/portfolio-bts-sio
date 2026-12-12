@@ -29,17 +29,17 @@
   <!-- Police du site : Cormorant Garamond, servie par le site (css/polices.css + assets/polices/), sans Google.
        Préchargée pour s'afficher dès le premier écran ; Georgia en repli. -->
   <link rel="preload" href="assets/polices/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/polices.css?v=20261212-12">
-  <link rel="stylesheet" href="css/accueil.css?v=20261212-12">
-  <link rel="stylesheet" href="css/immersion.css?v=20261212-12">
-  <link rel="stylesheet" href="css/menu.css?v=20261212-12">
-  <script src="js/accueil.js?v=20261212-12"></script>
-  <script src="js/menu.js?v=20261212-12" defer></script>
+  <link rel="stylesheet" href="css/polices.css?v=20261212-13">
+  <link rel="stylesheet" href="css/accueil.css?v=20261212-13">
+  <link rel="stylesheet" href="css/immersion.css?v=20261212-13">
+  <link rel="stylesheet" href="css/menu.css?v=20261212-13">
+  <script src="js/accueil.js?v=20261212-13"></script>
+  <script src="js/menu.js?v=20261212-13" defer></script>
   <!-- Souffle de sable sur les textes (js/souffle.js) et ambiances animées + transitions entre les heures (js/ambiance.js) -->
-  <script src="js/souffle.js?v=20261212-12" defer></script>
-  <script src="js/ambiance.js?v=20261212-12" defer></script>
+  <script src="js/souffle.js?v=20261212-13" defer></script>
+  <script src="js/ambiance.js?v=20261212-13" defer></script>
   <!-- Note que le visiteur vient d'une autre étape : à son entrée dans la VIIe heure, Apophis sera intact (js/apophis.js) -->
-  <script src="js/apophis.js?v=20261212-12" defer></script>
+  <script src="js/apophis.js?v=20261212-13" defer></script>
 </head>
 
 
@@ -116,7 +116,8 @@
     <!-- Contenu : brief « I — À propos : version enrichie et composition validée » (LIAISON, 12/12/2026),
          prioritaire sur la section 16. Compositions variées (frise, vignettes, symboles, axes, mosaïque),
          sans panneau opaque ni cartes : filets et touches d'or posés sur le décor (css/accueil.css, section 8b).
-         Les illustrations et pictogrammes prévus par Work viendront s'ajouter ; la page fonctionne sans. -->
+         Gravures minérales de Work (assets/visuels/gravures-minerales/, rendu retenu par Yohan) : ambitions et quotidien.
+         Décoratives (alt vide) : le libellé reste en texte HTML juste à côté. -->
 
     <!-- *** 01. MON IDENTITÉ *** -->
     <section id="a-propos">
@@ -175,14 +176,17 @@
       <p class="symboles__intro">Mes axes d'intérêt :</p>
       <ul class="symboles">
         <li class="symbole symbole--infiltration">
+          <img class="gravure" src="assets/visuels/gravures-minerales/accueil/infiltration.webp" alt="" width="52" height="52" loading="lazy" decoding="async">
           <p class="symbole__titre">Infiltration</p>
           <p>Identifier les failles, dans un cadre autorisé.</p>
         </li>
         <li class="symbole symbole--defense">
+          <img class="gravure" src="assets/visuels/gravures-minerales/accueil/defense.webp" alt="" width="52" height="52" loading="lazy" decoding="async">
           <p class="symbole__titre">Défense</p>
           <p>Protéger les systèmes.</p>
         </li>
         <li class="symbole symbole--retro">
+          <img class="gravure" src="assets/visuels/gravures-minerales/accueil/retro-ingenierie.webp" alt="" width="52" height="52" loading="lazy" decoding="async">
           <p class="symbole__titre">Rétro-ingénierie</p>
           <p>Comprendre les programmes.</p>
         </li>
@@ -194,10 +198,10 @@
       <p class="rubrique__surtitre">05 — Mon quotidien</p>
       <h2>Au fil de la traversée</h2>
       <dl class="axes">
-        <div class="axe"><dt>Apprendre</dt><dd>La formation BTS SIO.</dd></div>
-        <div class="axe"><dt>Appliquer</dt><dd>L'alternance en service informatique.</dd></div>
-        <div class="axe"><dt>Expérimenter</dt><dd>Laboratoires et projets personnels.</dd></div>
-        <div class="axe"><dt>Entreprendre</dt><dd>Le développement de Stay Shift !</dd></div>
+        <div class="axe"><img class="gravure" src="assets/visuels/gravures-minerales/accueil/apprendre.webp" alt="" width="52" height="52" loading="lazy" decoding="async"><dt>Apprendre</dt><dd>La formation BTS SIO.</dd></div>
+        <div class="axe"><img class="gravure" src="assets/visuels/gravures-minerales/accueil/appliquer.webp" alt="" width="52" height="52" loading="lazy" decoding="async"><dt>Appliquer</dt><dd>L'alternance en service informatique.</dd></div>
+        <div class="axe"><img class="gravure" src="assets/visuels/gravures-minerales/accueil/experimenter.webp" alt="" width="52" height="52" loading="lazy" decoding="async"><dt>Expérimenter</dt><dd>Laboratoires et projets personnels.</dd></div>
+        <div class="axe"><img class="gravure" src="assets/visuels/gravures-minerales/accueil/entreprendre.webp" alt="" width="52" height="52" loading="lazy" decoding="async"><dt>Entreprendre</dt><dd>Le développement de Stay Shift !</dd></div>
       </dl>
     </section>
 

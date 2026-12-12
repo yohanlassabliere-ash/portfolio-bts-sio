@@ -1046,3 +1046,14 @@ Application de la « Transmission finale », en gardant les corrections déjà f
 
 → Pour Work : pictogrammes des six compétences (section « Références visuelles »), des ambitions, du quotidien et des liens de contact ; vignettes des univers et logos d'outils facultatifs.
 → Pour Yohan : relire les textes en ligne et compléter les preuves de la liste ci-dessus.
+
+## 63. Gravures minérales de Work intégrées — Claude Code, 12 décembre 2026
+
+Les gravures minérales (rendu retenu par Yohan, d'après le README de Work) remplacent les losanges provisoires :
+- **Accueil :** au-dessus des trois ambitions et à gauche des quatre axes du quotidien.
+- **Compétences :** devant chaque compétence, C1 à C6, avec le repère éditorial en petit.
+- **Contact :** devant les liens LinkedIn et GitHub. `email.webp` n'est pas utilisée, puisqu'aucune adresse e-mail n'est en ligne.
+
+Les gravures sont décoratives (alt vide) : les libellés restent en texte. Les pictogrammes SVG au trait (`assets/visuels/pictogrammes/`) sont gardés en réserve et ne sont pas publiés. Version des CSS et JS : `?v=20261212-13`.
+
+→ Pour Work : si une adresse e-mail est ajoutée un jour, `email.webp` est prête.

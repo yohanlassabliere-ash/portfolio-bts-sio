@@ -175,21 +175,16 @@ body.page-domaine main h3 { margin: 2rem 0 0.4rem; color: #ead4af; font-weight: 
 .competence[open] summary::after { content: "−"; }
 .competence summary:hover, .competence summary:focus-visible { color: #f0c060; }
 .competence summary:focus-visible { outline: 2px solid #f0c060; outline-offset: 2px; }
-.competence__repere {                        /* « C1 » droit, dans un losange d'or tracé derrière */
-  position: relative;
+.competence .gravure {                       /* gravure minérale de Work (192 px, affichée à 48 px) */
+  flex: none; width: 48px; height: 48px; object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+}
+.competence__repere {                        /* « C1 » : repère éditorial discret, en petites capitales */
   flex: none;
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 2.1rem; height: 2.1rem;
-  font-size: 0.78em; letter-spacing: 0.05em; color: #f0c060;
+  min-width: 1.6rem;
+  font-size: 0.75em; letter-spacing: 0.08em; color: #f0c060; opacity: 0.85;
 }
-.competence__repere::before {
-  content: "";
-  position: absolute;
-  inset: 0.32rem;
-  border: 1px solid rgba(240, 192, 96, 0.7);
-  transform: rotate(45deg);
-}
-.competence__corps { padding: 0 0.2rem 1rem 2.9rem; }
+.competence__corps { padding: 0 0.2rem 1rem 3.6rem; }
 .competence__corps p { margin: 0.4rem 0; }
 .competence__nuance { font-style: italic; opacity: 0.9; }
 .competence__manque { color: #ead4af; }
@@ -203,9 +198,9 @@ body.page-domaine main h3 { margin: 2rem 0 0.4rem; color: #ead4af; font-weight: 
 .contact__liens { list-style: none; margin: 0.6rem 0 0; padding: 0; }
 .contact__liens li { margin: 0.2rem 0; }
 .contact__liens a { display: inline-flex; align-items: center; min-height: 44px; color: #f6ecd6; text-underline-offset: 0.3em; }
-.contact__liens a::before {                 /* ornement discret : un losange d'or */
-  content: ""; width: 0.5em; height: 0.5em; margin-right: 0.8em;
-  border: 1px solid #f0c060; transform: rotate(45deg);
+.contact__liens .gravure {                  /* gravure minérale de Work, à gauche du lien */
+  width: 46px; height: 46px; margin-right: 0.75rem; object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
 }
 .contact__liens a:hover, .contact__liens a:focus-visible { color: #f0c060; }
 .contact__conclusion { margin: 2rem 0 0; font-style: italic; color: #ead4af; }
