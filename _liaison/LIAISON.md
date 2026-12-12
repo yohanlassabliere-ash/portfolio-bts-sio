@@ -1067,3 +1067,12 @@ Demande de Yohan : une fiche ouverte depuis les Compétences doit ramener aux Co
 - Ouverte depuis la liste, une fiche garde « Retour aux réalisations ».
 
 Version des CSS et JS : `?v=20261213-1` (la date du jour remplace celle du 12).
+
+## 65. F5 partout pour Apophis, souffle sur les compétences, retour du haut des fiches — Claude Code, 13 décembre 2026
+
+Retours de Yohan :
+- **Apophis :** recharger n'importe quelle page (F5) le remet maintenant à neuf. Avant, seuls l'accueil et la liste des réalisations le faisaient. Une fiche rechargée ne compte pas de coup.
+- **Compétences :** la liste des six compétences et le formulaire du tableau de synthèse apparaissent maintenant avec le souffle de sable, comme le reste du texte. Avant, ils s'affichaient d'un coup.
+- **Fiches ouvertes depuis les Compétences :** le bouton du haut devient lui aussi « ← Retour à mes compétences ». Avant, seul celui du bas changeait.
+
+Version des CSS et JS : `?v=20261213-2`.

@@ -18,6 +18,12 @@
   var depuis = null;
   try { depuis = new URLSearchParams(window.location.search).get("depuis"); } catch (e) { /* vieux navigateur */ }
   if (depuis && /^c[1-6]$/.test(depuis)) {
+    /* Les DEUX boutons de retour de la fiche : celui du haut (« ← Retour à mes réalisations »,
+       p.retour) et celui du bas (« Retour aux réalisations », .traversee__lien) */
+    Array.prototype.forEach.call(document.querySelectorAll('.retour a[href="realisations.html"]'), function (a) {
+      a.href = "competences.html#" + depuis;
+      a.textContent = "\u2190 Retour à mes compétences";
+    });
     Array.prototype.forEach.call(document.querySelectorAll('a.traversee__lien[href="realisations.html"]'), function (a) {
       a.href = "competences.html#" + depuis;
       a.textContent = "Retour aux compétences";

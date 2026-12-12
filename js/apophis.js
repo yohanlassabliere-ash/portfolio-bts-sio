@@ -45,15 +45,18 @@
   function lire(cle) { try { return window.sessionStorage.getItem(PREFIXE + cle); } catch (e) { return null; } }
   function ecrire(cle, valeur) { try { window.sessionStorage.setItem(PREFIXE + cle, valeur); } catch (e) { /* ignoré */ } }
 
-  /* --- 0. Recharger l'ACCUEIL (F5) = nouveau cycle, comme recharger la liste (demande de Yohan,
-     2026-12-12) : on repart du début de la traversée, Apophis sera intact en VIIe heure. --- */
-  if (document.querySelector(".panorama") && estUnRechargement()) { nouveauCycle(); }
+  /* --- 0. Recharger N'IMPORTE QUELLE PAGE (F5) = nouveau cycle (demande de Yohan, 2026-12-13 ;
+     avant : seulement l'accueil et la liste). Apophis sera intact à la prochaine entrée en VIIe heure.
+     Ce script est chargé par les 10 pages du site. --- */
+  var recharge = estUnRechargement();
+  if (recharge) { nouveauCycle(); }
   /* --- 1. Sur une fiche : noter le coup s'il n'a pas déjà été porté depuis la liste --- */
   var fiche = document.body && document.body.getAttribute("data-blessure");
   /* Fiche ouverte depuis la page Compétences (?depuis=c1…, js/retour.js) : on n'est pas dans
      la VIIe heure, aucun coup n'est porté à Apophis (2026-12-13). */
   var depuisCompetences = /[?&]depuis=c[1-6]\b/.test(window.location.search);
-  if (fiche && !depuisCompetences && !lire(fiche)) { ecrire(fiche, "portee"); }
+  /* Une fiche RECHARGÉE (F5) ne compte pas de coup : le cycle vient de repartir à zéro */
+  if (fiche && !depuisCompetences && !recharge && !lire(fiche)) { ecrire(fiche, "portee"); }
 
   /* --- 1b. Sur une fiche : le décor montre Apophis TEL QU'IL EST (retour de Yohan, 2026-12-12) ---
      Mêmes calques que sur la liste (css/immersion.css section 7), construits ici : chaque
