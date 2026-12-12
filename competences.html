@@ -34,17 +34,19 @@
   <!-- Police du site : Cormorant Garamond, servie par le site (css/polices.css + assets/polices/), sans Google.
        Préchargée pour s'afficher dès le premier écran ; Georgia en repli. -->
   <link rel="preload" href="assets/polices/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/polices.css?v=20261212-13">
-  <link rel="stylesheet" href="css/immersion.css?v=20261212-13">
-  <link rel="stylesheet" href="css/menu.css?v=20261212-13">
-  <script src="js/menu.js?v=20261212-13" defer></script>
+  <link rel="stylesheet" href="css/polices.css?v=20261213-1">
+  <link rel="stylesheet" href="css/immersion.css?v=20261213-1">
+  <link rel="stylesheet" href="css/menu.css?v=20261213-1">
+  <script src="js/menu.js?v=20261213-1" defer></script>
   <!-- Souffle de sable sur les textes (js/souffle.js) et ambiances animées + transitions entre les heures (js/ambiance.js) -->
-  <script src="js/souffle.js?v=20261212-13" defer></script>
-  <script src="js/ambiance.js?v=20261212-13" defer></script>
+  <script src="js/souffle.js?v=20261213-1" defer></script>
+  <script src="js/ambiance.js?v=20261213-1" defer></script>
   <!-- Note que le visiteur vient d'une autre étape : à son entrée dans la VIIe heure, Apophis sera intact (js/apophis.js) -->
-  <script src="js/apophis.js?v=20261212-13" defer></script>
+  <script src="js/apophis.js?v=20261213-1" defer></script>
   <!-- Téléchargement du tableau de synthèse protégé par un code (js/synthese.js) -->
-  <script src="js/synthese.js?v=20261212-13" defer></script>
+  <script src="js/synthese.js?v=20261213-1" defer></script>
+  <!-- Retour depuis une fiche : rouvre la compétence d'où l'on venait (js/retour.js) -->
+  <script src="js/retour.js?v=20261213-1" defer></script>
 </head>
 
 
@@ -84,6 +86,9 @@
          Brief « XI — Mes compétences / La pesée du cœur » et son complément (LIAISON, 12/12/2026).
          - Intitulés : mot pour mot ceux du référentiel. C1 à C6 = repères éditoriaux, pas des codes officiels.
          - Chaque compétence est un élément dépliable (<details> : marche au clavier, au doigt et sans JavaScript).
+         - Retour depuis une fiche (demande de Yohan, 2026-12-13) : chaque compétence a un id (c1 à c6) et ses liens
+           vers les fiches portent « ?depuis=c1 »… La fiche affiche alors « Retour aux compétences », qui ramène
+           ici sur la même compétence, rouverte (js/retour.js).
          - Pour chacune : ce que j'ai fait, les fiches liées, les preuves disponibles, et ce qui manque encore.
          - Pas de jauge, de pourcentage ni de « validé » : associations provisoires et évolutives.
          - Gravures minérales de Work (assets/visuels/gravures-minerales/competences/), décoratives (alt vide). -->
@@ -95,54 +100,54 @@
       <p class="competences__aide">Touchez ou sélectionnez une compétence pour la déplier.</p>
 
       <div class="competences">
-        <details class="competence">
+        <details class="competence" id="c1">
           <summary><img class="gravure" src="assets/visuels/gravures-minerales/competences/patrimoine.webp" alt="" width="52" height="52" loading="lazy" decoding="async"><span class="competence__repere">C1</span> Gérer le patrimoine informatique</summary>
           <div class="competence__corps">
             <p>Découverte de GLPI : inventaire automatique d'un parc fictif multisite, organisé en entités. Mise en place d'un mécanisme de restauration de la machine virtuelle Ubuntu de l'Enquête SOC, par instantanés.</p>
             <p class="competence__nuance">La restauration d'un instantané n'est pas une politique complète de sauvegarde.</p>
-            <p><strong>Fiches :</strong> <a href="realisation-glpi.html">GLPI multisite</a> · <a href="realisation-enquete-soc.html">Enquête SOC</a></p>
+            <p><strong>Fiches :</strong> <a href="realisation-glpi.html?depuis=c1">GLPI multisite</a> · <a href="realisation-enquete-soc.html?depuis=c1">Enquête SOC</a></p>
             <p><strong>Preuves disponibles :</strong> la documentation de l'Enquête SOC, présentée à l'oral.</p>
             <p class="competence__manque"><strong>À compléter :</strong> les captures d'écran de GLPI, à récupérer.</p>
           </div>
         </details>
 
-        <details class="competence">
+        <details class="competence" id="c2">
           <summary><img class="gravure" src="assets/visuels/gravures-minerales/competences/incidents.webp" alt="" width="52" height="52" loading="lazy" decoding="async"><span class="competence__repere">C2</span> Répondre aux incidents et aux demandes d'assistance et d'évolution</summary>
           <div class="competence__corps">
             <p>Découverte du suivi des demandes dans GLPI, avec un ticket de test.</p>
-            <p><strong>Fiche :</strong> <a href="realisation-glpi.html">GLPI multisite</a></p>
+            <p><strong>Fiche :</strong> <a href="realisation-glpi.html?depuis=c2">GLPI multisite</a></p>
             <p class="competence__manque"><strong>À compléter :</strong> mes interventions réelles en alternance restent à documenter. Aucun traitement de ticket réel n'est présenté ici sans preuve.</p>
           </div>
         </details>
 
-        <details class="competence">
+        <details class="competence" id="c3">
           <summary><img class="gravure" src="assets/visuels/gravures-minerales/competences/presence.webp" alt="" width="52" height="52" loading="lazy" decoding="async"><span class="competence__repere">C3</span> Développer la présence en ligne de l'organisation</summary>
           <div class="competence__corps">
             <p>Stay Shift ! : conception et mise en ligne d'un site vitrine, dans un projet entrepreneurial complémentaire. Il n'est pas présenté comme une réalisation professionnelle SISR.</p>
-            <p><strong>Fiche :</strong> <a href="realisation-stay-shift.html">Stay Shift !</a> · site en ligne : <a href="https://www.stayshift.fr" rel="noopener">www.stayshift.fr</a></p>
+            <p><strong>Fiche :</strong> <a href="realisation-stay-shift.html?depuis=c3">Stay Shift !</a> · site en ligne : <a href="https://www.stayshift.fr" rel="noopener">www.stayshift.fr</a></p>
             <p class="competence__manque"><strong>À compléter :</strong> l'historique de publication du site, à vérifier.</p>
           </div>
         </details>
 
-        <details class="competence">
+        <details class="competence" id="c4">
           <summary><img class="gravure" src="assets/visuels/gravures-minerales/competences/projet.webp" alt="" width="52" height="52" loading="lazy" decoding="async"><span class="competence__repere">C4</span> Travailler en mode projet</summary>
           <div class="competence__corps">
             <p>Enquête SOC et Stay Shift ! : définition des besoins et des objectifs, rédaction des cahiers des charges, organisation des tests.</p>
-            <p><strong>Fiches :</strong> <a href="realisation-enquete-soc.html">Enquête SOC</a> · <a href="realisation-stay-shift.html">Stay Shift !</a></p>
+            <p><strong>Fiches :</strong> <a href="realisation-enquete-soc.html?depuis=c4">Enquête SOC</a> · <a href="realisation-stay-shift.html?depuis=c4">Stay Shift !</a></p>
             <p><strong>Preuves disponibles :</strong> le cahier des charges et le procès-verbal de recette de l'Enquête SOC (08/12/2026), le cahier des charges du management gamifié de Stay Shift ! (01/12/2026). Documents présentés à l'oral, non publiés en ligne.</p>
           </div>
         </details>
 
-        <details class="competence">
+        <details class="competence" id="c5">
           <summary><img class="gravure" src="assets/visuels/gravures-minerales/competences/service.webp" alt="" width="52" height="52" loading="lazy" decoding="async"><span class="competence__repere">C5</span> Mettre à disposition des utilisateurs un service informatique</summary>
           <div class="competence__corps">
             <p>Enquête SOC : préparation d'un environnement autonome et virtualisé (kiosque sous Ubuntu), avec sa documentation et des tests automatisés documentés.</p>
-            <p><strong>Fiche :</strong> <a href="realisation-enquete-soc.html">Enquête SOC</a></p>
+            <p><strong>Fiche :</strong> <a href="realisation-enquete-soc.html?depuis=c5">Enquête SOC</a></p>
             <p class="competence__manque"><strong>À compléter :</strong> la validation sur le matériel et l'utilisation réelle restent à confirmer.</p>
           </div>
         </details>
 
-        <details class="competence">
+        <details class="competence" id="c6">
           <summary><img class="gravure" src="assets/visuels/gravures-minerales/competences/developpement.webp" alt="" width="52" height="52" loading="lazy" decoding="async"><span class="competence__repere">C6</span> Organiser son développement professionnel</summary>
           <div class="competence__corps">
             <p>Ce portfolio, et une démarche de veille technologique commencée le 12/12/2026.</p>

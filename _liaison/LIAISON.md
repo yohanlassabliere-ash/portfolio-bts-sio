@@ -1057,3 +1057,13 @@ Les gravures minérales (rendu retenu par Yohan, d'après le README de Work) rem
 Les gravures sont décoratives (alt vide) : les libellés restent en texte. Les pictogrammes SVG au trait (`assets/visuels/pictogrammes/`) sont gardés en réserve et ne sont pas publiés. Version des CSS et JS : `?v=20261212-13`.
 
 → Pour Work : si une adresse e-mail est ajoutée un jour, `email.webp` est prête.
+
+## 64. Fiches : retour vers la page d'où l'on vient — Claude Code, 13 décembre 2026
+
+Demande de Yohan : une fiche ouverte depuis les Compétences doit ramener aux Compétences, pas à la liste des réalisations.
+- Les liens de la page Compétences vers les fiches indiquent la compétence de départ (`?depuis=c1` à `c6`).
+- Sur la fiche, le bouton devient alors « Retour aux compétences » et ramène à la même compétence, rouverte (`js/retour.js`).
+- Une fiche ouverte depuis les Compétences ne porte pas de coup à Apophis : les coups restent réservés à la VIIe heure.
+- Ouverte depuis la liste, une fiche garde « Retour aux réalisations ».
+
+Version des CSS et JS : `?v=20261213-1` (la date du jour remplace celle du 12).

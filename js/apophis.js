@@ -50,7 +50,10 @@
   if (document.querySelector(".panorama") && estUnRechargement()) { nouveauCycle(); }
   /* --- 1. Sur une fiche : noter le coup s'il n'a pas déjà été porté depuis la liste --- */
   var fiche = document.body && document.body.getAttribute("data-blessure");
-  if (fiche && !lire(fiche)) { ecrire(fiche, "portee"); }
+  /* Fiche ouverte depuis la page Compétences (?depuis=c1…, js/retour.js) : on n'est pas dans
+     la VIIe heure, aucun coup n'est porté à Apophis (2026-12-13). */
+  var depuisCompetences = /[?&]depuis=c[1-6]\b/.test(window.location.search);
+  if (fiche && !depuisCompetences && !lire(fiche)) { ecrire(fiche, "portee"); }
 
   /* --- 1b. Sur une fiche : le décor montre Apophis TEL QU'IL EST (retour de Yohan, 2026-12-12) ---
      Mêmes calques que sur la liste (css/immersion.css section 7), construits ici : chaque
