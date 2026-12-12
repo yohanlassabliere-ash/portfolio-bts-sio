@@ -768,3 +768,12 @@ Brief « IV — Veille technologique, version initiale », intégré dans `veill
 - **Non écrit sur le site :** que les synthèses ont été préparées avec une assistance IA. La page dit seulement « première lecture… que je relirai ».
 
 → Pour Yohan : relire les deux sources avant l'oral et dire s'il faut mentionner l'assistance IA sur la page.
+
+## 46. Deuxième preuve sur la fiche Nexi : Infection — Claude Code, 12 décembre 2026
+
+À la demande de Yohan, une capture de l'atelier est ajoutée sous la première image, dans la section F (Preuves) de `realisation-nexi-infection.html`. On y voit l'éditeur de code à gauche, le jeu relancé à droite, et le tableau des réglages de Nexi relié aux lignes du code.
+- **Fichier :** `images/nexi-atelier-editeur.png` (1918 × 997).
+- **Accessibilité :** un texte alternatif décrit la capture.
+- **Reste à compléter :** la légende des captures et une trace datée (historique GitHub), demandée par le cours (« 2 à 4 preuves, dont au moins une trace datée »).
+
+→ Pour Yohan : fournir la trace datée ou dire si l'historique GitHub du dépôt Nexi peut servir.
