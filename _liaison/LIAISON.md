@@ -386,3 +386,13 @@ Demande de Yohan : le site simule la traversée de la Douât, et chaque catégor
 ## 21. Bibliothèque de Thot — démarrage de la veille
 
 Yohan accepte les deux grandes thématiques proposées : cybermenaces et sécurité offensive. Il indique n'avoir pas encore pratiqué de veille et souhaite apprendre la méthode. Ne pas inventer d'historique, de lectures ou d'analyses. Date de démarrage du cadrage : 12 décembre 2026. Propositions de périmètres restant à valider : évolution des ransomwares et moyens de protection des entreprises ; évolution des outils de pentest et d'identification des vulnérabilités dans un cadre autorisé. Proposer une collecte RSS, une sélection régulière, des fiches de lecture datées, sourcées et reformulées par Yohan. Distinguer TP historiques et veille d'actualité. Page immersive Bibliothèque de Thot : introduction, méthode, sources, deux sujets et analyses datées, progression vers Réalisations. Aucun article ni outil de collecte effectivement configuré à ce stade. Aucun code modifié.
+
+## 22. Choix des deux sujets de veille — 12 décembre 2026
+
+Yohan choisit de conserver l'évolution des logiciels malveillants (ransomwares, virus et autres familles) afin d'étudier l'ingéniosité des attaquants, et de remplacer le sujet outils de pentest par l'impact de l'intelligence artificielle sur la cybersécurité, côté menace et côté protection, dans une perspective SISR. Cette décision prévaut sur les propositions antérieures de la section 21.
+
+Problématiques rédactionnelles proposées :
+1. Comment les logiciels malveillants évoluent-ils pour contourner les mécanismes de protection, et comment les entreprises adaptent-elles leurs défenses ? Axes : ransomwares, virus, vers, chevaux de Troie, infection, propagation, dissimulation, détection et protection ; comparaisons historiques avec Petya et Stuxnet possibles, sans confondre TP historiques et veille actuelle.
+2. Comment l'intelligence artificielle transforme-t-elle les cybermenaces et les moyens de défense des systèmes d'information ? Axes : phishing, deepfakes, automatisation offensive, risques propres aux systèmes IA ; détection d'anomalies, analyse de menaces, assistance SOC et réponse aux incidents. Distinguer capacités démontrées, annonces commerciales et hypothèses.
+
+Pour limiter les recoupements : sujet 1 centré sur les malwares et leur évolution ; sujet 2 centré sur le rôle spécifique de l'IA. Les formulations finales, sources RSS et premières fiches de lecture restent à valider et à réaliser avec Yohan. Ne pas inventer d'historique de veille. Aucun code modifié.
