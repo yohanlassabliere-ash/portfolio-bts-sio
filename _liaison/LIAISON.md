@@ -262,3 +262,13 @@ Ordre retenu pour le cadrage :
 6. Contact : conclusion du parcours, associée aux Champs de roseaux conformément au concept antérieur.
 
 Le panneau latéral conserve l'accès direct aux cinq sections. « Continuer la traversée » suit cet ordre ; dans les fiches de réalisation, maintenir aussi le retour à la liste. La scène exacte du prologue, la répartition des visuels existants entre accueil et réalisations, les transitions, les textes et la place de la rencontre avec Apophis restent à préciser avec Yohan. Proposition non validée : progression visuelle de l'obscurité vers la lumière au fil du parcours. Ne pas modifier le code à partir de ces seules orientations sans brief d'intégration validé.
+
+## 14. Attribution définitive des premières heures et réserve cybersécurité — 12 décembre 2026
+
+Cette section prévaut sur les correspondances contradictoires antérieures, notamment la section 13.
+- Première heure de la nuit = Accueil / À propos, avec le panorama déjà validé de la barque et des trois divinités. Conserver l'idée du déplacement sur le fleuve.
+- Quatrième heure de la nuit, domaine de Sokar = Mes réalisations. Le franchissement des obstacles et l'effort symbolisent l'apprentissage et les projets. Nouveau visuel à cadrer avec Yohan ; aucun visuel définitif choisi.
+- Septième heure = rencontre et combat de Seth avec Apophis, à réserver à une partie cybersécurité distincte. Yohan souhaite conserver cette étape dans le concept. Contenu et intégration selon le temps disponible ; pistes : TP sur Petya, Stuxnet et un troisième logiciel malveillant dont le nom reste à retrouver. Ne pas inventer les travaux ni leurs résultats. Ne pas publier une section vide ; son emplacement dans la navigation directe reste à arbitrer.
+- Ensuite : Bibliothèque de Thot (Veille), Pesée du cœur (Compétences), Champs de roseaux (Contact).
+- La progression guidée et le panneau latéral restent acquis. L'étape cybersécurité peut être ajoutée ultérieurement entre Réalisations et Veille sans bloquer la version initiale ; proposition de mise en œuvre, pas de nouveau choix graphique validé.
+Aucun code modifié. Prochaine décision : représentation visuelle du domaine de Sokar.
