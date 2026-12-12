@@ -9,16 +9,18 @@
     1. head   : réglages invisibles pour le navigateur
     2. header : titre principal et menu latéral
        Décor : IVe heure, Ro-Sétaou, domaine de Sokar, en plein écran (assets/visuels/douat-heure-04-ro-setaou.webp)
-    3. main   : le contenu, en 1 section
-                A. Tableau des sujets suivis
+    3. main   : le contenu, en 4 sections
+                A. Introduction (et état de la veille)
+                B. Sujet 01 : l'évolution des logiciels malveillants
+                C. Sujet 02 : l'IA, menace et rempart
+                D. Ma démarche
     4. footer : copyright
 
   RÈGLES DU COURS
     - 2 sujets technologiques minimum.
-    - Format : Sujet, Ce que j'en retiens, Source.
+    - Format : Sujet, Ce que j'en retiens, Source (sans tableau imposé : chaque sujet est un bloc).
     - Dater les notes de veille.
 
-  Les zones marquées "A COMPLETER" attendent un texte de Yohan.
   ================================================================
 -->
 
@@ -67,30 +69,61 @@
   </header>
 
 
-  <!-- ===== 3. MAIN : contenu principal de la page ===== -->
+  <!-- ===== 3. MAIN : contenu principal de la page =====
+       Contenu : brief pédagogique « IV — Veille technologique » (LIAISON, 12 décembre 2026).
+       IMPORTANT : ce sont des PREMIÈRES SYNTHÈSES DOCUMENTAIRES, à relire et approfondir,
+       pas des analyses personnelles déjà réalisées : la page le dit clairement (encadré « état »).
+       Exigences du TP gardées pour chaque sujet : le sujet, ce que j'en retiens, la source, la date.
+       Mise en forme : css/immersion.css, section 4c. -->
   <main>
 
-    <!-- *** A. TABLEAU DES SUJETS SUIVIS *** -->
+    <!-- *** A. INTRODUCTION *** -->
     <section>
-      <h2>Sujets que je suis</h2>
-      <!-- A COMPLETER : au moins 2 sujets, une ligne chacun. Copier un bloc tr pour en ajouter. -->
-      <table>
-        <tr>
-          <th>Sujet</th>
-          <th>Ce que j'en retiens</th>
-          <th>Source</th>
-        </tr>
-        <tr>
-          <td>A COMPLETER</td>
-          <td>A COMPLETER</td>
-          <td>A COMPLETER</td>
-        </tr>
-        <tr>
-          <td>A COMPLETER</td>
-          <td>A COMPLETER</td>
-          <td>A COMPLETER</td>
-        </tr>
-      </table>
+      <p class="rubrique__surtitre">Introduction</p>
+      <h2>Anticiper pour mieux se protéger</h2>
+      <p>Dans un environnement informatique en constante évolution, la veille technologique permet d'anticiper les nouvelles menaces et d'adapter les mécanismes de protection des systèmes d'information. Ma veille s'articule autour de deux thématiques liées à la cybersécurité.</p>
+      <!-- État de la veille : honnêteté sur ce qui est fait et ce qui reste à faire -->
+      <p class="veille__etat">Veille commencée le 12 décembre 2026. Les synthèses ci-dessous sont une première lecture documentaire, que je relirai et approfondirai.</p>
+    </section>
+
+    <!-- *** B. SUJET 01 : L'ÉVOLUTION DES LOGICIELS MALVEILLANTS *** -->
+    <section class="sujet">
+      <p class="rubrique__surtitre">Sujet 01</p>
+      <h2>L'évolution des logiciels malveillants</h2>
+      <p><strong>Problématique :</strong> comment les logiciels malveillants évoluent-ils pour contourner les protections informatiques ?</p>
+      <p><strong>Périmètre :</strong> ransomwares, virus, méthodes d'infection et contournement des protections.</p>
+      <h3>Ce que j'en retiens (première synthèse)</h3>
+      <p>Les attaquants adaptent leurs méthodes aux usages numériques et cherchent notamment à neutraliser les solutions de détection et de réponse aux incidents.</p>
+      <p><strong>Intérêt pour le métier SISR :</strong> la défense en profondeur, la supervision et la gestion des privilèges.</p>
+      <!-- Source + date : exigence du TP -->
+      <p class="sujet__source">Source : ESET Research, <a href="https://www.welivesecurity.com/fr/dernieres-recherches/rapport-eset-sur-les-menaces-premier-semestre-2026/">Rapport sur les menaces, premier semestre 2026</a>, publié le 12 août 2026. Synthèse préparée le 12 décembre 2026.</p>
+    </section>
+
+    <!-- *** C. SUJET 02 : L'IA, MENACE ET REMPART ***
+         Prudence demandée par le brief : la détection par IA est un AXE À APPROFONDIR,
+         pas un résultat démontré par cette première source. -->
+    <section class="sujet">
+      <p class="rubrique__surtitre">Sujet 02</p>
+      <h2>L'intelligence artificielle : menace et rempart pour la cybersécurité</h2>
+      <p><strong>Problématique :</strong> comment l'IA transforme-t-elle les cybermenaces et les moyens de défense des systèmes d'information ?</p>
+      <h3>Ce que j'en retiens (première synthèse)</h3>
+      <p>L'IA générative peut faciliter certaines activités malveillantes, et son intégration dans les usages professionnels introduit de nouveaux risques.</p>
+      <p>L'analyse et la détection des menaces par l'IA forment un axe complémentaire, que je dois encore approfondir.</p>
+      <p class="sujet__source">Source : ANSSI (CERT-FR), <a href="https://www.cert.ssi.gouv.fr/uploads/CERTFR-2026-CTI-001.pdf">L'intelligence artificielle générative face aux attaques informatiques</a> (document PDF, référence CERTFR-2026-CTI-001). Synthèse préparée le 12 décembre 2026.</p>
+    </section>
+
+    <!-- *** D. MA DÉMARCHE : les quatre étapes prévues et les sources suivies ***
+         Collecte RSS pas encore configurée (brief) : on n'affiche donc pas d'outil de collecte. -->
+    <section>
+      <p class="rubrique__surtitre">Méthode</p>
+      <h2>Ma démarche</h2>
+      <ol>
+        <li>Collecter les publications.</li>
+        <li>Sélectionner les plus pertinentes.</li>
+        <li>Analyser leurs conséquences techniques.</li>
+        <li>En tirer des enseignements applicables au métier SISR.</li>
+      </ol>
+      <p>Sources que je suis : CERT-FR, ANSSI, ESET Research, Google Threat Intelligence.</p>
     </section>
 
     <!-- *** SUITE DE LA TRAVERSÉE (css/immersion.css, section 6) ***
@@ -100,7 +133,6 @@
     </nav>
 
   </main>
-
 
   <!-- ===== 4. FOOTER : pied de page ===== -->
   <footer>

@@ -755,3 +755,16 @@ Feu vert de Yohan. Les quatre SVG de `assets/visuels/animations-douat/` sont pos
 **Non intégrés :** VII (Apophis, en cours de finalisation), `douat-heure-07-sans-apophis.webp` (à brancher avec VII) et les transitions entre les heures.
 
 → Pour Work : si les lueurs sont trop faibles une fois sous le voile, renforcer l'opacité dans les SVG. Le code n'aura pas à changer.
+
+## 45. Contenu initial de la Veille intégré — Claude Code, 12 décembre 2026
+
+Brief « IV — Veille technologique, version initiale », intégré dans `veille.html` avec l'accord de Yohan. Les textes du brief sont repris tels quels.
+- **Introduction :** « Anticiper pour mieux se protéger ». Elle est suivie d'une phrase d'état : la veille a commencé le 12 décembre 2026, et les synthèses sont une première lecture documentaire, que Yohan relira et approfondira.
+- **Sujet 01 et Sujet 02 :** problématique (et périmètre pour le sujet 01), « Ce que j'en retiens (première synthèse) », intérêt pour le métier SISR, puis la source cliquable, sa date et la date de préparation.
+  - La détection par IA est présentée comme un axe à approfondir.
+  - Aucune date n'était donnée pour le PDF de l'ANSSI : seule sa référence est indiquée.
+- **Ma démarche :** les quatre étapes, puis les sources suivies (CERT-FR, ANSSI, ESET Research, Google Threat Intelligence). Elles sont citées sans lien, car le brief n'en donnait pas d'adresse. La collecte RSS n'est pas mentionnée, puisqu'elle n'est pas configurée.
+- **Mise en forme :** l'ancien tableau vide est supprimé ; chaque sujet est un bloc (exigences du TP gardées). Les styles sont dans `css/immersion.css`, section 4c. Le style des surtitres y a été déplacé depuis `css/accueil.css`, pour servir aux deux pages.
+- **Non écrit sur le site :** que les synthèses ont été préparées avec une assistance IA. La page dit seulement « première lecture… que je relirai ».
+
+→ Pour Yohan : relire les deux sources avant l'oral et dire s'il faut mentionner l'assistance IA sur la page.

@@ -27,6 +27,7 @@
      3. Le texte posé sur le décor
      4. Les voiles de lecture, page par page
      4b. Disposition des pages de domaine (Veille…) et tableaux sur le décor
+     4c. Rubriques (surtitre numéroté) et blocs de la Veille (état, sujet, source)
      5. Téléphone
      6. « Continuer la traversée » : lien souligné, présent sur chaque étape
      7. Décor avec calques : Apophis et ses blessures (page « Mes réalisations »)
@@ -146,6 +147,26 @@ body.immersif table { width: 100%; border-collapse: collapse; }
 body.immersif th,
 body.immersif td { padding: 0.7rem 0.6rem; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(240, 192, 96, 0.45); }
 body.immersif th { color: #f0c060; font-weight: 600; border-bottom-color: #f0c060; }
+
+
+/* ===== 4c. RUBRIQUES ET VEILLE ===== */
+/* Petit surtitre au-dessus d'un titre h2 : « 01 — Mon identité » (accueil), « Sujet 01 » (Veille) */
+.rubrique__surtitre {
+  margin: 0 0 -0.6rem;          /* rapproche le surtitre de son titre */
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+body.immersif main section { margin: 0 0 2.5rem; }
+body.immersif main h3 { margin: 1.4rem 0 0.4rem; font-size: 1.1rem; color: #f0c060; font-weight: 600; }
+
+/* VEILLE : l'état de la veille (honnêteté : première lecture, à approfondir), en italique avec un filet d'or */
+.veille__etat { margin-top: 1.2rem; padding-left: 0.9rem; border-left: 2px solid rgba(240, 192, 96, 0.6); font-style: italic; opacity: 0.9; }
+/* Source et date d'un sujet : plus petite, séparée par un filet, le lien reste souligné */
+.sujet__source { margin-top: 1rem; padding-top: 0.6rem; border-top: 1px solid rgba(240, 192, 96, 0.35); font-size: 0.92rem; opacity: 0.9; }
+.sujet__source a { text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+body.immersif main a:focus-visible { outline: 3px solid #f0c060; outline-offset: 3px; }
 
 
 /* ===== 7. DÉCOR AVEC CALQUES : APOPHIS ET SES BLESSURES (page « Mes réalisations ») ===== */

@@ -267,14 +267,7 @@ body.immersif footer { padding: 1rem clamp(1rem, 6vw, 6rem); font-size: 0.9rem; 
 .ouverture__devise { margin: 0; font-size: clamp(1.3rem, 3.5vw, 1.8rem); font-style: italic; color: var(--or); letter-spacing: 0.06em; }
 .ouverture__phrase { margin: 0.4rem 0 0; font-size: 1.1rem; }
 
-/* RUBRIQUES NUMÉROTÉES : petit surtitre (« 01 — Mon identité ») juste au-dessus du titre h2 */
-.rubrique__surtitre {
-  margin: 0 0 -0.6rem;          /* rapproche le surtitre de son titre */
-  font-size: 0.85rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.8;
-}
+/* RUBRIQUES NUMÉROTÉES (« 01 — Mon identité ») : style commun, déplacé dans css/immersion.css section 4c */
 
 /* MES UNIVERS : le nom de la passion en or, sa phrase juste en dessous */
 .univers dt { margin-top: 0.9rem; color: var(--or); font-weight: 600; }
