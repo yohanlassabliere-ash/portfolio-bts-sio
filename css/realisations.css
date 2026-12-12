@@ -70,7 +70,6 @@ main a:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
 
 /* ===== 5. LES DEUX LIGNES CLIQUABLES ===== */
 .heure { margin: 0 0 1rem; font-size: clamp(1.1rem, 3vw, 1.4rem); color: var(--or); letter-spacing: 0.04em; }
-.salon { margin: 0 0 0.3rem; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
 .page-liste h1 { margin: 0 0 1.2rem; font-size: clamp(1.6rem, 5vw, 2.6rem); font-weight: 600; }
 
 .projets { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--or); }
