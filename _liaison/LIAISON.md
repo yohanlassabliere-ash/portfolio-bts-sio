@@ -989,3 +989,21 @@ Présentation : six éléments dépliables avec titre officiel, symbole discret,
 
 ## Complément pédagogique XI — Références visuelles
 Yohan valide le principe de présentation des compétences et demande les références visuelles. Pictogrammes originaux à produire par Work, gravure fine dorée, transparence, sans fond opaque, lisibles en petite taille : 01 patrimoine : trois serveurs stylisés évoquant les réserves d'un temple ; 02 incidents : bouclier et œil protecteur ; 03 présence en ligne : réseau de points autour d'un disque solaire ; 04 mode projet : papyrus déroulé ; 05 mise à disposition : trois nœuds reliés ; 06 développement professionnel : papyrus ouvert. Ces symboles sont des propositions éditoriales et non des pictogrammes officiels. Ajouter une rubrique « Référentiel de formation » avec lien vers https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049926463 et mention Bloc 1 — Support et mise à disposition de services informatiques, E5. Aucun code ni illustration modifiés.
+
+
+## Brief pédagogique XII — Contact, version validée
+
+Yohan valide une page épurée, sans CV : il dispose déjà d'une alternance et le portfolio est à vocation pédagogique. Aucun formulaire, téléphone ou adresse postale.
+- Conserver l'en-tête actuel de la XIIe heure, la renaissance solaire et les Champs de roseaux.
+- Accroche : « Un nouveau cycle commence. »
+- Introduction : « Une question, un projet ou simplement l'envie d'échanger autour de l'informatique et de la cybersécurité ? »
+- Identité : Yohan Lassablière — BTS SIO, option SISR · Étudiant en alternance.
+- Trois liens avec pictogrammes discrets : « Me contacter par e-mail » (mailto, adresse publique à fournir par Yohan), « Mon profil LinkedIn » (URL exacte à fournir par Yohan), « Mes projets sur GitHub » (https://github.com/yohanlassabliere-ash).
+- Ne pas inventer les coordonnées manquantes ni afficher de liens inactifs ; intégrer GitHub immédiatement et demander uniquement les deux informations manquantes si elles ne sont pas déjà validées localement.
+- Conclusion : « Toute fin porte en elle un nouveau commencement. »
+- Pas de bouton Continuer la traversée. Menu libre conservé. Pas de panneau opaque supplémentaire ; préserver le décor et les animations. Illustrations par Work exclusivement.
+
+## Transmission finale — cadrage pédagogique des cinq pages
+
+Yohan autorise l'intégration par Claude des derniers briefs pédagogiques. Lire le présent document en entier et appliquer les décisions pédagogiques les plus récentes, sans annuler les corrections artistiques et techniques ultérieures. Ordre : I À propos (version enrichie et composition validée, sept ans de management en réparation de smartphones) ; IV Veille (deux thèmes, premières synthèses assistées à relire, vérifier les URL et dates des sources avant publication, RSS non configuré) ; VII Réalisations (cinq fiches : SOC incluant kiosque Ubuntu, GLPI, Stay Shift !, Nexi Infection, AshN ; distinguer SISR et projets complémentaires, vérifier preuves et résultats) ; XI Compétences (six intitulés officiels E5, liens vers preuves, référentiel et références visuelles, associations provisoires) ; XII Contact (trois liens, sans CV).
+Respecter les corrections récentes : pas de bouton Continuer dans les fiches de réalisation (retour à la liste seulement, menu libre), mécanisme Apophis existant, police validée Cormorant Garamond, animations et transitions actuelles, accessibilité et responsive. Work produit les illustrations originales ; ne pas bloquer l'intégration pédagogique en leur absence. Ne pas publier de documents confidentiels ni inventer de preuves, de dates, de compétences acquises ou de coordonnées. Pour les preuves manquantes, préparer une liste de suivi distincte plutôt que des liens factices. Vérifier les intitulés du référentiel et les sources de veille avant mise en ligne. Mettre à jour le numéro de version des CSS/JS si modifiés selon la règle existante. Tester navigation et liens ; consigner les changements et les points restant à compléter dans ce document. Aucun code modifié par ChatGPT.
