@@ -245,7 +245,19 @@
     });
     attente.observe(panorama, { attributes: true, attributeFilter: ["class"] });
   } else {
-    /* laisse le décor s'afficher ; après la vidéo I → IV, attend la fin du fondu (css/immersion.css 9e) */
-    setTimeout(demarrer, document.documentElement.classList.contains("arrivee-video") ? 1500 : 250);
+    /* Quand démarrer :
+       - arrivée normale : 250 ms, le temps que le décor s'affiche ;
+       - après la vidéo I → IV : 1,5 s, fin du fondu de raccord (css/immersion.css 9e) ;
+       - après un voile de transition (ténèbres, sable, or : js/ambiance.js section 2) : 1,1 s.
+         Retour de Yohan (2026-12-13) : sans cette attente, le nuage de sable du titre jouait SOUS
+         le voile qui se retire (voile au-dessus de la toile), et restait presque invisible.
+         Ce script passe avant js/ambiance.js : il lit le type de transition avant qu'il soit effacé. */
+    var transition = null;
+    try { transition = window.sessionStorage.getItem("douat-transition"); } catch (e) { /* ignoré */ }
+    var reduitArrivee = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var delai = 250;
+    if (document.documentElement.classList.contains("arrivee-video")) { delai = 1500; }
+    else if (transition && transition !== "video" && !reduitArrivee) { delai = 1100; }
+    setTimeout(demarrer, delai);
   }
 })();

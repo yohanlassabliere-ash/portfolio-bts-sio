@@ -1076,3 +1076,9 @@ Retours de Yohan :
 - **Fiches ouvertes depuis les Compétences :** le bouton du haut devient lui aussi « ← Retour à mes compétences ». Avant, seul celui du bas changeait.
 
 Version des CSS et JS : `?v=20261213-2`.
+
+## 66. Le souffle attend que le voile de transition soit levé — Claude Code, 13 décembre 2026
+
+Retour de Yohan : pas de nuage de sable sur la page Compétences. Le sable était bien dessiné. Mais en arrivant par « Continuer la traversée », le voile de ténèbres, posé au-dessus de la toile du sable, se retirait pendant 1,2 s pendant que le titre se révélait : le nuage jouait sous le voile.
+
+Correction (`js/souffle.js`) : après un voile de transition, le souffle démarre à 1,1 s, une fois le voile levé. Cela vaut aussi pour l'arrivée sur Réalisations (voile de sable) et sur Contact (voile doré). Version des CSS et JS : `?v=20261213-3`.
