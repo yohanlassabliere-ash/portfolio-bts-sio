@@ -272,3 +272,9 @@ Cette section prévaut sur les correspondances contradictoires antérieures, not
 - Ensuite : Bibliothèque de Thot (Veille), Pesée du cœur (Compétences), Champs de roseaux (Contact).
 - La progression guidée et le panneau latéral restent acquis. L'étape cybersécurité peut être ajoutée ultérieurement entre Réalisations et Veille sans bloquer la version initiale ; proposition de mise en œuvre, pas de nouveau choix graphique validé.
 Aucun code modifié. Prochaine décision : représentation visuelle du domaine de Sokar.
+
+## 15. Première heure — présentation progressive au scroll
+
+**Validé par Yohan :** l'accueil / À propos prend la forme d'un récit progressif au scroll, sobre, élégant et cinématographique, sur le panorama validé de la barque et des trois divinités. Le visiteur maîtrise son rythme de lecture ; le paysage continue de vivre discrètement en arrière-plan. Éviter les gros pavés, encadrés massifs et effets ostentatoires. Conserver le panneau latéral, la lisibilité et l'accès direct, ainsi qu'un repli sans JS et en mouvement réduit.
+
+**Proposition de découpage éditorial, textes à valider :** arrivée (« Première heure de la nuit »), passé professionnel, tournant de la reconversion informatique, ambition en cybersécurité. En fin de présentation, « Continuer la traversée » mène au domaine de Sokar / Réalisations. Les textes exacts, la disposition et les effets précis restent à cadrer avec Yohan. Aucun détail personnel sensible à publier sans accord explicite. Aucun code modifié.
