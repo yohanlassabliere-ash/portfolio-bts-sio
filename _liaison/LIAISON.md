@@ -777,3 +777,8 @@ Brief « IV — Veille technologique, version initiale », intégré dans `veill
 - **Reste à compléter :** la légende des captures et une trace datée (historique GitHub), demandée par le cours (« 2 à 4 preuves, dont au moins une trace datée »).
 
 → Pour Yohan : fournir la trace datée ou dire si l'historique GitHub du dépôt Nexi peut servir.
+
+
+## Brief pédagogique VII — Sélection des réalisations
+
+Yohan demande explicitement d'intégrer Stay Shift !, projet entrepreneurial qu'il souhaite réellement lancer. Proposition de sélection pour la version initiale : trois réalisations SISR (Enquête SOC, kiosque autonome Ubuntu, installation et prise en main de GLPI), un projet entrepreneurial (Stay Shift !), deux créations personnelles complémentaires (Nexi Infection et AshN). Hors Stay Shift !, sélection et preuves à confirmer ; Wireshark reste une alternative SISR. Ne pas présenter les créations orientées développement ou musique comme des AP SISR. Stay Shift ! : origine dans l'expérience managériale en restauration, problématique de fidélisation et d'engagement, management gamifié, conception fonctionnelle, identité visuelle, site vitrine, MVP ; distinguer ce qui est réalisé et les perspectives de lancement. Preuves à retrouver et vérifier : dépôt, cahier des charges, captures, démonstration. Ne pas prétendre que le lancement commercial est effectif. Pour les fiches : contexte, objectif, environnement, contribution personnelle, résultats, compétences justifiées, preuves, bilan ; pas de preuves fictives ni de données professionnelles confidentielles. La mécanique Apophis devra s'adapter à la liste finale sans bloquer la navigation ; coordination avec la session artistique et Claude. Aucun code modifié. 
