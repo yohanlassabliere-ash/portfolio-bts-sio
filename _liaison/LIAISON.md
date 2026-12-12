@@ -893,3 +893,9 @@ Yohan voyait encore l'ancienne version d'Apophis après publication : GitHub Pag
 Choix de Yohan : sur une fiche, « Continuer la traversée » menait directement à la XIe heure, et le visiteur risquait de manquer la disparition d'Apophis, qui se joue au retour sur la liste. Les cinq fiches ne proposent plus que « Retour aux réalisations ». On avance vers la XIe heure depuis la liste. Le menu reste libre (navigation sans obligation de combattre).
 
 → Pour les sessions qui créent une nouvelle fiche : ne pas remettre de lien « Continuer » sur les fiches.
+
+## 53. Recharger la liste relance le cycle d'Apophis — Claude Code, 12 décembre 2026
+
+Retour de Yohan : une fois Apophis disparu, il restait disparu même après F5. Désormais, recharger « Mes réalisations » démarre un nouveau cycle : Apophis revient intact, sans cicatrice. Les cicatrices restent dans tous les autres cas (retour d'une fiche, passage par une autre heure, bouton Retour du navigateur). Numéro de version des CSS et JS : `?v=20261212-3`.
+
+→ Pour Yohan : essayer F5 sur la liste en ligne après publication.

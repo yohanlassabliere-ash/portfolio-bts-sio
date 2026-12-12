@@ -19,7 +19,8 @@
         de particules (dissipation-apophis.svg). Ensuite, il reste disparu.
      4. Fiche ouverte sans passer par la liste (lien direct) : le coup est noté sur la fiche
         ("portee") et joué au retour sur la liste, avec la fissure qui court.
-     Mémoire : sessionStorage (propre à l'onglet) ; fermer l'onglet = nouveau cycle, Apophis intact.
+     5. NOUVEAU CYCLE (Apophis intact, sans cicatrice) : en rechargeant la liste (F5), ou en ouvrant un nouvel onglet.
+     Mémoire : sessionStorage (propre à l'onglet).
 
    LA TÊTE QUI RECULE, SANS IMAGE FANTÔME (retour de Yohan, 2026-12-12)
      Déplacer un morceau d'image laissait voir l'original dessous (double trace). On ne déplace plus
@@ -199,7 +200,24 @@
   /* ================================================================
      4. À CHAQUE AFFICHAGE DE LA LISTE (arrivée, retour, bouton Retour du navigateur)
      ================================================================ */
-  function afficher() {
+  /* Recharger la liste (F5) = NOUVEAU CYCLE : Apophis revient intact, sans cicatrice
+     (demande de Yohan, 2026-12-12). Les cicatrices restent pour tout le reste : retour d'une fiche,
+     passage par une autre heure, bouton Retour du navigateur. */
+  function estUnRechargement() {
+    try {
+      var nav = window.performance.getEntriesByType("navigation")[0];
+      return !!nav && nav.type === "reload";
+    } catch (e) { return false; }
+  }
+  function nouveauCycle() {
+    blessures.forEach(function (img) {
+      try { window.sessionStorage.removeItem(PREFIXE + img.getAttribute("data-blessure")); } catch (e) { /* ignoré */ }
+    });
+    try { window.sessionStorage.removeItem(PREFIXE + "fin"); } catch (e) { /* ignoré */ }
+  }
+
+  function afficher(evenement) {
+    if (!(evenement && evenement.persisted) && estUnRechargement()) { nouveauCycle(); }
     var nouvelles = 0;
     blessures.forEach(function (img) {
       var etat = lire(img.getAttribute("data-blessure"));
