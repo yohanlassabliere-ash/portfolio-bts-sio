@@ -3,17 +3,27 @@
 
 <!--
   ================================================================
-  PAGE    : realisations.html (page de sélection « Mes réalisations »)
+  PAGE    : realisations.html (« Mes réalisations » = la Première heure de la nuit)
   AUTEUR  : Yohan Lassablière (code intégré avec Claude, 2026-12-12)
-  STYLE   : css/realisations.css
+  STYLE   : css/realisations.css (page) et css/menu.css (panneau de navigation)
+  SCRIPT  : js/menu.js (confort du menu : Échap, clic à côté)
   IMAGE   : assets/visuels/panorama-douat.webp (bandeau du fleuve)
-  SAUVEGARDE de l'ancienne version : docs/sauvegarde-2026-12-12/realisations.html
+  SAUVEGARDES : docs/sauvegarde-2026-12-12/ puis docs/sauvegarde-2026-12-12-c/
+
+  TRAVERSÉE (brief du 2026-12-12) : la porte de l'accueil s'ouvre directement sur
+  cette page. Les textes se révèlent un par un, par un balayage de sable
+  (css/realisations.css, section 5b), dans cet ordre :
+    a. « Première heure de la nuit »        classe apparition--1
+    b. « Mes réalisations » (+ le salon)     classe apparition--2
+    c. « Atelier Nexi : Infection »          classe apparition--3
+    d. « Enquête SOC »                       classe apparition--4
+  Sans animation possible (mouvement réduit), tout est visible d'emblée.
 
   PLAN DE LA PAGE
     1. head   : réglages invisibles pour le navigateur
-    2. header : titre de la page et navigation (5 entrées)
+    2. header : le menu (panneau latéral ouvrant)
     3. bandeau: image du fleuve (décor, sans texte)
-    4. main   : titre « Mes réalisations » + deux lignes cliquables
+    4. main   : la Première heure, le titre et les deux lignes cliquables
     5. footer : copyright
 
   RÈGLES DU COURS
@@ -22,7 +32,7 @@
     - Les captures et explications vont dans les fiches, pas ici.
 
   TEXTES A VALIDER PAR YOHAN : « Salon Your Future », les deux
-  descriptifs, et les étiquettes SLAM / SISR (l'option n'est pas confirmée).
+  descriptifs, et les étiquettes SLAM / SISR.
   ================================================================
 -->
 
@@ -33,44 +43,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mes réalisations</title>
   <link rel="stylesheet" href="css/realisations.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <script src="js/menu.js" defer></script>
 </head>
 
 
 <body class="page-liste">
 
-  <!-- ===== 2. HEADER : même navigation sur toutes les pages ===== -->
+  <!-- ===== 2. HEADER : le menu, même bloc sur chaque page =====
+       Plus de bandeau horizontal : un cartouche « Menu » ouvre un panneau latéral. -->
   <header>
-    <p><strong>Réalisations</strong></p>
-    <nav>
-      <ul>
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="competences.html">Compétences</a></li>
-        <li><a href="realisations.html" aria-current="page">Réalisations</a></li>
-        <li><a href="veille.html">Veille</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
+    <details class="menu">
+      <summary class="menu__declencheur"><span class="menu__icone" aria-hidden="true"></span>Menu</summary>
+      <nav class="menu__panneau" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="realisations.html" aria-current="page">Réalisations</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="veille.html">Veille</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </details>
   </header>
 
   <!-- ===== 3. BANDEAU : le fleuve du panorama (décor, caché aux lecteurs d'écran) ===== -->
   <div class="bandeau" role="presentation"></div>
 
 
-  <!-- ===== 4. MAIN ===== -->
+  <!-- ===== 4. MAIN : chaque élément porte sa classe d'apparition (ordre a, b, c, d) ===== -->
   <main>
-    <p class="salon">Salon Your Future</p>
-    <h2>Mes réalisations</h2>
+    <p class="heure apparition apparition--1">Première heure de la nuit</p>
+    <p class="salon apparition apparition--2">Salon Your Future</p>
+    <!-- Titre principal de la page (h1) : il manquait jusqu'ici -->
+    <h1 class="apparition apparition--2">Mes réalisations</h1>
 
     <!-- Deux lignes. Chaque <a> remplit toute la ligne : toute la ligne est cliquable.
          Le filet d'or vient du CSS (bordures des <li>). -->
     <ul class="projets">
-      <li>
+      <li class="apparition apparition--3">
         <a class="projet" href="realisation-nexi-infection.html">
-          <span class="projet__nom">Nexi : Infection</span>
+          <span class="projet__nom">Atelier Nexi : Infection</span>
           <span class="projet__desc">Modifier un jeu par le code · SLAM</span>
         </a>
       </li>
-      <li>
+      <li class="apparition apparition--4">
         <a class="projet" href="realisation-enquete-soc.html">
           <span class="projet__nom">Enquête SOC</span>
           <span class="projet__desc">Découvrir l'analyse d'un incident · SISR</span>

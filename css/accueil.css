@@ -64,7 +64,8 @@
 
 
 /* ===== 3. EN-TÊTE POSÉ SUR LE PANORAMA ===== */
-/* L'en-tête (titre + navigation) flotte en haut du panorama : il reste donc visible. */
+/* L'en-tête (titre + cartouche « Menu ») flotte en haut du panorama.
+   La navigation n'est plus un bandeau : c'est le panneau latéral de css/menu.css. */
 body > header {
   position: absolute;
   top: 0; left: 0; right: 0;
@@ -73,9 +74,6 @@ body > header {
   color: var(--texte-clair);
 }
 body > header h1 { margin: 0.3rem 0; font-size: 1.1rem; }
-body > header nav ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; list-style: none; margin: 0; padding: 0; }
-body > header a { color: var(--or); }
-body > header a:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
 
 
 /* ===== 4. ÉCRAN 1 : LA PORTE ===== */

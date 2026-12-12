@@ -11,10 +11,12 @@
    PLAN DU FICHIER
      1. Réglages à modifier facilement (variables)
      2. Base : pierre sombre, texte clair
-     3. En-tête et navigation
+     3. En-tête (la navigation est dans css/menu.css)
      4. Bandeau du fleuve (page liste seulement)
      5. Les deux lignes cliquables (page liste)
+     5b. Apparition progressive : balayage de sable (page liste)
      6. Fiches : lien de retour et rubriques
+     6b. Bas de fiche : « Retour aux réalisations » et « Continuer la traversée »
      7. Pied de page
      8. Téléphone : le descriptif passe sous le nom
      9. Mouvement réduit
@@ -44,20 +46,14 @@ a { color: var(--or); }
 main { max-width: 60rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
 
 
-/* ===== 3. EN-TÊTE ET NAVIGATION ===== */
+/* ===== 3. EN-TÊTE ===== */
+/* La navigation n'est plus un bandeau : c'est le panneau latéral de css/menu.css. */
 body > header { padding: 0.5rem 1rem; }
-body > header h1 { margin: 0.3rem 0; font-size: 1.1rem; }
-body > header nav ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; list-style: none; margin: 0; padding: 0; }
-body > header a { padding: 0.3rem 0; }
-body > header a:focus-visible,
+body > header h1 { margin: 0.3rem 0; font-size: 1.1rem; }   /* titre des fiches */
 main a:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
 
-/* Sur la page liste, l'en-tête est posé PAR-DESSUS le bandeau, avec un voile sombre pour rester lisible */
-.page-liste > header {
-  position: absolute; top: 0; left: 0; right: 0; z-index: 2;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent);
-  padding-bottom: 1.5rem;
-}
+/* Sur la page liste, l'en-tête ne contient que le menu (fixé à l'écran) : il ne prend pas de place */
+.page-liste > header { padding: 0; }
 
 
 /* ===== 4. BANDEAU DU FLEUVE ===== */
@@ -73,8 +69,9 @@ main a:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
 
 
 /* ===== 5. LES DEUX LIGNES CLIQUABLES ===== */
+.heure { margin: 0 0 1rem; font-size: clamp(1.1rem, 3vw, 1.4rem); color: var(--or); letter-spacing: 0.04em; }
 .salon { margin: 0 0 0.3rem; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
-.page-liste h2 { margin: 0 0 1.2rem; font-size: clamp(1.6rem, 5vw, 2.6rem); font-weight: 600; }
+.page-liste h1 { margin: 0 0 1.2rem; font-size: clamp(1.6rem, 5vw, 2.6rem); font-weight: 600; }
 
 .projets { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--or); }
 .projets li { border-bottom: 1px solid var(--or); }   /* le filet d'or entre et autour des lignes */
@@ -97,12 +94,70 @@ main a:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
 .projet__nom::after { content: " \2192"; }            /* petite flèche → */
 
 
+/* ===== 5b. APPARITION PROGRESSIVE : BALAYAGE DE SABLE ===== */
+/* Chaque élément .apparition se révèle de gauche à droite, comme du sable balayé :
+     - un MASQUE (mask-image) cache le texte, puis glisse et le découvre peu à peu,
+       avec un bord adouci (dégradé) plutôt qu'une coupure nette ;
+     - pendant ce temps le texte passe de flou, doré et poudreux à net.
+   Le masque est un dégradé 3 fois plus large que l'élément : un tiers opaque (texte
+   visible), un tiers de transition, un tiers transparent (texte caché). En le faisant
+   glisser de 100 % à 0 %, la partie visible entre par la gauche.
+   L'ordre a, b, c, d vient des classes apparition--1 à --4 (voir realisations.html).
+   Effet 100 % CSS : il marche aussi sans JavaScript. */
+:root {
+  --apparition-debut: 0.4s;   /* attente avant le premier élément */
+  --apparition-pas: 0.8s;     /* décalage entre deux éléments */
+  --apparition-duree: 1.6s;   /* durée du balayage d'un élément */
+}
+.apparition {
+  -webkit-mask-image: linear-gradient(90deg, #000 33%, transparent 66%);
+          mask-image: linear-gradient(90deg, #000 33%, transparent 66%);
+  -webkit-mask-size: 300% 100%;
+          mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  animation: balayage-sable var(--apparition-duree) cubic-bezier(0.25, 0.6, 0.3, 1) both;
+}
+.apparition--1 { animation-delay: var(--apparition-debut); }
+.apparition--2 { animation-delay: calc(var(--apparition-debut) + var(--apparition-pas)); }
+.apparition--3 { animation-delay: calc(var(--apparition-debut) + 2 * var(--apparition-pas)); }
+.apparition--4 { animation-delay: calc(var(--apparition-debut) + 3 * var(--apparition-pas)); }
+
+/* Seul l'état de départ est décrit : à l'arrivée, l'élément retrouve son style normal. */
+@keyframes balayage-sable {
+  from {
+    -webkit-mask-position: 100% 0;
+            mask-position: 100% 0;
+    opacity: 0;
+    filter: blur(6px) sepia(0.7) brightness(1.5);   /* flou, doré, poudreux */
+    transform: translateX(-0.4em);                  /* léger glissement, comme poussé */
+  }
+  to {
+    -webkit-mask-position: 0 0;
+            mask-position: 0 0;
+  }
+}
+
+
 /* ===== 6. FICHES : LIEN DE RETOUR ET RUBRIQUES ===== */
 .retour { margin: 0 0 1.5rem; }
 .fiche section { margin: 0 0 1.8rem; padding-top: 1rem; border-top: 1px solid rgba(240, 192, 96, 0.4); }
 .fiche h2 { margin: 0 0 0.5rem; color: var(--or); font-size: 1.4rem; }
 .fiche img { max-width: 100%; height: auto; }
 .a-completer { font-style: italic; opacity: 0.85; }   /* texte « A COMPLETER » visible pour Yohan */
+
+/* 6b. Bas de fiche : revenir ou avancer dans la traversée (deux liens en forme de bouton) */
+.traversee { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; margin: 2.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--or); }
+.traversee__bouton {
+  display: inline-flex; align-items: center;
+  min-height: 44px; padding: 0.6rem 1.4rem; box-sizing: border-box;
+  border: 1px solid var(--or); border-radius: 999px;   /* même forme de cartouche que le menu */
+  color: var(--texte-clair); text-decoration: none;
+}
+.traversee__bouton:hover { background: var(--pierre-claire); }
+.traversee__bouton--suite { background: var(--or); color: var(--pierre); }   /* l'action principale : avancer */
+.traversee__bouton--suite::after { content: " \2192"; white-space: pre; }
+.traversee__bouton--suite:hover { background: #ffd982; }
 
 
 /* ===== 7. PIED DE PAGE ===== */
@@ -117,7 +172,8 @@ footer { padding: 1rem; text-align: center; font-size: 0.9rem; opacity: 0.8; }
 
 
 /* ===== 9. MOUVEMENT RÉDUIT ===== */
-/* Cette page n'a aucune animation ; la règle protège d'éventuels ajouts futurs. */
+/* Mouvement réduit : pas de balayage. Le masque reste sur sa position de départ
+   par défaut (0 0), où le texte est entièrement visible : tout apparaît d'emblée. */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }

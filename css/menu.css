@@ -1,0 +1,118 @@
+/* ================================================================
+   FICHIER : css/menu.css
+   RÔLE    : le panneau de navigation latéral (remplace le bandeau horizontal)
+   AUTEUR  : Yohan Lassablière (code intégré avec Claude, 2026-12-12)
+   LIÉ À   : index.html, realisations.html, les deux fiches de réalisation
+             (bloc <details class="menu"> dans le header) et js/menu.js
+
+   PRINCIPE
+     Le menu est une balise <details> : un bloc HTML qui s'ouvre et se ferme
+     tout seul quand on clique sur son <summary>, SANS JavaScript.
+       - <summary class="menu__declencheur"> = le cartouche « Menu », toujours visible
+       - <nav class="menu__panneau">         = le panneau qui glisse depuis la droite
+     js/menu.js ajoute seulement du confort : Échap et clic à côté pour fermer.
+
+   PLAN DU FICHIER
+     1. Réglages à modifier facilement (variables)
+     2. Le déclencheur : cartouche discret en haut à droite
+     3. Le panneau latéral
+     4. Les cinq liens
+     5. Place réservée au cartouche dans les en-têtes
+     6. Mouvement réduit
+   ================================================================ */
+
+
+/* ===== 1. RÉGLAGES À MODIFIER FACILEMENT ===== */
+:root {
+  --menu-or: #f0c060;                  /* or des bordures et du lien actif */
+  --menu-texte: #f6ecd6;               /* blanc chaud des liens */
+  --menu-fond: rgba(12, 10, 7, 0.97);  /* pierre presque noire du panneau */
+  --menu-largeur: min(80vw, 18rem);    /* largeur du panneau */
+  --menu-duree: 0.35s;                 /* durée de glissement du panneau */
+}
+
+
+/* ===== 2. LE DÉCLENCHEUR : CARTOUCHE DISCRET ===== */
+/* Forme de cartouche (bords arrondis), fixé en haut à droite, au-dessus du panneau. */
+.menu__declencheur {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;                    /* taille confortable au doigt */
+  padding: 0.4rem 1.1rem;
+  box-sizing: border-box;
+  border: 1px solid var(--menu-or);
+  border-radius: 999px;                /* bords entièrement arrondis = cartouche */
+  background: rgba(10, 8, 5, 0.7);     /* voile sombre : lisible sur toutes les images */
+  color: var(--menu-or);
+  font: 1rem Georgia, "Times New Roman", serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  list-style: none;                    /* retire le petit triangle de <summary> */
+}
+.menu__declencheur::-webkit-details-marker { display: none; }   /* idem, Safari */
+.menu__declencheur::marker { content: ""; }
+.menu__declencheur:hover { background: rgba(40, 30, 15, 0.85); }
+.menu__declencheur:focus-visible { outline: 3px solid var(--menu-texte); outline-offset: 3px; }
+
+/* L'icône : trois traits fins dessinés en CSS (un trait + deux ombres décalées) */
+.menu__icone {
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+  box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor;
+}
+
+
+/* ===== 3. LE PANNEAU LATÉRAL ===== */
+/* Le navigateur le cache tout seul quand <details> est fermé. */
+.menu__panneau {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  z-index: 55;                         /* sous le cartouche, qui reste cliquable pour fermer */
+  width: var(--menu-largeur);
+  padding: 5rem 1.5rem 2rem;           /* le haut laisse la place au cartouche */
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: var(--menu-fond);
+  border-left: 1px solid var(--menu-or);
+  box-shadow: -1rem 0 2rem rgba(0, 0, 0, 0.6);
+}
+/* À l'ouverture, le panneau glisse depuis le bord droit */
+.menu[open] .menu__panneau { animation: menu-entree var(--menu-duree) ease-out; }
+@keyframes menu-entree {
+  from { transform: translateX(100%); opacity: 0; }
+}
+
+
+/* ===== 4. LES CINQ LIENS ===== */
+.menu__panneau ul { display: block; list-style: none; margin: 0; padding: 0; }
+.menu__panneau li { border-bottom: 1px solid rgba(240, 192, 96, 0.3); }   /* filet d'or */
+.menu__panneau a {
+  display: block;
+  padding: 0.9rem 0.25rem;
+  min-height: 44px;
+  box-sizing: border-box;
+  color: var(--menu-texte);
+  font: 1.2rem Georgia, "Times New Roman", serif;
+  text-decoration: none;
+}
+.menu__panneau a:hover { color: var(--menu-or); }
+.menu__panneau a:focus-visible { outline: 3px solid var(--menu-or); outline-offset: -3px; }
+/* La page où l'on se trouve (aria-current="page") est en or */
+.menu__panneau a[aria-current="page"] { color: var(--menu-or); }
+
+
+/* ===== 5. PLACE RÉSERVÉE AU CARTOUCHE ===== */
+/* Le titre de l'en-tête ne doit pas passer sous le cartouche fixé en haut à droite. */
+body > header { padding-right: 7.5rem; }
+
+
+/* ===== 6. MOUVEMENT RÉDUIT ===== */
+@media (prefers-reduced-motion: reduce) {
+  .menu[open] .menu__panneau { animation: none; }
+}

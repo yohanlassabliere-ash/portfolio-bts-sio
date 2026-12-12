@@ -155,7 +155,7 @@ Sources : https://www.reussirmonbtssio.com/tp/fiche-portfolio-attendus et https:
 2. **Les textes marqués À VALIDER** de l'accueil et de la page Réalisations.
 3. **Le titre « Bonjour rejeton d'Apep ! »** et le registre familier de la journée type.
 4. **L'orthographe de Douât.** Le titre de l'onglet écrit « Doûat ».
-5. **Le titre principal manquant** de la page Réalisations : elle n'a pas de balise `h1`.
+5. ~~**Le titre principal manquant** de la page Réalisations.~~ Résolu le 2026-12-12 : « Mes réalisations » est devenu le `h1`.
 6. **Le poids de l'image de la porte**, d'environ 2,5 Mo, lourd pour un téléphone en données mobiles.
 7. **Le panorama définitif** est validé (`assets/visuels/panorama-douat.webp`) ; intégration et cadrage mobile restent à faire.
 8. **L'hébergement.** GitHub Pages est en service. Un plan antérieur de ChatGPT prévoyait Vercel. Une seule adresse finale doit être retenue avant de remplir le tableau de synthèse.
@@ -278,3 +278,24 @@ Aucun code modifié. Prochaine décision : représentation visuelle du domaine d
 **Validé par Yohan :** l'accueil / À propos prend la forme d'un récit progressif au scroll, sobre, élégant et cinématographique, sur le panorama validé de la barque et des trois divinités. Le visiteur maîtrise son rythme de lecture ; le paysage continue de vivre discrètement en arrière-plan. Éviter les gros pavés, encadrés massifs et effets ostentatoires. Conserver le panneau latéral, la lisibilité et l'accès direct, ainsi qu'un repli sans JS et en mouvement réduit.
 
 **Proposition de découpage éditorial, textes à valider :** arrivée (« Première heure de la nuit »), passé professionnel, tournant de la reconversion informatique, ambition en cybersécurité. En fin de présentation, « Continuer la traversée » mène au domaine de Sokar / Réalisations. Les textes exacts, la disposition et les effets précis restent à cadrer avec Yohan. Aucun détail personnel sensible à publier sans accord explicite. Aucun code modifié.
+
+## 16. Intégration Claude Code : navigation latérale et révélation de la Première heure — 12 décembre 2026
+
+Brief P1 « vraie logique de traversée », publié sur GitHub avec l'accord de Yohan. L'intégration a été alignée sur les sections 11 et 13 : là où le brief et ces sections divergeaient, les sections les plus récentes ont été suivies.
+
+| Élément | Ce qui est fait | Où |
+|---|---|---|
+| Navigation | Le bandeau horizontal est supprimé. Un cartouche « Menu » discret, en haut à droite avec une icône à trois traits, ouvre un panneau latéral qui glisse depuis la droite. Il contient Accueil, Réalisations, Compétences, Veille et Contact, et la page en cours apparaît en or. C'est une balise `<details>`, qui s'ouvre sans JavaScript. Échap et un clic à côté le ferment, grâce à `js/menu.js`. | `css/menu.css`, `js/menu.js`, header de `index.html`, `realisations.html` et des deux fiches |
+| Porte | Inchangée : elle s'ouvre sur le panorama de la Première heure, avec le lien « Mes réalisations », comme le demande la section 11. | `js/accueil.js`, identique au commit 158d233 |
+| Mes réalisations | Révélation progressive par un balayage de sable : un masque en dégradé glisse de gauche à droite, et le texte passe de flou, doré et poudreux à net. Ordre : a « Première heure de la nuit », b « Mes réalisations » avec « Salon Your Future », c « Atelier Nexi : Infection », d « Enquête SOC ». Le décalage est de 0,8 s et chaque balayage dure 1,6 s, réglables par variables. L'effet est en CSS seul, donc il marche aussi sans JavaScript. En mouvement réduit, tout est affiché d'emblée. | `realisations.html`, `css/realisations.css` section 5b |
+| Titre | « Mes réalisations » devient le `h1` de la page, qui n'en avait pas. Le libellé du premier atelier devient « Atelier Nexi : Infection », comme dans le brief. | `realisations.html` |
+| Fiches | Ajout en bas de chaque fiche de « Retour aux réalisations » et de « Continuer la traversée », bouton doré. Les deux mènent à `veille.html`, selon l'ordre de la section 13. Le lien de retour en haut de fiche est conservé. | les deux fiches, `css/realisations.css` section 6b |
+
+**Restent à arbitrer :**
+- **Le côté, l'icône et le style du menu.** C'est une proposition de Claude ; la section 11 laisse ces choix ouverts.
+- **Le rendu et le minutage du sable.** C'est un balayage ligne par ligne, pas encore caractère par caractère. À juger en mouvement.
+- **Les pages Compétences, Veille et Contact.** Elles n'ont toujours aucune feuille de style, ni le nouveau menu. Elles affichent leur ancienne liste de liens.
+- **« Continuer la traversée » depuis la Veille, puis les Compétences.** Ces boutons sont à ajouter quand ces pages seront traitées.
+- **Le doublon de « Première heure de la nuit ».** Le texte apparaît sur le panorama de l'accueil et en tête de « Mes réalisations ».
+- **Tests.** Rien n'a été testé dans un navigateur, car le serveur local a été refusé. Seuls la syntaxe, les accolades, les liens internes et les titres ont été contrôlés.
+- **Écart avec la section 14, arrivée pendant l'intégration :** « Mes réalisations » y devient la **Quatrième heure, domaine de Sokar**, et la Première heure revient à l'Accueil et à l'À propos. La page publiée affiche encore « Première heure de la nuit » en premier élément, comme dans le brief. Il faudra la remplacer par « Quatrième heure de la nuit » ou par un autre libellé, après accord de Yohan. Le bouton « Continuer la traversée » des fiches mène à la Veille, ce qui reste cohérent tant que l'étape cybersécurité, la Septième heure, n'existe pas.

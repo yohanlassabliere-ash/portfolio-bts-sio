@@ -38,6 +38,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Enquête SOC</title>
   <link rel="stylesheet" href="css/realisations.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <script src="js/menu.js" defer></script>
 </head>
 
 
@@ -48,16 +50,20 @@
   <header>
     <h1>Enquête SOC</h1>
 
-    <!-- Navigation : même bloc sur chaque page. Les 5 sections imposées par le cours du professeur. -->
-    <nav>
-      <ul>
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="competences.html">Compétences</a></li>
-        <li><a href="realisations.html">Réalisations</a></li>
-        <li><a href="veille.html">Veille</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
+    <!-- MENU : panneau latéral ouvrant (css/menu.css, js/menu.js), même bloc sur chaque page.
+         <details> s'ouvre au clic sur <summary>, même sans JavaScript. Les 5 sections du cours. -->
+    <details class="menu">
+      <summary class="menu__declencheur"><span class="menu__icone" aria-hidden="true"></span>Menu</summary>
+      <nav class="menu__panneau" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="realisations.html">Réalisations</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="veille.html">Veille</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </details>
   </header>
 
 
@@ -108,6 +114,16 @@
       <h2>Bilan</h2>
       <p class="a-completer">A COMPLETER : difficultés rencontrées, ce que tu as appris, ce que tu ferais autrement</p>
     </section>
+
+    <!-- *** SUITE DE LA TRAVERSÉE : revenir à la liste ou avancer (css/realisations.css, 6b) ***
+         Ce sont des liens (on change de page) habillés en boutons.
+         « Continuer » suit l'ordre de la traversée (LIAISON, section 13) :
+         Porte → Accueil / À propos → Première heure (Réalisations) → Veille → Compétences → Contact.
+         Après les réalisations vient donc la Veille (Bibliothèque de Thot). -->
+    <nav class="traversee" aria-label="Suite de la traversée">
+      <a class="traversee__bouton" href="realisations.html">Retour aux réalisations</a>
+      <a class="traversee__bouton traversee__bouton--suite" href="veille.html">Continuer la traversée</a>
+    </nav>
 
   </main>
 
