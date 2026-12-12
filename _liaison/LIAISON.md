@@ -225,3 +225,20 @@ Cette section actualise et prime sur les indications antérieures contradictoire
 
 ### 10.5 Priorités pédagogiques et suivi
 Les cinq pages doivent être complètes pour le rendu de travail, avec deux réalisations solides, compétences justifiées, veille (deux sujets réellement étudiés et sourcés), contact et navigation vérifiée. Le choix du contact public et des sujets de veille reste à cadrer. Conserver l'adresse GitHub Pages existante. Mettre à jour la synthèse pédagogique locale après chaque intégration ; expliquer en français les mécanismes, choix, tests et limites. Mettre à jour ce même document de liaison après les décisions validées. Aucun code n'a été changé par ChatGPT dans cette mise à jour.
+
+## 11. Navigation immersive et contrôle local — 12 décembre 2026
+
+Cette section complète et prime sur les dispositions contradictoires antérieures.
+
+### Décisions de Yohan
+- Remplacer le bandeau horizontal permanent des cinq sections par un panneau latéral ouvrant, discret. Garder les cinq libellés explicites, l'accès direct pour le jury et l'accessibilité clavier. Le côté, l'icône et le style précis restent à arbitrer.
+- Après l'ouverture de la porte, conserver le panorama de la première heure et le lien « Mes réalisations » vers la liste. Sur la page de liste, révéler progressivement le titre « Mes réalisations », puis les intitulés des ateliers un à un, par un effet de sable/poussière qui dévoile les caractères. Pas d'apparition simultanée. Le minutage et le rendu précis restent à valider. Prévoir un affichage immédiat sans JS ou avec mouvement réduit.
+- Dans les fiches, proposer un petit bouton « Continuer la traversée », ainsi qu'un retour vers la liste. La destination de la progression reste à arbitrer ; ne pas imposer un ordre entre Veille et Compétences avant validation. La traversée reste facultative grâce au panneau latéral.
+- Yohan souhaite produire l'animation d'ouverture à partir des visuels validés via son compte Gemini. ChatGPT cadre le mouvement et le prompt ; aucun accès au compte Gemini ni génération vidéo par ce compte n'est confirmé. Ne pas substituer un rendu non validé.
+
+### Contrôle local communiqué par Claude
+- Au moment du contrôle, GitHub était en avance du seul commit documentaire 9e41c7a ; aucun commit local absent du dépôt et aucune modification locale des fichiers suivis. Code identique.
+- Ressources non suivies en local : assets/visuels/apercu-ouverture-douat.mp4 et porte-fermee.png (selon rapport Claude). Ne pas les publier automatiquement.
+- Aperçu MP4 local vérifié par Claude : 1,49 Mo, 3 s, 90 images, 1280 × 720, 30 fps, lecture intégrale sans erreur. À 1,5 s, large bande verticale beige unie. Intégrité technique confirmée par Claude, qualité esthétique non validée. ChatGPT propose de ne pas l'intégrer telle quelle.
+- docs/consignes-en-cours.md contient encore l'ancien brief Réalisations. Récupérer le document de liaison actualisé avant toute intégration ; rapprocher les consignes locales sans écraser les fichiers non suivis.
+- Aucun changement de code demandé dans ce commit documentaire. Prochaine étape : cadrage visuel et ordre de traversée avec Yohan, puis brief d'intégration validé.
