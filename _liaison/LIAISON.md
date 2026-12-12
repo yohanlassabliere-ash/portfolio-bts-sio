@@ -618,3 +618,12 @@ Changements dans `css/immersion.css`, section 7 :
 **XIIe heure :** `assets/visuels/douat-heure-12-champs-de-roseaux-khepri-vertical.webp` (1672 × 941, panoramique malgré son nom) est posé en fond de `contact.html` (classe `.fond-roseaux`). L'image est conforme à la section 35 : Khépri, le pharaon de dos à la proue, Maât assise à droite, et les champs de roseaux au soleil levant entre deux montagnes. Les cinq étapes ont désormais leur illustration.
 
 → Pour Yohan : juger le souffle en ligne (porte de l'accueil, puis chaque scène) et dire s'il faut l'étendre aux lignes de Réalisations.
+
+
+## 39. Socle commun des animations — validation Yohan, 12 décembre 2026
+
+La session Work ayant généré les illustrations prend en charge la réalisation de toutes les animations visuelles. Claude coordonne leur intégration et les interactions du site ; éviter toute modification concurrente des mêmes fichiers, convenir des responsabilités avant intégration. Les cinq illustrations sont désormais intégrées selon la section 38.
+
+Socle validé : mouvement subtil de la barque adapté au milieu (navigation sur l'eau ou traction terrestre en IV), profondeur/parallaxe lorsque les calques le permettent, éclairages dynamiques, particules atmosphériques propres à chaque environnement, transitions donnant la sensation d'une progression physique dans la Douât. Préserver les illustrations validées, le cadrage, les personnages, la lisibilité et la navigation. Ne pas déplacer artificiellement tout le décor comme un bloc pour simuler un mouvement indépendant. Prévoir une version statique de secours et respecter prefers-reduced-motion. Éviter les boucles avec raccord visible, les effets excessifs et les ressources trop lourdes. Conserver le souffle de sable déjà intégré (section 38) et les interactions d'Apophis existantes ; ne pas les écraser.
+
+Work peut démarrer ce socle sans attendre le cadrage des animations spécifiques à chaque heure et des transitions détaillées, qui restent à définir avec Yohan. Choix des techniques et découpage des calques à confirmer selon les ressources réellement disponibles. Documenter les ressources produites, leur placement, leur déclenchement et les limites techniques. Aucun code ni visuel modifié par ChatGPT dans cette mise à jour.
