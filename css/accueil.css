@@ -1,0 +1,222 @@
+/* ================================================================
+   FICHIER : css/accueil.css
+   RÔLE    : styles de l'accueil en deux écrans (porte puis panorama)
+   AUTEUR  : Yohan Lassablière (code intégré avec Claude, 2026-12-12)
+   LIÉ À   : index.html (balises .porte, .panorama) et js/accueil.js
+
+   PLAN DU FICHIER
+     1. Réglages à modifier facilement (variables)
+     2. Écran 2 : le panorama (fond + deux lignes)
+     3. En-tête posé sur le panorama
+     4. Écran 1 : la porte (deux battants en gros plan)
+     5. Textes et bouton de la porte
+     6. Les étapes de l'animation (pilotées par js/accueil.js)
+     7. Mouvement réduit
+   ================================================================ */
+
+
+/* ===== 1. RÉGLAGES À MODIFIER FACILEMENT ===== */
+:root {
+  /* FOND DU PANORAMA. Provisoire : dégradé sombre.
+     Pour mettre le vrai paysage plus tard, remplace SEULEMENT cette ligne par :
+     --panorama-fond: url("../assets/visuels/NOM-DU-PAYSAGE.png") center / cover no-repeat;  */
+  --panorama-fond: radial-gradient(ellipse at 50% 85%, #3a2a14 0%, #14100a 55%, #050403 100%);
+
+  --or: #f0c060;            /* or des textes et de la lumière */
+  --texte-clair: #f6ecd6;   /* blanc chaud, lisible sur fond sombre */
+
+  /* Durées de l'animation (en secondes). js/accueil.js utilise les mêmes valeurs en ms. */
+  --duree-gravures: 0.9s;
+  --duree-battants: 2.2s;
+  --duree-lumiere: 1.8s;
+  --duree-fondu: 1.4s;
+}
+
+
+/* ===== 2. ÉCRAN 2 : LE PANORAMA ===== */
+.panorama {
+  min-height: 100vh;          /* repli pour les vieux navigateurs */
+  min-height: 100svh;         /* un écran entier, même avec la barre du téléphone */
+  background: var(--panorama-fond);
+  color: var(--texte-clair);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;  /* les deux lignes en bas de l'écran */
+  padding: 6rem 1rem 14vh;
+  box-sizing: border-box;     /* le padding est compté DANS la hauteur d'un écran */
+  text-align: center;
+}
+
+.panorama__ligne {
+  margin: 0.4rem 0;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.panorama__titre { font-size: clamp(1.6rem, 5vw, 3rem); letter-spacing: 0.04em; }
+.panorama__lien  { font-size: clamp(1.2rem, 3.5vw, 1.8rem); color: var(--or); }
+.panorama__lien:focus-visible { outline: 3px solid var(--or); outline-offset: 6px; }
+
+/* Avec JavaScript seulement : les lignes démarrent invisibles puis apparaissent.
+   (Sans JavaScript, la règle ne s'applique pas : tout reste visible.) */
+.js .panorama__ligne { opacity: 0; transition: opacity 1.6s ease; }
+.js .panorama.textes-visibles .panorama__ligne { opacity: 1; }
+.js .panorama.textes-visibles .panorama__ligne + .panorama__ligne { transition-delay: 1s; } /* 2e ligne décalée */
+
+
+/* ===== 3. EN-TÊTE POSÉ SUR LE PANORAMA ===== */
+/* L'en-tête (titre + navigation) flotte en haut du panorama : il reste donc visible. */
+body > header {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 5;
+  padding: 0.5rem 1rem;
+  color: var(--texte-clair);
+}
+body > header h1 { margin: 0.3rem 0; font-size: 1.1rem; }
+body > header nav ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; list-style: none; margin: 0; padding: 0; }
+body > header a { color: var(--or); }
+body > header a:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+
+/* ===== 4. ÉCRAN 1 : LA PORTE ===== */
+/* Sans JavaScript, la porte n'existe pas : le visiteur voit directement le panorama. */
+.porte { display: none; }
+
+.js .porte {
+  display: block;
+  position: fixed;
+  inset: 0;                    /* couvre tout l'écran */
+  z-index: 100;
+  overflow: hidden;
+  background: var(--panorama-fond);  /* ce qu'on voit derrière les battants ouverts */
+}
+
+/* Le cadre garde les proportions de l'image (1672 x 941) et couvre l'écran, comme
+   "background-size: cover". Tout ce qui est dedans se place en pourcentages. */
+.porte__cadre {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: max(100vw, calc(100vh * 1672 / 941));
+  width: max(100vw, calc(100svh * 1672 / 941));
+  aspect-ratio: 1672 / 941;
+  transform: translate(-50%, -50%);
+}
+
+/* Les deux BATTANTS : chacun montre sa moitié de l'image gros plan (porte-gros-plan.png),
+   qui remplit tout l'écran : il n'y a plus de linteau ni de piliers. Le joint est à 50 %.
+   Pour changer d'image, remplace le nom du fichier aux deux endroits ci-dessous. */
+.porte__battant {
+  position: absolute;
+  top: 0; height: 100%;
+  background-image: url("../assets/visuels/porte-gros-plan.png");
+  background-repeat: no-repeat;
+  transition: transform var(--duree-battants) cubic-bezier(0.5, 0, 0.3, 1),
+              filter var(--duree-gravures) ease;
+}
+.porte__battant--gauche {
+  left: 0; width: 50%;
+  background-size: 200% 100%;
+  background-position: 0 0;
+  transform-origin: left center;   /* charnière au bord gauche */
+}
+.porte__battant--droit {
+  left: 50%; width: 50%;
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  transform-origin: right center;
+}
+
+/* Lueur dorée sur le joint central, allumée avec les gravures */
+.porte__joint {
+  position: absolute;
+  left: 50%; top: 0; height: 100%; width: 0.5%;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, transparent, var(--or), transparent);
+  filter: blur(6px);
+  opacity: 0;
+  transition: opacity var(--duree-gravures) ease;
+}
+
+/* La lumière dorée : plein écran, découpée en fente au joint puis agrandie */
+.porte__lumiere {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 80%, #fff6d0 0%, #f6c85a 35%, #c98a1f 100%);
+  clip-path: inset(0 49.7% 0 49.7%);   /* fente fine autour du joint */
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* ===== 5. TEXTES ET BOUTON DE LA PORTE ===== */
+/* Posés en bas de l'écran, sur un dégradé sombre pour que le texte reste lisible */
+.porte__textes {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 4rem 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  color: var(--texte-clair);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.7) 55%, transparent 100%);
+  transition: opacity 0.6s ease;
+}
+.porte__nom   { margin: 0; font: 600 clamp(1.4rem, 4.5vw, 2.4rem) Georgia, "Times New Roman", serif; }
+.porte__cursus{ margin: 0; font-size: clamp(1rem, 3vw, 1.3rem); }
+
+.porte__bouton {
+  margin-top: 0.4rem;
+  padding: 0.8rem 1.6rem;
+  min-height: 44px;            /* taille confortable au doigt */
+  font: 600 1.05rem Georgia, "Times New Roman", serif;
+  color: #1a1206;
+  background: var(--or);
+  border: 2px solid #fff1c4;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.porte__bouton:hover { background: #ffd982; }
+.porte__bouton:focus-visible,
+.porte__acces:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+.porte__acces { color: var(--texte-clair); font-size: 0.95rem; }
+
+
+/* ===== 6. LES ÉTAPES DE L'ANIMATION ===== */
+/* js/accueil.js ajoute ces classes sur .porte, l'une après l'autre. */
+
+/* 6a. Les gravures s'illuminent, le texte s'efface */
+.porte.etape-gravures .porte__textes { opacity: 0; pointer-events: none; }
+.porte.etape-gravures .porte__battant { filter: brightness(1.7) contrast(1.25) saturate(1.5); }
+.porte.etape-gravures .porte__joint { opacity: 1; }
+
+/* 6b. Les battants s'ouvrent depuis le joint (ils pivotent sur leur charnière) */
+.porte.etape-battants .porte__battant--gauche  { transform: perspective(1400px) rotateY(-80deg); }
+.porte.etape-battants .porte__battant--droit   { transform: perspective(1400px) rotateY(80deg); }
+
+/* 6c. La lumière dorée monte depuis le joint jusqu'à couvrir l'écran */
+.porte.etape-lumiere .porte__lumiere {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--duree-lumiere) ease-in, opacity 0.4s ease;
+}
+
+/* 6d. Le panorama apparaît : on cache la porte, la lumière s'estompe */
+.porte.etape-fondu .porte__cadre { visibility: hidden; }
+.porte.etape-fondu .porte__lumiere { opacity: 0; transition: opacity var(--duree-fondu) ease; }
+
+/* 6e. Terminé : la porte disparaît, le vrai panorama dessous prend le relais */
+.js .porte.etape-fin { display: none; }
+
+/* Pendant l'introduction, la page dessous ne défile pas */
+body.intro-ouverte { overflow: hidden; }
+
+
+/* ===== 7. MOUVEMENT RÉDUIT ===== */
+/* Si le visiteur a demandé moins d'animations, tout est instantané. */
+@media (prefers-reduced-motion: reduce) {
+  .porte__battant, .porte__joint, .porte__textes,
+  .js .panorama__ligne, .porte.etape-lumiere .porte__lumiere,
+  .porte.etape-fondu .porte__lumiere { transition: none !important; }
+}

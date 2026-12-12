@@ -1,0 +1,123 @@
+/* ================================================================
+   FICHIER : css/realisations.css
+   RÔLE    : styles de la page « Mes réalisations » (liste des deux projets)
+             et des deux fiches (Nexi : Infection, Enquête SOC)
+   AUTEUR  : Yohan Lassablière (code intégré avec Claude, 2026-12-12)
+   LIÉ À   : realisations.html, realisation-nexi-infection.html,
+             realisation-enquete-soc.html
+   RÉUTILISE : les variables --or et --texte-clair de css/accueil.css,
+               redéfinies ici pour que cette page marche seule.
+
+   PLAN DU FICHIER
+     1. Réglages à modifier facilement (variables)
+     2. Base : pierre sombre, texte clair
+     3. En-tête et navigation
+     4. Bandeau du fleuve (page liste seulement)
+     5. Les deux lignes cliquables (page liste)
+     6. Fiches : lien de retour et rubriques
+     7. Pied de page
+     8. Téléphone : le descriptif passe sous le nom
+     9. Mouvement réduit
+   ================================================================ */
+
+
+/* ===== 1. RÉGLAGES À MODIFIER FACILEMENT ===== */
+:root {
+  --or: #f0c060;              /* or : titres, filets, focus */
+  --texte-clair: #f6ecd6;     /* blanc chaud lisible sur fond sombre */
+  --pierre: #17140f;          /* fond de pierre sombre */
+  --pierre-claire: #221d15;   /* fond d'une ligne survolée */
+  --hauteur-bandeau: 30vh;    /* profondeur du bandeau du fleuve */
+  --position-fleuve: 58%;     /* quelle bande de l'image on montre (0% haut, 100% bas) */
+}
+
+
+/* ===== 2. BASE ===== */
+body {
+  margin: 0;
+  background: var(--pierre);
+  color: var(--texte-clair);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+}
+a { color: var(--or); }
+main { max-width: 60rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+
+/* ===== 3. EN-TÊTE ET NAVIGATION ===== */
+body > header { padding: 0.5rem 1rem; }
+body > header h1 { margin: 0.3rem 0; font-size: 1.1rem; }
+body > header nav ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; list-style: none; margin: 0; padding: 0; }
+body > header a { padding: 0.3rem 0; }
+body > header a:focus-visible,
+main a:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+/* Sur la page liste, l'en-tête est posé PAR-DESSUS le bandeau, avec un voile sombre pour rester lisible */
+.page-liste > header {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent);
+  padding-bottom: 1.5rem;
+}
+
+
+/* ===== 4. BANDEAU DU FLEUVE ===== */
+/* Image du panorama, peu profonde, cadrée sur l'eau. Le bas se fond dans la pierre. */
+.bandeau {
+  height: var(--hauteur-bandeau);
+  min-height: 12rem;
+  background:
+    linear-gradient(to bottom, transparent 55%, var(--pierre) 100%),
+    url("../assets/visuels/panorama-douat.webp") center var(--position-fleuve) / cover no-repeat,
+    #0b1020;                  /* couleur de repli si l'image ne charge pas */
+}
+
+
+/* ===== 5. LES DEUX LIGNES CLIQUABLES ===== */
+.salon { margin: 0 0 0.3rem; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+.page-liste h2 { margin: 0 0 1.2rem; font-size: clamp(1.6rem, 5vw, 2.6rem); font-weight: 600; }
+
+.projets { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--or); }
+.projets li { border-bottom: 1px solid var(--or); }   /* le filet d'or entre et autour des lignes */
+
+/* Le lien occupe TOUTE la ligne : toute la ligne est cliquable */
+.projet {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 1.6rem 0.8rem;
+  min-height: 44px;
+  color: var(--texte-clair);
+  text-decoration: none;
+}
+.projet:hover { background: var(--pierre-claire); }
+.projet:focus-visible { outline: 3px solid var(--or); outline-offset: -3px; background: var(--pierre-claire); }
+.projet__nom { font-size: clamp(1.3rem, 3.5vw, 2rem); color: var(--or); }
+.projet__desc { font-size: clamp(1rem, 2.2vw, 1.2rem); text-align: right; }
+.projet__nom::after { content: " \2192"; }            /* petite flèche → */
+
+
+/* ===== 6. FICHES : LIEN DE RETOUR ET RUBRIQUES ===== */
+.retour { margin: 0 0 1.5rem; }
+.fiche section { margin: 0 0 1.8rem; padding-top: 1rem; border-top: 1px solid rgba(240, 192, 96, 0.4); }
+.fiche h2 { margin: 0 0 0.5rem; color: var(--or); font-size: 1.4rem; }
+.fiche img { max-width: 100%; height: auto; }
+.a-completer { font-style: italic; opacity: 0.85; }   /* texte « A COMPLETER » visible pour Yohan */
+
+
+/* ===== 7. PIED DE PAGE ===== */
+footer { padding: 1rem; text-align: center; font-size: 0.9rem; opacity: 0.8; }
+
+
+/* ===== 8. TÉLÉPHONE : le descriptif passe SOUS le nom ===== */
+@media (max-width: 600px) {
+  .projet { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+  .projet__desc { text-align: left; }
+}
+
+
+/* ===== 9. MOUVEMENT RÉDUIT ===== */
+/* Cette page n'a aucune animation ; la règle protège d'éventuels ajouts futurs. */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

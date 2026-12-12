@@ -3,71 +3,84 @@
 
 <!--
   ================================================================
-  PAGE : realisations.html (liste de mes réalisations)
+  PAGE    : realisations.html (page de sélection « Mes réalisations »)
+  AUTEUR  : Yohan Lassablière (code intégré avec Claude, 2026-12-12)
+  STYLE   : css/realisations.css
+  IMAGE   : assets/visuels/panorama-douat.webp (bandeau du fleuve)
+  SAUVEGARDE de l'ancienne version : docs/sauvegarde-2026-12-12/realisations.html
 
   PLAN DE LA PAGE
     1. head   : réglages invisibles pour le navigateur
-    2. header : titre principal et navigation
-    3. main   : le contenu, en 1 section
-                A. Liste des réalisations (un lien par fiche)
-    4. footer : copyright
+    2. header : titre de la page et navigation (5 entrées)
+    3. bandeau: image du fleuve (décor, sans texte)
+    4. main   : titre « Mes réalisations » + deux lignes cliquables
+    5. footer : copyright
 
   RÈGLES DU COURS
-    - Une page par réalisation, avec le même intitulé que dans
-      le tableau de synthèse.
-    - Chaque réalisation doit être à 2 clics maximum de l'accueil.
+    - Chaque réalisation est à 2 clics maximum de l'accueil.
     - Tout doit être VRAI et REFAISABLE par Yohan devant le jury.
+    - Les captures et explications vont dans les fiches, pas ici.
 
-  Les zones marquées "A COMPLETER" attendent un texte de Yohan.
+  TEXTES A VALIDER PAR YOHAN : « Salon Your Future », les deux
+  descriptifs, et les étiquettes SLAM / SISR (l'option n'est pas confirmée).
   ================================================================
 -->
 
 
-<!-- ===== 1. HEAD : réglages invisibles (titre de l'onglet, accents, mobile) ===== -->
+<!-- ===== 1. HEAD ===== -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Réalisations</title>
+  <title>Mes réalisations</title>
+  <link rel="stylesheet" href="css/realisations.css">
 </head>
 
 
-<!-- ===== CORPS DE LA PAGE : tout ce que le visiteur voit ===== -->
-<body>
+<body class="page-liste">
 
-  <!-- ===== 2. HEADER : titre principal et navigation ===== -->
+  <!-- ===== 2. HEADER : même navigation sur toutes les pages ===== -->
   <header>
-    <h1>Réalisations</h1>
-
-    <!-- Navigation : même bloc sur chaque page. Les 5 sections imposées par le cours du professeur. -->
+    <p><strong>Réalisations</strong></p>
     <nav>
       <ul>
         <li><a href="index.html">Accueil</a></li>
         <li><a href="competences.html">Compétences</a></li>
-        <li><a href="realisations.html">Réalisations</a></li>
+        <li><a href="realisations.html" aria-current="page">Réalisations</a></li>
         <li><a href="veille.html">Veille</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
 
+  <!-- ===== 3. BANDEAU : le fleuve du panorama (décor, caché aux lecteurs d'écran) ===== -->
+  <div class="bandeau" role="presentation"></div>
 
-  <!-- ===== 3. MAIN : contenu principal de la page ===== -->
+
+  <!-- ===== 4. MAIN ===== -->
   <main>
+    <p class="salon">Salon Your Future</p>
+    <h2>Mes réalisations</h2>
 
-    <!-- *** A. LISTE DES REALISATIONS *** -->
-    <section>
-      <h2>Mes réalisations</h2>
-      <ul>
-        <li><a href="realisation-nexi-infection.html">Nexi : Infection</a></li>
-        <!-- A COMPLETER : une deuxième réalisation (idée : un TP Packet Tracer avec ses preuves). Copier realisation-nexi-infection.html pour créer sa fiche. -->
-      </ul>
-      <!-- A COMPLETER : confirmer que Nexi : Infection est bien retenu comme réalisation -->
-    </section>
-
+    <!-- Deux lignes. Chaque <a> remplit toute la ligne : toute la ligne est cliquable.
+         Le filet d'or vient du CSS (bordures des <li>). -->
+    <ul class="projets">
+      <li>
+        <a class="projet" href="realisation-nexi-infection.html">
+          <span class="projet__nom">Nexi : Infection</span>
+          <span class="projet__desc">Modifier un jeu par le code · SLAM</span>
+        </a>
+      </li>
+      <li>
+        <a class="projet" href="realisation-enquete-soc.html">
+          <span class="projet__nom">Enquête SOC</span>
+          <span class="projet__desc">Découvrir l'analyse d'un incident · SISR</span>
+        </a>
+      </li>
+    </ul>
   </main>
 
 
-  <!-- ===== 4. FOOTER : pied de page ===== -->
+  <!-- ===== 5. FOOTER ===== -->
   <footer>
     <p>&copy; 2026 - Yohan Lassablière</p>
   </footer>

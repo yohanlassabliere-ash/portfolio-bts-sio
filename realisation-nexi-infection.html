@@ -7,6 +7,9 @@
   Cette page sert aussi de MODELE pour les autres fiches : copier
   le fichier, le renommer, puis changer le titre et les textes.
 
+  STYLE : css/realisations.css (ajouté le 2026-12-12, avec un lien de retour
+  vers realisations.html). Sauvegarde avant : docs/sauvegarde-2026-12-12/
+
   PLAN DE LA PAGE
     1. head   : réglages invisibles pour le navigateur
     2. header : titre principal et navigation
@@ -35,11 +38,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nexi : Infection</title>
+  <link rel="stylesheet" href="css/realisations.css">
 </head>
 
 
 <!-- ===== CORPS DE LA PAGE : tout ce que le visiteur voit ===== -->
-<body>
+<body class="page-fiche">
 
   <!-- ===== 2. HEADER : titre principal et navigation ===== -->
   <header>
@@ -59,7 +63,10 @@
 
 
   <!-- ===== 3. MAIN : les 7 rubriques de la fiche ===== -->
-  <main>
+  <main class="fiche">
+
+    <!-- Lien de retour vers la liste des réalisations -->
+    <p class="retour"><a href="realisations.html">&larr; Retour à mes réalisations</a></p>
 
     <!-- *** A. CONTEXTE *** -->
     <section>

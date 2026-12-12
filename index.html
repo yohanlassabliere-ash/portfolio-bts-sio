@@ -6,8 +6,10 @@
   PAGE : index.html (accueil et présentation)
 
   PLAN DE LA PAGE
-    1. head   : réglages invisibles pour le navigateur
-    2. header : titre principal et navigation
+    1. head   : réglages invisibles pour le navigateur (+ css/accueil.css, js/accueil.js)
+    2. header : titre principal et navigation (posé sur le panorama)
+    2b. PORTE : écran 1, porte fermée + bouton (masqué sans JavaScript)
+    2c. PANORAMA : écran 2, deux lignes dont le lien « Mes réalisations »
     3. main   : le contenu, en 5 sections
                 A. A propos
                 B. Mes passions
@@ -26,6 +28,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ma Doûat...</title>
+
+  <!-- Accueil en deux écrans : styles et script dans des fichiers séparés -->
+  <link rel="stylesheet" href="css/accueil.css">
+  <script src="js/accueil.js"></script>
 </head>
 
 
@@ -49,8 +55,33 @@
   </header>
 
 
+  <!-- ===== 2b. PORTE (ÉCRAN 1) : porte fermée, cachée si JavaScript est absent =====
+       Image en gros plan : seuls les deux battants (moitié gauche, moitié droite) bougent. -->
+  <section class="porte" aria-labelledby="porte-nom">
+    <div class="porte__cadre">
+      <div class="porte__battant porte__battant--gauche"></div>
+      <div class="porte__battant porte__battant--droit"></div>
+      <div class="porte__joint"></div>
+      <div class="porte__lumiere"></div>
+    </div>
+    <div class="porte__textes">
+      <p class="porte__nom" id="porte-nom">Yohan Lassablière</p>
+      <p class="porte__cursus">BTS SIO, option SISR</p>
+      <button type="button" class="porte__bouton">Entrer dans la Douât</button>
+      <a class="porte__acces" href="#contenu">Accéder directement au portfolio</a>
+    </div>
+  </section>
+
+
+  <!-- ===== 2c. PANORAMA (ÉCRAN 2) : fond sombre provisoire (voir css/accueil.css, variable --panorama-fond) ===== -->
+  <section class="panorama">
+    <p class="panorama__ligne panorama__titre">Première heure de la nuit</p>
+    <p class="panorama__ligne"><a class="panorama__lien" href="realisations.html">Mes réalisations</a></p>
+  </section>
+
+
   <!-- ===== 3. MAIN : contenu principal de la page ===== -->
-  <main>
+  <main id="contenu" tabindex="-1">
 
     <!-- *** A. A PROPOS *** -->
     <section>
