@@ -9,16 +9,12 @@
     1. head   : réglages invisibles pour le navigateur (+ css/accueil.css, js/accueil.js)
     2. header : titre principal et cartouche « Menu » (panneau latéral, css/menu.css)
     2b. PORTE : écran 1, porte fermée cliquable partout (masquée sans JavaScript, et après la 1re visite)
-    2c. EN-TÊTE DE LA PREMIÈRE HEURE : l'heure, « L'horizon occidental », puis le titre h1 « À propos »
-    3. main   : le contenu, en 5 sections
-                A. A propos
-                B. Mes passions
-                C. Objectifs
-                D. Dans ma peau 1 journée
-                E. Mes créations
+    2c. EN-TÊTE DE LA PREMIÈRE HEURE : l'heure, « L'entrée dans la nuit », puis le titre h1 « À propos »
+    3. main   : les textes validés (LIAISON, section 16) : ouverture, puis six rubriques
+                01 Mon identité · 02 Mon parcours · 03 Mes univers
+                04 Mes ambitions · 05 Mon quotidien · 06 Mes outils (tableau)
     4. footer : copyright
 
-  Les zones marquées "A COMPLETER" attendent un texte de Yohan.
   ================================================================
 -->
 
@@ -88,69 +84,102 @@
   <!-- ===== 2c. EN-TÊTE DE LA PREMIÈRE HEURE = l'À propos =====
        Même gabarit que les autres étapes (retour de Yohan, 2026-12-12) : l'heure, le nom du lieu,
        puis le titre de la page, en haut à gauche ; le contenu suit directement.
-       « L'horizon occidental » : lieu retenu pour la Première heure (LIAISON, section 28, variante B).
+       « L'entrée dans la nuit » : nom de la Première heure choisi par Yohan (2026-12-12).
        Décor : assets/visuels/douat-heure-01-variante-b.webp (horizon occidental et babouins), fixe.
        La classe "panorama" est gardée : js/accueil.js s'en sert pour lancer le souffle après la porte. -->
   <section class="panorama">
     <!-- souffle : révélation par un souffle de sable après la porte (css/immersion.css section 8, css/accueil.css section 2) -->
-    <p class="heure souffle">Première heure de la nuit <span class="heure__lieu">L'horizon occidental</span></p>
+    <p class="heure souffle">Première heure de la nuit <span class="heure__lieu">L'entrée dans la nuit</span></p>
     <h1 class="souffle">À propos</h1>
   </section>
 
 
-  <!-- ===== 3. MAIN : contenu principal de la page ===== -->
+  <!-- ===== 3. MAIN : contenu principal de la page =====
+       Textes validés par Yohan (LIAISON, section 16), en six rubriques numérotées.
+       Chaque rubrique : un surtitre (numéro et thème, classe rubrique__surtitre) puis le titre h2.
+       Mise en forme : css/accueil.css, section 8. -->
   <main id="contenu" tabindex="-1">
 
-    <!-- *** A. A PROPOS *** (cible du lien « À propos » du panorama) -->
+    <!-- *** OUVERTURE : l'accroche du pharaon effacé *** -->
+    <section class="ouverture">
+      <p class="ouverture__devise" lang="la">Damnatio memoriae</p>
+      <p class="ouverture__phrase">Un nom effacé. Une histoire à reconstruire.</p>
+    </section>
+
+    <!-- *** 01. MON IDENTITÉ *** -->
     <section id="a-propos">
-      <h2>- A propos</h2>
-      <p>Je me nomme <strong>Yohan</strong></p>
-      <p>Ancien pharaon oublié...<span><em>Damnatio memoriae !</em></span></p>
-      <!-- A COMPLETER : liste "Je n'ai pas..." (voir cahier des charges) -->
+      <p class="rubrique__surtitre">01 — Mon identité</p>
+      <h2>Qui suis-je ?</h2>
+      <p>Yohan Lassablière, ancien directeur dans la restauration, aujourd'hui étudiant en BTS SIO, option SISR, et en alternance dans un service informatique.</p>
     </section>
 
-    <!-- *** B. MES PASSIONS *** -->
+    <!-- *** 02. MON PARCOURS *** -->
     <section>
-      <h2>- Mes passions</h2>
-      <!-- A COMPLETER : une liste de trois passions (soulslike, mythologie égyptienne, mangas), une phrase chacune -->
+      <p class="rubrique__surtitre">02 — Mon parcours</p>
+      <h2>Une nouvelle existence</h2>
+      <p>Après plusieurs années dans le management et la gestion opérationnelle, j'ai choisi de donner une nouvelle direction à mon parcours professionnel en me tournant vers l'informatique.</p>
     </section>
 
-    <!-- *** C. OBJECTIFS *** -->
+    <!-- *** 03. MES UNIVERS : trois passions, une phrase chacune (liste de définitions dl/dt/dd) *** -->
     <section>
-      <h2>- Objectifs</h2>
+      <p class="rubrique__surtitre">03 — Mes univers</p>
+      <h2>Au-delà de l'informatique</h2>
+      <dl class="univers">
+        <dt>Soulslike</dt>
+        <dd>La persévérance, le défi et la découverte.</dd>
+        <dt>Mythologie égyptienne</dt>
+        <dd>Un univers de symboles, de dualité et de transformation.</dd>
+        <dt>Mangas seinen</dt>
+        <dd>Des récits complexes et des personnages confrontés à leurs propres limites.</dd>
+      </dl>
+    </section>
+
+    <!-- *** 04. MES AMBITIONS : des axes d'intérêt, PAS des compétences déjà maîtrisées (section 16) *** -->
+    <section>
+      <p class="rubrique__surtitre">04 — Mes ambitions</p>
+      <h2>Ma destination</h2>
+      <p>Évoluer dans la cybersécurité et me spécialiser dans les tests d'intrusion.</p>
+      <p>Mes axes d'intérêt :</p>
       <ul>
-        <li>Infiltration</li>
-        <li>Défense</li>
-        <li>Rétro-ingénierie</li>
+        <li>l'infiltration ;</li>
+        <li>la défense ;</li>
+        <li>la rétro-ingénierie.</li>
       </ul>
     </section>
 
-    <!-- *** D. DANS MA PEAU 1 JOURNEE *** -->
+    <!-- *** 05. MON QUOTIDIEN (remplace l'ancien « Dans ma peau 1 journée ») *** -->
     <section>
-      <h2>- Dans ma peau 1 journée</h2>
-      <ul>
-        <li>8h : Réveil</li>
-        <li>12h : Bouffe</li>
-        <li>23h : Dodo</li>
-      </ul>
+      <p class="rubrique__surtitre">05 — Mon quotidien</p>
+      <h2>Au fil de la traversée</h2>
+      <p>Entre formation et alternance au sein du service informatique d'une enseigne de restauration, je confronte mes connaissances théoriques aux besoins concrets de l'entreprise. Chaque journée représente une occasion d'apprendre, d'expérimenter et de progresser.</p>
     </section>
 
-    <!-- *** E. MES CREATIONS : le projet Nexi : Infection *** -->
+    <!-- *** 06. MES OUTILS : tableau déplacé depuis contact.html (section 16).
+         N'afficher que les usages réels : GLPI n'est pas présenté comme un déploiement professionnel. *** -->
     <section>
-      <!-- A COMPLETER : un titre h2 et une phrase de description du projet -->
-      <p><a href="https://yohanlassabliere-ash.github.io/Nexi-infection/atelier/">Ma première abomination</a> :</p>
-      <img src="images/abomination1.png" alt="Capture d'écran de ma création">
+      <p class="rubrique__surtitre">06 — Mes outils</p>
+      <h2>Les instruments de ma traversée</h2>
+      <table>
+        <tr>
+          <th scope="col">Outil</th>
+          <th scope="col">Usage</th>
+        </tr>
+        <tr><td>Cisco Packet Tracer</td><td>Simulation réseau</td></tr>
+        <tr><td>Wireshark</td><td>Capture et analyse du trafic</td></tr>
+        <tr><td>VirtualBox</td><td>Virtualisation et tests</td></tr>
+        <tr><td>GLPI</td><td>Gestion de parc et incidents</td></tr>
+        <tr><td>GitHub</td><td>Versions et publication de projets</td></tr>
+        <tr><td>Thunderbird</td><td>Messageries</td></tr>
+      </table>
     </section>
 
     <!-- *** SUITE DE LA TRAVERSÉE (css/immersion.css, section 6) ***
-         Chaque catégorie est une étape de la traversée de la Douât (LIAISON, sections 24 à 26).
-         Après la Première heure (Accueil / À propos) vient la Quatrième heure, le domaine de Sokar (Veille). -->
+         Après la Première heure (Accueil / À propos) vient la Quatrième heure, Ro-Sétaou (Veille). -->
     <nav class="traversee traversee--seul" aria-label="Suite de la traversée">
       <a class="traversee__lien traversee__lien--suite" href="veille.html">Continuer la traversée</a>
     </nav>
 
   </main>
-
 
   <!-- ===== 4. FOOTER : pied de page ===== -->
   <footer>

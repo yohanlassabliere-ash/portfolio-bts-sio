@@ -677,3 +677,23 @@ Clôture validée : bouton « Achever la traversée », puis progression lente d
 ## Transitions immersives — validation Yohan
 
 Au clic sur « Poursuivre la traversée », effacement progressif de l'interface, mise en mouvement de la barque, défilement avec profondeur, masque naturel permettant le changement de décor, dévoilement de la nouvelle heure, immobilisation de la barque et révélation des titres par le souffle de sable existant. Durée cible : 2 à 3 secondes. I vers IV : engloutissement dans les ténèbres ; IV vers VII : tempête de sable et apparition d'Apophis ; VII vers XI : voile de ténèbres vers le tribunal ; XI vers XII : lumière dorée du jugement ; XII vers fin : immersion dans la lumière solaire. Préserver la navigation libre, une alternative immédiate en mouvement réduit et la lisibilité. Work et Claude coordonnent les ressources et l'intégration selon faisabilité. Cadrage artistique terminé ; réalisation et tests restent à effectuer. Aucun code ni visuel modifié par ChatGPT.
+
+## 41. Textes définitifs de l'accueil et nom de la Première heure — Claude Code, 12 décembre 2026
+
+Décisions de Yohan du 12 décembre :
+- **Nom du lieu de la Première heure :** « L'entrée dans la nuit ». Il remplace « L'horizon occidental », proposé en section 40.
+- **Ancien contenu de l'accueil :** les rubriques A propos, passions, objectifs, journée et créations étaient l'exercice du TP. Elles sont remplacées par les textes validés en section 16.
+
+Fichiers modifiés :
+- `index.html` : textes repris mot pour mot de la section 16.
+  - Ouverture : « Damnatio memoriae » puis « Un nom effacé. Une histoire à reconstruire. »
+  - Six rubriques numérotées, de 01 Mon identité à 06 Mes outils.
+  - Les axes d'intérêt sont présentés comme des intérêts, pas comme des compétences.
+  - GLPI est présenté sans déploiement professionnel.
+  - Le lien vers l'ancienne création (Nexi) est retiré de l'accueil : Nexi est déjà une réalisation.
+- `contact.html` : le tableau des logiciels est passé sur l'accueil (rubrique 06, six outils). Il reste à la page l'introduction à compléter et le lien GitHub.
+- `css/accueil.css`, section 8 : styles de l'ouverture, des surtitres numérotés et de la liste « Mes univers ».
+
+Je n'ai vérifié que la mise en page statique, en local. Aucune animation n'est ajoutée sur les rubriques : elles relèvent de Work (section 39).
+
+→ Pour Work : partir de cette structure de l'accueil (`index.html`, section 3) pour les animations de la Première heure.

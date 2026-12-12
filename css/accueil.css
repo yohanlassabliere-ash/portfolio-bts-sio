@@ -259,6 +259,23 @@ body.immersif main img { max-width: 100%; height: auto; }
 body.immersif main a:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
 body.immersif footer { padding: 1rem clamp(1rem, 6vw, 6rem); font-size: 0.9rem; opacity: 0.85; }
 
+/* OUVERTURE : la devise latine puis la phrase d'accroche (textes validés, LIAISON section 16) */
+.ouverture__devise { margin: 0; font-size: clamp(1.3rem, 3.5vw, 1.8rem); font-style: italic; color: var(--or); letter-spacing: 0.06em; }
+.ouverture__phrase { margin: 0.4rem 0 0; font-size: 1.1rem; }
+
+/* RUBRIQUES NUMÉROTÉES : petit surtitre (« 01 — Mon identité ») juste au-dessus du titre h2 */
+.rubrique__surtitre {
+  margin: 0 0 -0.6rem;          /* rapproche le surtitre de son titre */
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* MES UNIVERS : le nom de la passion en or, sa phrase juste en dessous */
+.univers dt { margin-top: 0.9rem; color: var(--or); font-weight: 600; }
+.univers dd { margin: 0.2rem 0 0; }
+
 
 /* ===== 7. MOUVEMENT RÉDUIT ===== */
 /* Si le visiteur a demandé moins d'animations, tout est instantané. */
