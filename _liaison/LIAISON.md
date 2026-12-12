@@ -396,3 +396,7 @@ Problématiques rédactionnelles proposées :
 2. Comment l'intelligence artificielle transforme-t-elle les cybermenaces et les moyens de défense des systèmes d'information ? Axes : phishing, deepfakes, automatisation offensive, risques propres aux systèmes IA ; détection d'anomalies, analyse de menaces, assistance SOC et réponse aux incidents. Distinguer capacités démontrées, annonces commerciales et hypothèses.
 
 Pour limiter les recoupements : sujet 1 centré sur les malwares et leur évolution ; sujet 2 centré sur le rôle spécifique de l'IA. Les formulations finales, sources RSS et premières fiches de lecture restent à valider et à réaliser avec Yohan. Ne pas inventer d'historique de veille. Aucun code modifié.
+
+## 23. Numérotation des heures — continuité narrative
+
+Yohan souhaite conserver une numérotation cohérente des étapes : I — À propos, II — Bibliothèque de Thot (Veille), IV — Domaine de Sokar (Réalisations), VII — Apophis (Cybersécurité facultative). La Bibliothèque de Thot devient explicitement la deuxième heure de notre adaptation, sans prétendre qu'elle constitue la deuxième heure historique de l'Amdouat. Il n'est pas nécessaire de représenter les douze heures ; conserver leur ordre. Les correspondances de la Pesée du cœur et des Champs de roseaux restent à arbitrer. Adapter titres, transitions et indications de destination en conséquence, sans rouvrir le contenu validé de l'accueil. Aucun code modifié par ChatGPT.
