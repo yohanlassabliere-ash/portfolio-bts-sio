@@ -9,7 +9,7 @@
     1. head   : réglages invisibles pour le navigateur (+ css/accueil.css, js/accueil.js)
     2. header : titre principal et cartouche « Menu » (panneau latéral, css/menu.css)
     2b. PORTE : écran 1, porte fermée cliquable partout (masquée sans JavaScript, et après la 1re visite)
-    2c. PANORAMA : écran 2, la Première heure : deux lignes dont le lien « Mes réalisations »
+    2c. PANORAMA : écran 2, la Première heure (barque et trois dieux) : deux lignes dont le lien « À propos »
     3. main   : le contenu, en 5 sections
                 A. A propos
                 B. Mes passions
@@ -82,18 +82,21 @@
   </section>
 
 
-  <!-- ===== 2c. PANORAMA (ÉCRAN 2) : fond sombre provisoire (voir css/accueil.css, variable --panorama-fond) ===== -->
+  <!-- ===== 2c. PANORAMA (ÉCRAN 2) : la PREMIÈRE HEURE DE LA NUIT = l'À propos =====
+       Fond : la barque sur le fleuve avec les trois dieux (assets/visuels/panorama-douat.webp),
+       réglé par la variable --panorama-fond de css/accueil.css.
+       Le lien descend vers la section À propos, juste en dessous (id="a-propos"). -->
   <section class="panorama">
     <p class="panorama__ligne panorama__titre">Première heure de la nuit</p>
-    <p class="panorama__ligne"><a class="panorama__lien" href="realisations.html">Mes réalisations</a></p>
+    <p class="panorama__ligne"><a class="panorama__lien" href="#a-propos">À propos</a></p>
   </section>
 
 
   <!-- ===== 3. MAIN : contenu principal de la page ===== -->
   <main id="contenu" tabindex="-1">
 
-    <!-- *** A. A PROPOS *** -->
-    <section>
+    <!-- *** A. A PROPOS *** (cible du lien « À propos » du panorama) -->
+    <section id="a-propos">
       <h2>- A propos</h2>
       <p>Je me nomme <strong>Yohan</strong></p>
       <p>Ancien pharaon oublié...<span><em>Damnatio memoriae !</em></span></p>

@@ -17,10 +17,17 @@
 
 /* ===== 1. RÉGLAGES À MODIFIER FACILEMENT ===== */
 :root {
-  /* FOND DU PANORAMA. Provisoire : dégradé sombre.
-     Pour mettre le vrai paysage plus tard, remplace SEULEMENT cette ligne par :
-     --panorama-fond: url("../assets/visuels/NOM-DU-PAYSAGE.png") center / cover no-repeat;  */
-  --panorama-fond: radial-gradient(ellipse at 50% 85%, #3a2a14 0%, #14100a 55%, #050403 100%);
+  /* FOND DU PANORAMA = la Première heure : la barque sur le fleuve avec les trois dieux.
+     Deux couches, la première PAR-DESSUS la seconde :
+       1. un voile qui s'assombrit vers le bas, pour que les deux lignes de texte restent lisibles ;
+       2. l'image, centrée et étirée pour couvrir l'écran (cover).
+     La dernière couleur (#050403) s'affiche si l'image ne charge pas.
+     Sur téléphone en hauteur, "cover" ne garde que le centre de l'image (le fleuve) :
+     pour décaler le cadrage, change "center" (ex. "70% center" pour se rapprocher de Seth, à droite). */
+  --panorama-fond:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.15) 0%, transparent 35%, rgba(0, 0, 0, 0.8) 100%),
+    url("../assets/visuels/panorama-douat.webp") center / cover no-repeat,
+    #050403;
 
   --or: #f0c060;            /* or des textes et de la lumière */
   --texte-clair: #f6ecd6;   /* blanc chaud, lisible sur fond sombre */
