@@ -200,8 +200,8 @@ body.immersif main a:focus-visible { outline: 3px solid #f0c060; outline-offset:
 }
 
 /* COUCHE DU DESSUS : Apophis (le décor complet), ses effets et ses blessures, qui s'effacent avec lui.
-   Opacité calculée par js/apophis.js : chaque coup l'affaiblit un peu (−10 % par réalisation vue),
-   et au DERNIER coup elle tombe à 0 : Apophis a disparu (cadrage VII validé par Yohan). */
+   Opacité calculée par js/apophis.js : chaque coup (au clic sur une réalisation) l'affaiblit de 10 %,
+   et au retour après le DERNIER coup elle tombe à 0 : Apophis a disparu (cadrage VII validé par Yohan). */
 .decor-scene__apophis {
   position: absolute;
   inset: 0;
@@ -216,31 +216,19 @@ body.immersif main a:focus-visible { outline: 3px solid #f0c060; outline-offset:
 .decor-scene__cadre::after,
 .decor-scene__apophis::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--fond-voile, transparent); pointer-events: none; }
 
-/* ----- 7a. APOPHIS AU REPOS (ressources de Work : assets/visuels/apophis/effets/README.md) -----
-   Deux extraits de la texture de l'image (tête, anneaux), posés exactement à leur place
-   (rectangles de placement-effets.json, en % du cadre) ; leurs bords restent fondus dans le décor.
-   - les anneaux glissent de 1 à 3 px sur 7 s (respiration profonde) ;
-   - la tête recule d'environ 1 degré à chaque coup (classe "est-frappe", posée par js/apophis.js) ;
-   - veille-apophis.svg : l'œil pulse et la matière noire s'écoule de la gueule. */
-.apophis-patch, .apophis-veille { position: absolute; display: block; pointer-events: none; }
-.apophis-veille { inset: 0; width: 100%; height: 100%; z-index: 0; }
-.apophis-patch--tete {          /* rect 890, 53, 514 × 484 ; pivot 410, 131 */
-  left: calc(890 / 1672 * 100%); top: calc(53 / 941 * 100%);
-  width: calc(514 / 1672 * 100%); height: calc(484 / 941 * 100%);
-  transform-origin: calc(410 / 514 * 100%) calc(131 / 484 * 100%);
+/* ----- 7a. APOPHIS AU REPOS ET RECUL DE LA TÊTE -----
+   js/apophis.js pose deux copies OPAQUES du décor d'Apophis (zone de la tête, zone des anneaux),
+   exactement à leur place, et les déforme par un filtre SVG : la déformation est nulle sur les bords,
+   donc la copie recouvre l'original sans laisser d'image fantôme (retour de Yohan, 2026-12-12).
+   Les anneaux respirent en continu (7 s) ; la tête recule à chaque coup (0,9 s).
+   veille-apophis.svg (Work) : l'œil pulse et la matière noire s'écoule de la gueule. */
+.apophis-deforme {
+  position: absolute;
+  pointer-events: none;
+  background-image: url("../assets/visuels/douat-heure-07-apophis-maat-sans-lance.webp");
+  background-repeat: no-repeat;    /* taille et position : calculées par js/apophis.js */
 }
-.apophis-patch--anneaux {       /* rect 555, 522, 840 × 215 ; pivot 443, 136 */
-  left: calc(555 / 1672 * 100%); top: calc(522 / 941 * 100%);
-  width: calc(840 / 1672 * 100%); height: calc(215 / 941 * 100%);
-  animation: anneaux-respirent 7s ease-in-out infinite;
-}
-@keyframes anneaux-respirent { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(2px, -2px); } }
-.decor-scene.est-frappe .apophis-patch--tete { animation: tete-recule 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
-@keyframes tete-recule {
-  0% { transform: rotate(0); } 20% { transform: rotate(1.1deg) translate(2px, -1px); }
-  45% { transform: rotate(-0.4deg); } 100% { transform: rotate(0); }
-}
-
+.apophis-veille { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; pointer-events: none; }
 /* ----- 7b. LES CINQ FISSURES (une par réalisation, cumulées) -----
    Fichiers haute définition de Work (590 × 690 et 720 × 690) ; tailles d'AFFICHAGE inchangées
    pour nexi et enquete-soc. Les trois nouvelles réutilisent ces tracés, retournés et inclinés
@@ -305,9 +293,7 @@ body.immersif main a:focus-visible { outline: 3px solid #f0c060; outline-offset:
 
 @media (prefers-reduced-motion: reduce) {
   .blessure.est-infligee,
-  .blessure.est-nouvelle,
-  .apophis-patch--anneaux,
-  .decor-scene.est-frappe .apophis-patch--tete { animation: none; }   /* fissures lumineuses mais immobiles */
+  .blessure.est-nouvelle { animation: none; }       /* fissures lumineuses mais immobiles */
   .decor-scene__apophis { transition: none; }       /* Apophis passe directement à son nouvel état */
   .apophis-dissipation { display: none; }
 }

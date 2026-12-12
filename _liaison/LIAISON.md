@@ -872,3 +872,12 @@ Retour de Yohan : une seule blessure apparaissait et Apophis ne disparaissait pa
 Souffle de sable : rafale légèrement accélérée (1,55 s au lieu de 1,9 s, tous les temps du prototype au même rapport). Bug de l'accueil corrigé : les anciennes règles de masque décalaient le masque du script ; le texte se révèle maintenant dans le sillage, comme ailleurs.
 
 → Pour Work : si de vraies fissures distinctes sont produites pour glpi, stay-shift et ashn, remplacer leur `src` dans `realisations.html` ; positions et angles en tête de `css/immersion.css` section 7b. → Pour Yohan : essayer le cycle complet en ligne (cinq fiches, puis retour).
+
+## 50. Apophis : coup porté au clic, cicatrices persistantes, recul sans fantôme — Claude Code, 12 décembre 2026
+
+Retours de Yohan après essai en ligne, et arbitrage qu'il m'a confié :
+- **Cicatrices persistantes :** en entrant dans la VIIe heure, Apophis porte autant de fissures que de réalisations déjà vues. La remise à zéro (en entrant depuis une autre heure ou en rechargeant) est supprimée ; un nouveau cycle commence avec un nouvel onglet.
+- **Moment du coup (arbitré) :** au clic sur une réalisation. Le coup est le choix de la réalisation : la fissure court, la tête recule, Apophis s'affaiblit, puis la fiche s'ouvre 0,95 s après. Au retour, la cicatrice est là. Le dernier coup se porte aussi au clic, mais la disparition et la dissipation se jouent au retour, pour être vues. Une réalisation déjà frappée s'ouvre sans délai ; clic avec Ctrl ou molette, et mouvement réduit : ouverture immédiate.
+- **Recul de la tête sans image fantôme :** les extraits de texture déplacés laissaient voir l'original dessous. Ils sont remplacés par une copie opaque de la zone, déformée par un filtre SVG (déformation maximale sur la tête, nulle sur les bords fondus). Même principe pour la respiration des anneaux. Les fichiers `apophis-*-texture.webp` restent dans le dossier de Work, non utilisés.
+
+→ Pour Work : un détourage de la tête permettrait un mouvement plus ample ; la déformation actuelle suffit pour un recul d'environ 10 px. → Pour Yohan : essayer le cycle en ligne.

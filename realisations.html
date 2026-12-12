@@ -84,10 +84,9 @@
   <div class="decor-scene" aria-hidden="true" data-effacement="actif">
     <div class="decor-scene__cadre">                <!-- dessous : le décor SANS Apophis -->
       <div class="decor-scene__apophis">            <!-- dessus : Apophis et tout ce qui lui appartient ; s'efface avec lui -->
-        <!-- Au repos (ressources de Work, assets/visuels/apophis/effets/) : la peau des anneaux respire,
-             la tête recule à chaque coup ; l'œil pulse et la matière noire s'écoule de la gueule. -->
-        <img class="apophis-patch apophis-patch--anneaux" src="assets/visuels/apophis/effets/apophis-anneaux-texture.webp" alt="">
-        <img class="apophis-patch apophis-patch--tete" src="assets/visuels/apophis/effets/apophis-tete-texture.webp" alt="">
+        <!-- Au repos : js/apophis.js ajoute ici deux copies déformées du décor (anneaux qui respirent,
+             tête qui recule au coup, sans image fantôme). veille-apophis.svg (Work) : l'œil pulse,
+             la matière noire s'écoule de la gueule. -->
         <img class="apophis-veille" src="assets/visuels/apophis/effets/veille-apophis.svg" alt="">
         <!-- Une fissure par réalisation (5), cumulées. data-blessure = nom porté par la fiche (<body data-blessure>).
              Le nombre d'images = le nombre de coups pour faire disparaître Apophis (js/apophis.js).
