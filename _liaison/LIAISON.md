@@ -936,3 +936,7 @@ Retour de Yohan sur téléphone : en portrait, on ne voit que le centre des illu
 **Souffle sur téléphone :** rafale plus courte (1,1 s), deux fois moins de grains, toile moins fine.
 
 → Pour Yohan : essayer sur téléphone, inclinaison et défilement. Le voile de lecture du téléphone est assez dense : à alléger si le décor paraît trop sombre.
+
+## 58. Police du site : Cormorant Garamond — Claude Code, 12 décembre 2026
+
+Choix de Yohan (option A) : Cormorant Garamond, pour ses courbes souples ; l'italique du nom du lieu donne le côté mystique. Elle remplace Georgia sur les 10 pages : textes, titres, menu, accueil. Elle est chargée depuis Google Fonts (romain 400/500/600, italique 400/500) ; hors ligne, Georgia prend le relais. Le texte courant passe en ivoire doux (`#efe4cc`) et 15 % plus grand, car Cormorant paraît plus petite que Georgia à taille égale. La section 3 (« Police : Georgia ») est donc remplacée par celle-ci. Version des CSS et JS : `?v=20261212-8`.

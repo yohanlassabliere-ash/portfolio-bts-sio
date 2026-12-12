@@ -39,7 +39,7 @@ body {
   margin: 0;
   background: var(--pierre);
   color: var(--texte-clair);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   line-height: 1.6;
 }
 a { color: var(--or); }

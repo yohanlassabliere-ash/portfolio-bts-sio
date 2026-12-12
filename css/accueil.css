@@ -63,7 +63,7 @@
 /* (Anciennes lignes centrées du panorama : classes gardées pour mémoire, plus utilisées dans index.html) */
 .panorama__ligne {
   margin: 0.4rem 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
 }
 .panorama__titre { font-size: clamp(1.6rem, 5vw, 3rem); letter-spacing: 0.04em; }
 .panorama__lien  { font-size: clamp(1.2rem, 3.5vw, 1.8rem); color: var(--or); }
@@ -188,7 +188,7 @@ body > header h1 { margin: 0.3rem 0; font-size: 1.1rem; }
   background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.7) 55%, transparent 100%);
   transition: opacity 0.6s ease;
 }
-.porte__nom   { margin: 0; font: 600 clamp(1.4rem, 4.5vw, 2.4rem) Georgia, "Times New Roman", serif; }
+.porte__nom   { margin: 0; font: 600 clamp(1.4rem, 4.5vw, 2.4rem) "Cormorant Garamond", Georgia, "Times New Roman", serif; }
 .porte__cursus{ margin: 0; font-size: clamp(1rem, 3vw, 1.3rem); }
 
 /* Plus de bouton : TOUTE la porte est cliquable (js/accueil.js, section 5).

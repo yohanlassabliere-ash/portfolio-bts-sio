@@ -77,9 +77,10 @@ html { background: #050403; }            /* nuit presque noire, si l'image tarde
 body.immersif {
   margin: 0;
   background: transparent;               /* laisse voir le décor, derrière */
-  color: #f6ecd6;
-  font-family: Georgia, "Times New Roman", serif;
-  line-height: 1.6;
+  color: #efe4cc;                        /* ivoire doux (Cormorant Garamond, choix de Yohan 2026-12-12) */
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: 1.15em;                     /* Cormorant est plus petite que Georgia à taille égale */
+  line-height: 1.55;
 }
 
 body.immersif::before {
@@ -432,7 +433,7 @@ body.immersif .heure {
 }
 body.immersif .heure__lieu {
   margin-top: 0.55rem;
-  font: italic 400 clamp(1.15rem, 2.4vw, 1.6rem) / 1.3 Georgia, "Times New Roman", serif;
+  font: italic 400 clamp(1.15rem, 2.4vw, 1.6rem) / 1.3 "Cormorant Garamond", Georgia, "Times New Roman", serif;
   letter-spacing: 0;
   text-transform: none;
   color: #ead4af;
@@ -442,7 +443,7 @@ body.page-domaine > header h1,
 .panorama h1,
 body.page-liste main > h1 {
   margin: 0.5rem 0 0.4rem;
-  font: 400 clamp(2.3rem, 5.6vw, 4.6rem) / 1.04 Georgia, "Times New Roman", serif;
+  font: 400 clamp(2.3rem, 5.6vw, 4.6rem) / 1.04 "Cormorant Garamond", Georgia, "Times New Roman", serif;
   letter-spacing: -0.035em;
   color: #faecd3;
 }
@@ -467,7 +468,7 @@ body.page-liste main > h1 {
   align-items: center;
   min-height: 44px;                       /* zone confortable au doigt, sans cadre visible */
   color: #f6ecd6;
-  font: 1.05rem Georgia, "Times New Roman", serif;
+  font: 1.05rem "Cormorant Garamond", Georgia, "Times New Roman", serif;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;           /* le trait respire sous les lettres */

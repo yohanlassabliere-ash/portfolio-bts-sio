@@ -49,7 +49,7 @@
   border-radius: 999px;                /* bords entièrement arrondis = cartouche */
   background: rgba(10, 8, 5, 0.7);     /* voile sombre : lisible sur toutes les images */
   color: var(--menu-or);
-  font: 1rem Georgia, "Times New Roman", serif;
+  font: 1rem "Cormorant Garamond", Georgia, "Times New Roman", serif;
   letter-spacing: 0.06em;
   cursor: pointer;
   list-style: none;                    /* retire le petit triangle de <summary> */
@@ -98,7 +98,7 @@
   min-height: 44px;
   box-sizing: border-box;
   color: var(--menu-texte);
-  font: 1.2rem Georgia, "Times New Roman", serif;
+  font: 1.2rem "Cormorant Garamond", Georgia, "Times New Roman", serif;
   text-decoration: none;
 }
 .menu__panneau a:hover { color: var(--menu-or); }
