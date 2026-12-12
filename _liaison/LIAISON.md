@@ -421,3 +421,8 @@ Yohan valide la convergence narrative entre l'Amdouat (voyage de Rê) et le Livr
 ## 26. Cybersécurité transversale — 12 décembre 2026
 
 Décision validée par Yohan : abandonner la catégorie autonome Cybersécurité. Intégrer les contenus pertinents aux catégories existantes selon leur nature : IV Veille (malwares et IA en cybersécurité), VII Réalisations (TP, projets et activités de sécurité réellement effectués et documentés), XI Compétences (acquis démontrés et reliés au référentiel BTS SIO). Éviter les doublons et ne pas inventer de réalisations. Aucun domaine ou heure supplémentaire nécessaire pour la cybersécurité. Parcours principal définitivement retenu à ce stade : I À propos → IV Veille → VII Réalisations → XI Compétences → XII Contact. Cette décision remplace les mentions antérieures de cybersécurité autonome facultative ou à arbitrer. Claude devra respecter cette structure lors de l'intégration ; aucun code ni visuel modifié par ChatGPT.
+
+
+## 27. Audit illustration I — 12 décembre 2026
+
+Illustration panorama-douat.webp inspectée depuis GitHub. Correction d'identification par Yohan : le dieu à la proue est Oupouaout, l'Ouvreur des chemins, et non Anubis. Seth est un choix scénaristique volontaire de Yohan. Rê à tête de bélier avec disque solaire. Conserver la composition, la barque, les personnages et le décor. Yohan accepte l'ajout de babouins accueillant Rê, motif de la première heure de l'Amdouat ; proposition de placement sur les berges, bras levés en adoration, sans surcharge. Retouche ciblée à réaliser et valider ; aucun visuel ni code modifié à ce stade.
