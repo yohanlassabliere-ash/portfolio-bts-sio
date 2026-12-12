@@ -674,6 +674,10 @@ html.arrivee-video::after {
   animation: arrivee-fondu 1.4s ease-in-out 0.25s forwards;
 }
 @keyframes arrivee-fondu { to { opacity: 0; visibility: hidden; } }
+/* Arrivée sur les Réalisations par le clip IV → VII (2026-12-13) : même raccord, avec sa dernière image */
+html.arrivee-video--iv-vii::after {
+  background-image: url("../assets/visuels/animations-douat/transition-iv-vii-derniere-image.webp");
+}
 /* 9f. CLÔTURE DE LA TRAVERSÉE (page Contact, js/accomplissement.js)
    « Achever la traversée » : un halo doré part du soleil levant (vers le centre du décor, un peu
    au-dessus de l'horizon), grandit jusqu'à couvrir l'écran, puis l'écran final « L'accomplissement »

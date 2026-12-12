@@ -70,6 +70,27 @@ document.addEventListener('DOMContentLoaded', function () {
   var lancee = false;     // la porte a-t-elle déjà été déclenchée ? (évite un double clic)
   var termine = false;
 
+  /* ----- 2b. LA VIDÉO DE LA PORTE (clip Gemini, 2026-12-13) -----
+     assets/visuels/animations-douat/ouverture-porte-gemini.mp4 : 5,9 s, muet.
+     Sa 1re image est la porte fermée (même image que porte-gros-plan.png), sa dernière
+     le lac de la Ire heure (même image que le panorama) : la porte s'ouvre sans saut.
+     Elle est téléchargée dès l'arrivée, pendant que le visiteur lit le nom sur la porte.
+     Si elle manque ou ne démarre pas, l'ancienne ouverture en CSS (section 4b) prend le relais. */
+  var SRC_VIDEO = 'assets/visuels/animations-douat/ouverture-porte-gemini.mp4';
+  var T_FONDU_VIDEO = 900;   // fondu de la dernière image vers le vrai panorama (css/accueil.css 6g)
+  var video = null;
+  if (!reduit) {
+    video = document.createElement('video');
+    video.className = 'porte__video';
+    video.setAttribute('aria-hidden', 'true');
+    video.muted = true;                 // muet : obligatoire pour la lecture automatique
+    video.playsInline = true;           // iPhone : dans la page, pas en plein écran natif
+    video.setAttribute('playsinline', '');
+    video.preload = 'auto';
+    video.src = SRC_VIDEO;
+    porte.insertBefore(video, porte.querySelector('.porte__textes'));
+  }
+
   /* ----- 3. Fonctions ----- */
   function verrouiller(oui) {
     document.body.classList.toggle('intro-ouverte', oui);
@@ -111,6 +132,40 @@ document.addEventListener('DOMContentLoaded', function () {
       return;
     }
 
+    if (video) { ouvrirEnVideo(); } else { ouvrirSansVideo(); }
+  }
+
+  /* ----- 4a. Ouverture en vidéo ----- */
+  function ouvrirEnVideo() {
+    var demarre = false, repli = false;
+    porte.classList.add('porte--video');        // le texte s'efface (css 6g)
+    function versRepli() {                       // la vidéo ne vient pas : ouverture en CSS
+      if (demarre || repli || termine) { return; }
+      repli = true;
+      video.remove();
+      porte.classList.remove('porte--video');
+      ouvrirSansVideo();
+    }
+    function finir() {                           // dernière image = panorama : on fond la porte
+      if (termine || porte.classList.contains('porte--fin-video')) { return; }
+      porte.classList.add('porte--fin-video');
+      setTimeout(function () { terminer(false); }, T_FONDU_VIDEO);
+    }
+    video.addEventListener('playing', function () { demarre = true; porte.classList.add('porte--video-lue'); });
+    video.addEventListener('ended', finir);
+    video.addEventListener('error', versRepli);
+    var lecture = video.play();
+    if (lecture && lecture.catch) { lecture.catch(versRepli); }
+    setTimeout(versRepli, 2500);                 // pas démarrée en 2,5 s (réseau lent) : repli
+    setTimeout(finir, 10000);                    // filet : la vidéo dure 5,9 s
+    // Échap : passer la séquence
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && demarre) { finir(); }
+    });
+  }
+
+  /* ----- 4b. Ouverture sans vidéo (ancienne animation en CSS, gardée en secours) ----- */
+  function ouvrirSansVideo() {
     // Étape 1 : les gravures s'illuminent
     porte.classList.add('etape-gravures');
 

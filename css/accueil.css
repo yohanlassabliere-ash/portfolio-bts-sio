@@ -230,6 +230,23 @@ body > header h1 { margin: 0.3rem 0; font-size: 1.1rem; }
 /* 6e. Terminé : la porte disparaît, le vrai panorama dessous prend le relais */
 .js .porte.etape-fin { display: none; }
 
+/* 6g. Ouverture EN VIDÉO (js/accueil.js, section 2b et 4a ; 2026-12-13).
+   La vidéo couvre l'écran comme le décor (cover, même cadrage horizontal que le panorama
+   sur téléphone grâce à --pan). Invisible tant qu'elle ne joue pas : la porte en image reste
+   à l'écran, et sa 1re image est la même porte, donc aucun saut. À la fin, toute la porte
+   (vidéo comprise) fond en 0,9 s vers le vrai panorama, dont la vidéo montre déjà l'image. */
+.porte__video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: calc(var(--pan, 0.5) * 100%) 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.porte.porte--video-lue .porte__video { opacity: 1; }
+.porte.porte--video .porte__textes { opacity: 0; pointer-events: none; }
+.porte.porte--fin-video { opacity: 0; transition: opacity 0.9s ease; }
+
 /* Pendant l'introduction, la page dessous ne défile pas */
 body.intro-ouverte { overflow: hidden; }
 

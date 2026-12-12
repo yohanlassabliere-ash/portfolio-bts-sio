@@ -1086,3 +1086,14 @@ Correction (`js/souffle.js`) : après un voile de transition, le souffle démarr
 ## 67. Un nuage de sable par compétence — Claude Code, 13 décembre 2026
 
 Retour de Yohan : le nuage de sable de la page Compétences n'était pas le même que sur les autres pages. La liste des six compétences était révélée comme un seul bloc, avec un grand nuage étalé sur toute la liste. Chaque compétence (`<details>`) a maintenant son propre nuage, l'une après l'autre, comme les paragraphes ailleurs (`js/souffle.js`). Version des CSS et JS : `?v=20261213-4`.
+
+## 68. Vidéos de la porte et de IV → VII intégrées — Claude Code, 13 décembre 2026
+
+Yohan a déposé deux clips Gemini dans `assets/visuels/`. Ils sont intégrés, sans le son, et les fichiers bruts ne sont pas publiés.
+
+- **La porte de l'accueil :** `animations-douat/ouverture-porte-gemini.mp4`, 5,9 s, extrait du clip de 20 s (qui contenait aussi I → IV). Elle se lance au clic sur la porte. La première image est la porte fermée de l'écran d'accueil et la dernière le lac du panorama : le passage se fait sans saut, avec un fondu de 0,9 s. Si la vidéo manque ou tarde (plus de 2,5 s), l'ancienne ouverture en CSS prend le relais. La touche Échap passe la séquence.
+- **IV → VII :** `animations-douat/transition-iv-vii-gemini.mp4`, 10 s. Elle se lance au clic sur « Continuer la traversée » de la Veille, avec la même mécanique que I → IV (bouton « Passer la séquence », secours, raccord par la dernière image `transition-iv-vii-derniere-image.webp`). La page Réalisations s'ouvre sur Seth face à Apophis.
+
+Restent en attente de Gemini : VII → XI et XI → XII.
+
+Version des CSS et JS : `?v=20261213-5`.

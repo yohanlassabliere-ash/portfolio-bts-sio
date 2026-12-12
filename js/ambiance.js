@@ -220,7 +220,7 @@
     var cible = (lien.getAttribute("href") || "").split("#")[0];
     var type = TYPES[cible];
     if (!type) { return; }
-    if (VIDEOS[cible] && lireVideo(e, lien, VIDEOS[cible])) { return; }   /* I → IV : vidéo (section 3b) */
+    if (VIDEOS[cible] && lireVideo(e, lien, VIDEOS[cible])) { return; }   /* I → IV et IV → VII : vidéo (section 3b) */
     e.preventDefault();
     try { window.sessionStorage.setItem(CLE_TRANSITION, type); } catch (err) { /* ignoré */ }
     document.documentElement.classList.add("traversee-en-cours");   /* l'interface s'efface (css section 9) */
@@ -240,7 +240,13 @@
         Sécurités : bouton « Passer la séquence » ; si la lecture échoue ou tarde, la Veille s'ouvre
         directement ; sans JavaScript ou en mouvement réduit, le lien mène directement à la Veille.
      ================================================================ */
-  var VIDEOS = { "veille.html": "assets/visuels/animations-douat/transition-i-iv-gemini.mp4" };
+  /* IV → VII (ajout 2026-12-13) : clip Gemini de 10 s (transition-iv-vii-gemini.mp4) : Ro-Sétaou,
+     une paroi rocheuse passe devant, puis Seth face à Apophis ; sa dernière image est le décor des
+     Réalisations (douat-heure-07-apophis-maat-sans-lance.webp). Même mécanique que I → IV. */
+  var VIDEOS = {
+    "veille.html": "assets/visuels/animations-douat/transition-i-iv-gemini.mp4",
+    "realisations.html": "assets/visuels/animations-douat/transition-iv-vii-gemini.mp4"
+  };
 
   /* Images dont la page d'arrivée a besoin dès son premier affichage : la dernière image du clip
      (raccord, css 9e) et le décor. Retour de Yohan (2026-12-12) : au TOUT PREMIER passage, rien n'était
@@ -250,6 +256,10 @@
     "veille.html": [
       "assets/visuels/animations-douat/transition-i-iv-derniere-image.webp",
       "assets/visuels/douat-heure-04-ro-setaou.webp"
+    ],
+    "realisations.html": [
+      "assets/visuels/animations-douat/transition-iv-vii-derniere-image.webp",
+      "assets/visuels/douat-heure-07-apophis-maat-sans-lance.webp"
     ]
   };
   function prechargerImages(liste) {
@@ -336,7 +346,7 @@
     var demarre = false;
     video.addEventListener("playing", function () { demarre = true; });
     setTimeout(function () { if (!demarre) { partir("tenebres"); } }, 4000);
-    setTimeout(function () { partir("video"); }, 12000);
+    setTimeout(function () { partir("video"); }, 15000);   /* filet : le plus long clip dure 10 s */
     return true;
   }
 
