@@ -650,3 +650,8 @@ Demande de Yohan : la Première heure (Accueil / À propos) doit ressembler aux 
 - **À arbitrer :** la page garde aussi sa rubrique « - A propos » juste en dessous du titre, ce qui fait doublon. Les textes de l'accueil validés en section 16 ne sont pas encore intégrés.
 
 → Pour Yohan : valider le nom du lieu « L'horizon occidental » et dire si la rubrique « - A propos » doit disparaître au profit des textes de la section 16.
+
+
+## Animation de la quatrième heure — validation Yohan
+
+IV — Ro-Sétaou : volutes de sable au sol, flammes irrégulières et reflets sur les roches, ondulations lentes des serpents et mouvements de tête/langue, légers mouvements organiques des extrémités de la barque serpentine, ombres dynamiques et distorsions thermiques discrètes. Pendant la lecture, les quatre divinités tractrices restent sur place, sous tension. Au déclenchement de la poursuite de la traversée, elles reprennent leur effort et la barque avance lourdement dans le désert souterrain. Atmosphère oppressante et inquiétante, sans gêner la lecture. Faisabilité des mouvements individuels à vérifier par Work. Aucun code ni visuel modifié par ChatGPT.
