@@ -1,6 +1,6 @@
 # Document de liaison : portfolio BTS SIO de Yohan Lassablière
 
-Mis à jour le 2026-12-12 par Claude Code, à la demande de Yohan, pour passer le relais du cadrage à ChatGPT.
+Mis à jour le 2026-12-12 par ChatGPT, après reprise du cadrage Codex et audit du commit d26bc3a de Claude Code. La section 10 prévaut en cas de contradiction avec les sections historiques.
 Ce document décrit l'existant. **Il ne prend aucune décision nouvelle.**
 
 Statuts utilisés :
@@ -151,15 +151,15 @@ Sources : https://www.reussirmonbtssio.com/tp/fiche-portfolio-attendus et https:
 
 ## 7. Points restant à arbitrer
 
-1. **Option SISR ou SLAM.** La porte affiche « option SISR », non confirmée. Les deux réalisations sont étiquetées l'une SLAM, l'autre SISR.
+1. **Option SISR confirmée.** Nexi : Infection peut être présenté comme création SLAM du salon, mais pas comme AP SISR évaluée. La sélection des deux réalisations évaluées reste à valider.
 2. **Les textes marqués À VALIDER** de l'accueil et de la page Réalisations.
 3. **Le titre « Bonjour rejeton d'Apep ! »** et le registre familier de la journée type.
 4. **L'orthographe de Douât.** Le titre de l'onglet écrit « Doûat ».
 5. **Le titre principal manquant** de la page Réalisations : elle n'a pas de balise `h1`.
 6. **Le poids de l'image de la porte**, d'environ 2,5 Mo, lourd pour un téléphone en données mobiles.
-7. **Le panorama définitif** sur l'accueil, et le choix final du paysage.
+7. **Le panorama définitif** est validé (`assets/visuels/panorama-douat.webp`) ; intégration et cadrage mobile restent à faire.
 8. **L'hébergement.** GitHub Pages est en service. Un plan antérieur de ChatGPT prévoyait Vercel. Une seule adresse finale doit être retenue avant de remplir le tableau de synthèse.
-9. **Le canal des consignes.** Jusqu'ici, ChatGPT déposait ses briefs dans un fichier local de `docs/`, qui n'est pas sur GitHub. Il faut décider où ils seront déposés désormais.
+9. **Canal des consignes.** Ce document de liaison GitHub est le point de coordination actuel ; Claude doit le rapprocher de `docs/consignes-en-cours.md` en local, sans écraser les travaux non synchronisés.
 10. **La date officielle de dépôt** et les consignes de l'établissement.
 11. **Les pages recommandées par le cours** : Parcours, Projet professionnel, Mentions légales.
 12. **Le contenu réel de l'Enquête SOC**, qui doit être vrai et refaisable.
@@ -190,3 +190,38 @@ Sources : https://www.reussirmonbtssio.com/tp/fiche-portfolio-attendus et https:
 - **Les textes rédigés par ChatGPT** sont des brouillons à partir des faits de Yohan, marqués « A VALIDER PAR YOHAN ».
 - **Claude Code** n'intègre que ce que Yohan valide, garde le code balisé, et ne publie qu'avec son accord.
 - **Le budget de Claude Code est limité** : regrouper les demandes par page.
+
+## 10. Reprise du cadrage Codex et corrections prioritaires — 12 décembre 2026
+
+Cette section actualise et prime sur les indications antérieures contradictoires. Source : échange Codex transmis par Yohan et corrections explicites de Yohan, puis lecture des fichiers GitHub au commit d26bc3a. Ne pas publier la conversation brute ni les documents personnels.
+
+### 10.1 Décisions et attentes validées
+- Ambition : site cinématographique, immersif, original, fluide et professionnel ; pas une simple décoration égyptienne, ni une interface à boutons et encadrés vieillissants. Le jury doit pouvoir accéder directement aux cinq rubriques. Parcours narratif guidé mais jamais obligatoire ; quelques étapes fortes, pas douze écrans imposés.
+- Porte fermée : gros plan de pierre bord à bord, joint vertical central, disque solaire ailé, pas de décor ou d'encadrement extérieur. Visuel validé : `assets/visuels/porte-gros-plan.png`. Identité et formation sur la pierre : « Yohan Lassablière », « BTS SIO, option SISR ». Le texte « Entrer dans la Douât » peut servir d'indication discrète, mais **aucun bouton visuel** pour l'ouverture : cliquer/toucher n'importe où sur la scène. Conserver clavier, accès direct distinct et mouvement réduit.
+- L'introduction ne doit pas se rejouer lors d'un retour par Accueil. Proposition technique : état de session, sans imposer une persistance entre visites distinctes (à valider si nécessaire).
+- Séquence : le sceau égyptien se soulève/se déverrouille avant les battants ; la lumière dorée apparaît pendant leur ouverture, envahit progressivement l'écran sans flash blanc puis s'efface pour révéler le paysage. Effet de bande-annonce, pas de barre lumineuse ni de tracés vectoriels artificiels. Le rythme exact doit être jugé en mouvement, cible initiale de 2–3 s.
+- Panorama validé : `assets/visuels/panorama-douat.webp`, vue depuis la barque solaire, Seth proche à droite, Oupouaout à la proue, Rê sous son sanctuaire, fleuve au centre. Après dissipation de la lumière, apparition élégante et successive de « Première heure de la nuit » et « Mes réalisations » (lien). Ne pas répéter l'identité sur cet écran. Préserver le décor, notamment Seth et la proue en portrait.
+- La scène doit vivre : ondulations/reflets discrets localisés sur l'eau ; souhait de mouvements très légers des têtes des divinités sans effet de marionnette ; clapotis doux contre la coque, activable et désactivable, volume faible. Pas d'animation massive de toute l'image. Le mouvement des divinités demande un essai technique, pas une promesse de résultat. Source audio candidate mentionnée dans Codex : https://sfxmint.com/sounds/water-lapping-04 (licence et boucle à vérifier avant intégration).
+- Réalisations : liste sobre de titres cliquables ouvrant des fiches distinctes ; pas de texte envahissant le panorama, ni de cartes chargées. Le groupe Salon Your Future relie Nexi : Infection et Enquête SOC. Le rendu actuel en bandeau tronqué ne convient pas à Yohan : réutiliser le panorama validé avec les trois dieux et la barque visibles et les animations d'ambiance attendues ; la composition finale (plein écran, hauteur, placement des titres) reste à cadrer avec Yohan, ne pas inventer.
+- Récit : Seth dès la première heure, retrouvé à la septième heure face à Apophis ; Apophis éventuellement suggéré au loin avant sa rencontre (détail proposé, à valider). Pesée du cœur en conclusion pour les compétences. Écrits de Thot pour la veille et Champs de roseaux pour le contact restent des correspondances à finaliser. Ne pas imposer de métaphore technique artificielle.
+- Option SISR confirmée. Nexi : Infection est une création SLAM du salon, distincte des AP SISR évaluées. Enquête SOC : atelier de découverte d'analyse d'incident ; Nexi : jeu modifiable par le visiteur, avec possibilité de repartir avec sa version et le code. Deux réalisations bien documentées plutôt que beaucoup de fiches superficielles ; choix des réalisations évaluées à confirmer, pistes SISR : Enquête SOC, GLPI, Wireshark. Ne pas inventer de contributions personnelles ni de preuves. La vidéo de démonstration Nexi (ex. modification des PV 100 à 999, à vérifier sur le vrai jeu) est facultative, après les priorités.
+
+### 10.2 Audit du code publié (d26bc3a)
+| Point | Constat |
+|---|---|
+| Porte gros plan | Présente dans le dépôt ; animation actuelle déclenchée uniquement par le bouton |
+| Retour Accueil | Aucun stockage d'état ; l'intro se relance |
+| Sceau | Le CSS applique un filtre de luminosité à l'ensemble des battants et une lueur verticale au joint ; aucun calque de sceau animé précisément |
+| Chronologie | JS : 900 + 700 + 1800 + 1400 ms = 4800 ms avant fin de l'intro ; texte après délai supplémentaire. CSS : le calque lumière est dans le cadre masqué au fondu, raccord à vérifier/corriger |
+| Panorama accueil | Variable CSS encore égale à un dégradé provisoire, pas au WebP validé |
+| Réalisations | Le WebP est référencé, mais bandeau de 30vh (min 12rem), recadrage 58 %, fondu vers pierre ; liste présente, aucune animation ni audio |
+| Aperçu Codex | `assets/visuels/apercu-ouverture-douat.mp4` absent de main (404) ; génération locale lancée, intégrité non confirmée après interruption quota. Prévu : 1280×720, 30 fps, 90 images, 3 s, sceau soulevé, battants, zoom léger, lumière et panorama |
+
+### 10.3 Avant toute intégration : rapprochement local / GitHub
+**P1 — Contrôle non destructif.** Claude vérifie le dossier local Mon-site, le statut Git et les différences avec main, le fichier `docs/consignes-en-cours.md` et l'existence/intégrité de l'aperçu MP4 (durée, lecture, rendu). Signaler les écarts et conserver les travaux non suivis. Ne pas écraser, commiter ou publier de code sans accord de Yohan. Le dossier local n'est pas accessible depuis ChatGPT dans cette conversation.
+
+### 10.4 Brief suivant (à intégrer après contrôle et accord)
+**Priorité : P1.** Objectif : remettre l'accueil en conformité fonctionnelle et visuelle avant les finitions. Fichiers : index.html, css/accueil.css, js/accueil.js et ressources validées. Supprimer le bouton visuel d'ouverture ; rendre la scène interactive sur toute sa surface avec clavier et accès direct. Ne pas rejouer l'intro au retour Accueil. Rétablir le panorama validé et les deux lignes. Reprendre le sceau et le raccord doré selon 10.1 ; vérifier l'aperçu Codex s'il existe avant de choisir la technique. Tester première visite, retour, double clic, accès direct, clavier, mouvement réduit, sans JS, mobile et fluidité réelle. Hors périmètre : nouvelle image, réécriture des fiches, publication sans accord. Les changements de composition de Réalisations feront l'objet d'un brief séparé après validation.
+
+### 10.5 Priorités pédagogiques et suivi
+Les cinq pages doivent être complètes pour le rendu de travail, avec deux réalisations solides, compétences justifiées, veille (deux sujets réellement étudiés et sourcés), contact et navigation vérifiée. Le choix du contact public et des sujets de veille reste à cadrer. Conserver l'adresse GitHub Pages existante. Mettre à jour la synthèse pédagogique locale après chaque intégration ; expliquer en français les mécanismes, choix, tests et limites. Mettre à jour ce même document de liaison après les décisions validées. Aucun code n'a été changé par ChatGPT dans cette mise à jour.
