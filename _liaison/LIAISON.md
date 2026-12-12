@@ -1007,3 +1007,42 @@ Yohan valide une page épurée, sans CV : il dispose déjà d'une alternance et 
 
 Yohan autorise l'intégration par Claude des derniers briefs pédagogiques. Lire le présent document en entier et appliquer les décisions pédagogiques les plus récentes, sans annuler les corrections artistiques et techniques ultérieures. Ordre : I À propos (version enrichie et composition validée, sept ans de management en réparation de smartphones) ; IV Veille (deux thèmes, premières synthèses assistées à relire, vérifier les URL et dates des sources avant publication, RSS non configuré) ; VII Réalisations (cinq fiches : SOC incluant kiosque Ubuntu, GLPI, Stay Shift !, Nexi Infection, AshN ; distinguer SISR et projets complémentaires, vérifier preuves et résultats) ; XI Compétences (six intitulés officiels E5, liens vers preuves, référentiel et références visuelles, associations provisoires) ; XII Contact (trois liens, sans CV).
 Respecter les corrections récentes : pas de bouton Continuer dans les fiches de réalisation (retour à la liste seulement, menu libre), mécanisme Apophis existant, police validée Cormorant Garamond, animations et transitions actuelles, accessibilité et responsive. Work produit les illustrations originales ; ne pas bloquer l'intégration pédagogique en leur absence. Ne pas publier de documents confidentiels ni inventer de preuves, de dates, de compétences acquises ou de coordonnées. Pour les preuves manquantes, préparer une liste de suivi distincte plutôt que des liens factices. Vérifier les intitulés du référentiel et les sources de veille avant mise en ligne. Mettre à jour le numéro de version des CSS/JS si modifiés selon la règle existante. Tester navigation et liens ; consigner les changements et les points restant à compléter dans ce document. Aucun code modifié par ChatGPT.
+
+
+## 61. Compétences, Contact et clôture de la XIIe heure — Claude Code, 12 décembre 2026
+
+Les pages sont terminées, hors vidéos de transition.
+
+**Compétences (`competences.html`) :**
+- Contenu des compétences : remplacé ensuite par le brief XI (section 62).
+- Tableau de synthèse officiel (choix de Yohan) : en ligne, mais chiffré. Il s'ouvre seulement avec un code que Yohan donne de vive voix au jury. Le déchiffrement se fait dans le navigateur (`js/synthese.js`) ; le fichier en ligne est illisible sans le code. Le code n'est écrit nulle part dans le dépôt public.
+
+**Contact (`contact.html`) :** une introduction, puis LinkedIn et GitHub. Pas d'adresse e-mail en ligne (choix de Yohan).
+
+**Clôture (brief « Animation de la douzième heure et clôture ») :** « Achever la traversée » fait partir un halo doré du soleil peint, qui envahit l'écran. Puis l'écran final apparaît : « XII — L'accomplissement », « Toute fin est une renaissance. », « Merci d'avoir partagé ma traversée. », Yohan Lassablière, BTS SIO — SISR. « Recommencer la traversée » ramène au seuil (porte et Apophis remis à neuf) ; « Revenir aux Champs de roseaux » ou Échap referment l'écran. Les coordonnées restent accessibles sans lancer la séquence. Sans JavaScript ou en mouvement réduit, l'écran final s'affiche directement.
+
+Version des CSS et JS : `?v=20261212-11`.
+
+→ Pour Work : la sortie XII → clôture est faite en code (halo). Un clip pourra la remplacer plus tard, comme pour I → IV.
+
+## 62. Derniers briefs pédagogiques intégrés (I, IV, XI, XII) — Claude Code, 12 décembre 2026
+
+Application de la « Transmission finale », en gardant les corrections déjà faites (Apophis, police, transitions, pas de « Continuer » dans les fiches).
+
+- **I — À propos (`index.html`, `css/accueil.css` 8b) :** version enrichie, mot pour mot. Identité ; frise à trait doré fin (réparation de smartphones, restauration, reconversion depuis 2026, sans autre date) ; trois vignettes d'univers ; trois symboles d'ambition (axes d'intérêt) ; quatre axes du quotidien ; mosaïque de huit outils dont l'usage s'ouvre au clic, au clavier et au doigt (`<details>`). GLPI reste une découverte.
+- **IV — Veille (`veille.html`) :** sources vérifiées le 12/12. ESET : « Rapport ESET sur les menaces – Premier semestre 2026 », 12 août 2026, adresse mise à jour (welivesecurity.com redirige vers eset.com). CERT-FR / ANSSI : CERTFR-2026-CTI-001, version initiale du 4 février 2026, lien vers sa page de présentation (cert.cyber.gouv.fr).
+- **XI — Compétences (`competences.html`, `css/immersion.css` 4d) :** citation d'ouverture et phrase d'introduction ; six compétences du bloc 1 en éléments dépliables, intitulés officiels, repères C1 à C6, fiches liées, preuves disponibles et « À compléter » ; mention « associations provisoires » ; rubrique « Référentiel de formation » avec les deux liens Légifrance. Le tableau de synthèse reste un document distinct, téléchargeable avec le code donné à l'oral (section 61).
+- **XII — Contact (`contact.html`, `css/immersion.css` 4e) :** accroche, introduction, identité, conclusion du brief. Deux liens, LinkedIn et GitHub : Yohan a choisi de ne pas publier d'adresse e-mail. La clôture (section 61) est conservée.
+- **Pictogrammes et illustrations de Work :** absents pour l'instant ; des losanges d'or fins les remplacent. Ils s'ajouteront sans changer la structure.
+- Version des CSS et JS : `?v=20261212-12`.
+
+**Liste de suivi des preuves manquantes** (rien de factice n'est mis en ligne) :
+1. Captures d'écran de GLPI (fiche GLPI, compétence C1).
+2. Interventions réelles en alternance à documenter (C2).
+3. Historique de publication du site Stay Shift ! (C3).
+4. Validation sur le matériel et utilisation réelle de l'Enquête SOC (C5).
+5. Relecture personnelle des deux synthèses de veille ; collecte RSS à configurer (C6).
+6. Liens d'écoute publics et traces datées d'AshN.
+
+→ Pour Work : pictogrammes des six compétences (section « Références visuelles »), des ambitions, du quotidien et des liens de contact ; vignettes des univers et logos d'outils facultatifs.
+→ Pour Yohan : relire les textes en ligne et compléter les preuves de la liste ci-dessus.

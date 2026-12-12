@@ -152,6 +152,92 @@ body.immersif table { width: 100%; border-collapse: collapse; }
 body.immersif th,
 body.immersif td { padding: 0.7rem 0.6rem; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(240, 192, 96, 0.45); }
 body.immersif th { color: #f0c060; font-weight: 600; border-bottom-color: #f0c060; }
+body.immersif td a { color: #f0c060; }
+body.page-domaine main h3 { margin: 2rem 0 0.4rem; color: #ead4af; font-weight: 600; font-size: 1.15em; }
+
+/* ----- 4d. COMPÉTENCES : six éléments dépliables (brief XI) -----
+   Filets dorés fins, pas de carte opaque, pas de jauge. Le repère (C1…C6) est un losange d'or
+   en attendant les pictogrammes de Work. <details> s'ouvre au clic, au clavier et au doigt. */
+.citation-ouverture { margin: 0 0 0.8rem; font-style: italic; font-size: 1.25em; color: #ead4af; }
+.competences__aide { font-size: 0.92em; opacity: 0.85; }
+.competences { margin: 0.6rem 0 0; border-top: 1px solid rgba(240, 192, 96, 0.45); }
+.competence { border-bottom: 1px solid rgba(240, 192, 96, 0.45); }
+.competence summary {
+  display: flex; align-items: center; gap: 0.8rem;
+  min-height: 48px; padding: 0.5rem 0.2rem;
+  cursor: pointer; list-style: none;
+  color: #faecd3; font-size: 1.08em;
+}
+.competence summary::-webkit-details-marker { display: none; }
+.competence summary::after {                 /* le signe + / − à droite */
+  content: "+"; margin-left: auto; padding-left: 0.6rem; color: #f0c060; font-size: 1.3em; line-height: 1;
+}
+.competence[open] summary::after { content: "−"; }
+.competence summary:hover, .competence summary:focus-visible { color: #f0c060; }
+.competence summary:focus-visible { outline: 2px solid #f0c060; outline-offset: 2px; }
+.competence__repere {                        /* « C1 » droit, dans un losange d'or tracé derrière */
+  position: relative;
+  flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.1rem; height: 2.1rem;
+  font-size: 0.78em; letter-spacing: 0.05em; color: #f0c060;
+}
+.competence__repere::before {
+  content: "";
+  position: absolute;
+  inset: 0.32rem;
+  border: 1px solid rgba(240, 192, 96, 0.7);
+  transform: rotate(45deg);
+}
+.competence__corps { padding: 0 0.2rem 1rem 2.9rem; }
+.competence__corps p { margin: 0.4rem 0; }
+.competence__nuance { font-style: italic; opacity: 0.9; }
+.competence__manque { color: #ead4af; }
+.competence__manque strong { color: #f2b27a; }
+.competences__mention { margin-top: 1rem; font-size: 0.95em; font-style: italic; opacity: 0.9; }
+
+/* ----- 4e. CONTACT (brief XII) : accroche, identité, liens ornés, conclusion ----- */
+.contact__accroche { margin: 0 0 0.8rem; font-style: italic; font-size: clamp(1.4rem, 3.4vw, 1.9rem); color: #faecd3; }
+.contact__identite { margin: 1.2rem 0 0; font-size: 1.2rem; color: #faecd3; }
+.contact__identite span { display: block; font-size: 0.72em; letter-spacing: 0.1em; color: #f0c060; }
+.contact__liens { list-style: none; margin: 0.6rem 0 0; padding: 0; }
+.contact__liens li { margin: 0.2rem 0; }
+.contact__liens a { display: inline-flex; align-items: center; min-height: 44px; color: #f6ecd6; text-underline-offset: 0.3em; }
+.contact__liens a::before {                 /* ornement discret : un losange d'or */
+  content: ""; width: 0.5em; height: 0.5em; margin-right: 0.8em;
+  border: 1px solid #f0c060; transform: rotate(45deg);
+}
+.contact__liens a:hover, .contact__liens a:focus-visible { color: #f0c060; }
+.contact__conclusion { margin: 2rem 0 0; font-style: italic; color: #ead4af; }
+
+/* Texte lu par les lecteurs d'écran seulement (légendes des tableaux) */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Tableau de synthèse protégé par un code (page Compétences, js/synthese.js) : champ et bouton
+   dans le style des liens de traversée (filet d'or, fond transparent sur le décor) */
+.synthese { margin-top: 1rem; max-width: 34rem; }
+.synthese__etiquette { display: block; margin-bottom: 0.4rem; color: #ead4af; }
+.synthese__ligne { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.synthese__champ,
+.synthese__bouton {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  font: inherit;
+  color: #f6ecd6;
+  background: rgba(10, 8, 5, 0.55);
+  border: 1px solid rgba(240, 192, 96, 0.6);
+  border-radius: 2px;
+}
+.synthese__champ { flex: 1 1 12rem; letter-spacing: 0.15em; }
+.synthese__bouton { cursor: pointer; color: #f0c060; }
+.synthese__bouton:hover, .synthese__bouton:focus-visible { background: rgba(240, 192, 96, 0.15); }
+.synthese__bouton:disabled { opacity: 0.6; cursor: wait; }
+.synthese__champ:focus-visible, .synthese__bouton:focus-visible { outline: 2px solid #f0c060; outline-offset: 2px; }
+.synthese__message { min-height: 1.6em; margin: 0.6rem 0 0; color: #ead4af; }
+.synthese__message--erreur { color: #f2a07a; }
 
 
 /* ===== 4c. RUBRIQUES ET VEILLE ===== */
@@ -593,9 +679,72 @@ html.arrivee-video::after {
   animation: arrivee-fondu 1.4s ease-in-out 0.25s forwards;
 }
 @keyframes arrivee-fondu { to { opacity: 0; visibility: hidden; } }
+/* 9f. CLÔTURE DE LA TRAVERSÉE (page Contact, js/accomplissement.js)
+   « Achever la traversée » : un halo doré part du soleil levant (vers le centre du décor, un peu
+   au-dessus de l'horizon), grandit jusqu'à couvrir l'écran, puis l'écran final « L'accomplissement »
+   se lève dans cette lumière. Sans JavaScript : l'écran final est une simple section en bas de page. */
+.accomplissement { margin: 4rem 0 2rem; text-align: center; }
+.accomplissement:focus { outline: none; }
+.accomplissement__titre {
+  margin: 0 0 1rem;
+  font-weight: 400;
+  font-size: clamp(1rem, 2.4vw, 1.3rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #e8bc78;
+}
+.accomplissement__devise { margin: 0 0 1.4rem; font-style: italic; font-size: clamp(1.8rem, 5vw, 3.2rem); line-height: 1.15; color: #faecd3; }
+.accomplissement__merci { margin: 0 0 2.2rem; font-size: clamp(1.1rem, 2.6vw, 1.4rem); }
+.accomplissement__signature { margin: 0 0 2.4rem; font-size: 1.25rem; color: #faecd3; }
+.accomplissement__signature span { display: block; margin-top: 0.2rem; font-size: 0.8em; letter-spacing: 0.12em; color: #e8bc78; }
+.accomplissement__liens { display: flex; flex-wrap: wrap; gap: 0.8rem 2.4rem; justify-content: center; }
+.accomplissement__liens a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: #f6ecd6; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em;
+}
+.accomplissement__recommencer { color: #f0c060 !important; font-size: 1.15em; }
+
+/* Avec JavaScript : caché jusqu'à l'achèvement, puis en plein écran au-dessus de tout */
+html.accomplissement-js .accomplissement { display: none; }
+html.accomplissement-ouvert .accomplissement {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 97;
+  margin: 0;
+  padding: 2rem 1.2rem;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  /* la lumière du soleil levant, qui retombe doucement vers un or sombre pour que le texte reste lisible */
+  background: radial-gradient(ellipse at 50% 42%, rgba(120, 82, 34, 0.55) 0%, rgba(26, 18, 9, 0.94) 62%, #0b0805 100%), #0b0805;
+  animation: accomplissement-entree 1.6s ease-out both;
+}
+@keyframes accomplissement-entree { from { opacity: 0; } to { opacity: 1; } }
+
+/* Le halo du soleil : un disque lumineux, centré sur le soleil, qui s'agrandit (transform: scale)
+   de petit et chaud jusqu'à déborder de l'écran, blanc doré. Un disque aux bords fondus : pas de
+   bord visible, et l'agrandissement est fluide (calculé par la carte graphique). */
+.lumiere-solaire {
+  position: fixed;
+  left: 50%;
+  top: 42%;
+  width: 70vmax;
+  height: 70vmax;
+  z-index: 96;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, #fff6dc 0%, #ffd98a 30%, rgba(240, 170, 70, 0.8) 60%, rgba(240, 170, 70, 0) 100%);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.12);
+  transition: transform 2.6s cubic-bezier(0.55, 0, 0.75, 0.4), opacity 0.8s ease;
+}
+.lumiere-solaire.est-visible { opacity: 1; transform: translate(-50%, -50%) scale(5.5); }
 /* Mouvement réduit : ni voile ni effacement (navigation directe), ni animation d'ambiance */
 @media (prefers-reduced-motion: reduce) {
   .traversee-voile, .traversee-video, .ambiance-zone, .ambiance-toile { display: none; }
   html.arrivee-video::after { display: none; }
+  .lumiere-solaire { display: none; }
+  html.accomplissement-ouvert .accomplissement { animation: none; }
   html.traversee-en-cours main, html.traversee-en-cours footer, html.traversee-en-cours body > header { opacity: 1; }
 }

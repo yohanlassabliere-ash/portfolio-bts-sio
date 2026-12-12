@@ -8,9 +8,10 @@
   PLAN DE LA PAGE
     1. head   : réglages invisibles pour le navigateur
     2. header : titre principal et menu latéral (étape : XIe heure, la Pesée du cœur)
-    3. main   : le contenu, en 2 sections
-                A. Matrice compétences et réalisations
-                B. Tableau de synthèse officiel
+    3. main   : le contenu, en 3 sections
+                A.  Les six compétences du bloc 1 (éléments dépliables)
+                A2. Référentiel de formation
+                B.  Tableau de synthèse officiel (téléchargement protégé par un code)
     4. footer : copyright
 
   RÈGLES DU COURS
@@ -18,7 +19,7 @@
     - 2 à 4 compétences par réalisation.
     - Ne pas coller la même compétence partout.
 
-  Les zones marquées "A COMPLETER" attendent un texte de Yohan.
+  Contenu : brief « XI — Mes compétences / La pesée du cœur » (LIAISON). Tableau de synthèse : protégé par un code.
   ================================================================
 -->
 
@@ -33,15 +34,17 @@
   <!-- Police du site : Cormorant Garamond, servie par le site (css/polices.css + assets/polices/), sans Google.
        Préchargée pour s'afficher dès le premier écran ; Georgia en repli. -->
   <link rel="preload" href="assets/polices/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/polices.css?v=20261212-10">
-  <link rel="stylesheet" href="css/immersion.css?v=20261212-10">
-  <link rel="stylesheet" href="css/menu.css?v=20261212-10">
-  <script src="js/menu.js?v=20261212-10" defer></script>
+  <link rel="stylesheet" href="css/polices.css?v=20261212-12">
+  <link rel="stylesheet" href="css/immersion.css?v=20261212-12">
+  <link rel="stylesheet" href="css/menu.css?v=20261212-12">
+  <script src="js/menu.js?v=20261212-12" defer></script>
   <!-- Souffle de sable sur les textes (js/souffle.js) et ambiances animées + transitions entre les heures (js/ambiance.js) -->
-  <script src="js/souffle.js?v=20261212-10" defer></script>
-  <script src="js/ambiance.js?v=20261212-10" defer></script>
+  <script src="js/souffle.js?v=20261212-12" defer></script>
+  <script src="js/ambiance.js?v=20261212-12" defer></script>
   <!-- Note que le visiteur vient d'une autre étape : à son entrée dans la VIIe heure, Apophis sera intact (js/apophis.js) -->
-  <script src="js/apophis.js?v=20261212-10" defer></script>
+  <script src="js/apophis.js?v=20261212-12" defer></script>
+  <!-- Téléchargement du tableau de synthèse protégé par un code (js/synthese.js) -->
+  <script src="js/synthese.js?v=20261212-12" defer></script>
 </head>
 
 
@@ -77,26 +80,104 @@
   <!-- ===== 3. MAIN : contenu principal de la page ===== -->
   <main>
 
-    <!-- *** A. MATRICE COMPETENCES ET REALISATIONS *** -->
+    <!-- *** A. LES SIX COMPÉTENCES DU BLOC 1 (épreuve E5) ***
+         Brief « XI — Mes compétences / La pesée du cœur » et son complément (LIAISON, 12/12/2026).
+         - Intitulés : mot pour mot ceux du référentiel. C1 à C6 = repères éditoriaux, pas des codes officiels.
+         - Chaque compétence est un élément dépliable (<details> : marche au clavier, au doigt et sans JavaScript).
+         - Pour chacune : ce que j'ai fait, les fiches liées, les preuves disponibles, et ce qui manque encore.
+         - Pas de jauge, de pourcentage ni de « validé » : associations provisoires et évolutives.
+         - Pictogrammes : à venir avec Work (losange doré en attendant, css/immersion.css 4d). -->
     <section>
-      <h2>Compétences prouvées par mes réalisations</h2>
-      <!-- A COMPLETER : une ligne par compétence, avec l'intitulé exact du référentiel et la réalisation qui la prouve -->
-      <table>
-        <tr>
-          <th>Compétence (intitulé exact du référentiel)</th>
-          <th>Réalisation qui la prouve</th>
-        </tr>
-        <tr>
-          <td>A COMPLETER</td>
-          <td>A COMPLETER</td>
-        </tr>
-      </table>
+      <p class="citation-ouverture">« La connaissance ne se mesure pas aux intentions, mais aux actes. »</p>
+      <p>Cette page présente les compétences du référentiel BTS SIO que je développe au fil de ma formation, de mon alternance et de mes projets.</p>
+
+      <h2>Bloc 1 — Support et mise à disposition de services informatiques</h2>
+      <p class="competences__aide">Touchez ou sélectionnez une compétence pour la déplier.</p>
+
+      <div class="competences">
+        <details class="competence">
+          <summary><span class="competence__repere">C1</span> Gérer le patrimoine informatique</summary>
+          <div class="competence__corps">
+            <p>Découverte de GLPI : inventaire automatique d'un parc fictif multisite, organisé en entités. Mise en place d'un mécanisme de restauration de la machine virtuelle Ubuntu de l'Enquête SOC, par instantanés.</p>
+            <p class="competence__nuance">La restauration d'un instantané n'est pas une politique complète de sauvegarde.</p>
+            <p><strong>Fiches :</strong> <a href="realisation-glpi.html">GLPI multisite</a> · <a href="realisation-enquete-soc.html">Enquête SOC</a></p>
+            <p><strong>Preuves disponibles :</strong> la documentation de l'Enquête SOC, présentée à l'oral.</p>
+            <p class="competence__manque"><strong>À compléter :</strong> les captures d'écran de GLPI, à récupérer.</p>
+          </div>
+        </details>
+
+        <details class="competence">
+          <summary><span class="competence__repere">C2</span> Répondre aux incidents et aux demandes d'assistance et d'évolution</summary>
+          <div class="competence__corps">
+            <p>Découverte du suivi des demandes dans GLPI, avec un ticket de test.</p>
+            <p><strong>Fiche :</strong> <a href="realisation-glpi.html">GLPI multisite</a></p>
+            <p class="competence__manque"><strong>À compléter :</strong> mes interventions réelles en alternance restent à documenter. Aucun traitement de ticket réel n'est présenté ici sans preuve.</p>
+          </div>
+        </details>
+
+        <details class="competence">
+          <summary><span class="competence__repere">C3</span> Développer la présence en ligne de l'organisation</summary>
+          <div class="competence__corps">
+            <p>Stay Shift ! : conception et mise en ligne d'un site vitrine, dans un projet entrepreneurial complémentaire. Il n'est pas présenté comme une réalisation professionnelle SISR.</p>
+            <p><strong>Fiche :</strong> <a href="realisation-stay-shift.html">Stay Shift !</a> · site en ligne : <a href="https://www.stayshift.fr" rel="noopener">www.stayshift.fr</a></p>
+            <p class="competence__manque"><strong>À compléter :</strong> l'historique de publication du site, à vérifier.</p>
+          </div>
+        </details>
+
+        <details class="competence">
+          <summary><span class="competence__repere">C4</span> Travailler en mode projet</summary>
+          <div class="competence__corps">
+            <p>Enquête SOC et Stay Shift ! : définition des besoins et des objectifs, rédaction des cahiers des charges, organisation des tests.</p>
+            <p><strong>Fiches :</strong> <a href="realisation-enquete-soc.html">Enquête SOC</a> · <a href="realisation-stay-shift.html">Stay Shift !</a></p>
+            <p><strong>Preuves disponibles :</strong> le cahier des charges et le procès-verbal de recette de l'Enquête SOC (08/12/2026), le cahier des charges du management gamifié de Stay Shift ! (01/12/2026). Documents présentés à l'oral, non publiés en ligne.</p>
+          </div>
+        </details>
+
+        <details class="competence">
+          <summary><span class="competence__repere">C5</span> Mettre à disposition des utilisateurs un service informatique</summary>
+          <div class="competence__corps">
+            <p>Enquête SOC : préparation d'un environnement autonome et virtualisé (kiosque sous Ubuntu), avec sa documentation et des tests automatisés documentés.</p>
+            <p><strong>Fiche :</strong> <a href="realisation-enquete-soc.html">Enquête SOC</a></p>
+            <p class="competence__manque"><strong>À compléter :</strong> la validation sur le matériel et l'utilisation réelle restent à confirmer.</p>
+          </div>
+        </details>
+
+        <details class="competence">
+          <summary><span class="competence__repere">C6</span> Organiser son développement professionnel</summary>
+          <div class="competence__corps">
+            <p>Ce portfolio, et une démarche de veille technologique commencée le 12/12/2026.</p>
+            <p><strong>Page liée :</strong> <a href="veille.html">ma veille technologique</a></p>
+            <p class="competence__manque"><strong>À compléter :</strong> les premières synthèses de veille, préparées avec une assistance, sont à relire ; la collecte par flux RSS n'est pas encore configurée.</p>
+          </div>
+        </details>
+      </div>
+
+      <p class="competences__mention">Ces associations entre compétences et réalisations sont provisoires : elles évoluent au fil de ma formation et de mon alternance.</p>
     </section>
 
-    <!-- *** B. TABLEAU DE SYNTHESE OFFICIEL *** -->
+    <!-- *** A2. RÉFÉRENTIEL DE FORMATION (complément « Références visuelles ») *** -->
+    <section>
+      <h2>Référentiel de formation</h2>
+      <p>Bloc 1 — Support et mise à disposition de services informatiques, évalué à l'épreuve E5.</p>
+      <p>Sources, sur Légifrance : <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049926463" rel="noopener">l'arrêté du 8 juillet 2024 (référentiel du BTS SIO)</a> et <a href="https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050764180" rel="noopener">sa modification du 22 novembre 2024</a>.</p>
+      <p>Les deux autres blocs de l'option SISR, administration des systèmes et des réseaux, et cybersécurité des services informatiques, seront développés plus tard, avec leurs preuves.</p>
+    </section>
+    <!-- *** B. TABLEAU DE SYNTHÈSE OFFICIEL, PROTÉGÉ PAR UN CODE ***
+         Choix de Yohan (2026-12-12) : le fichier est en ligne, mais CHIFFRÉ (assets/documents/tableau-synthese.chiffre).
+         Seul le code, donné de vive voix au jury, permet de l'ouvrir : le déchiffrement se fait dans le navigateur
+         (js/synthese.js). Sans le code, le fichier en ligne est illisible. -->
     <section>
       <h2>Tableau de synthèse</h2>
-      <!-- A COMPLETER : lien de téléchargement du fichier officiel, quand il sera rempli -->
+      <p>Le tableau de synthèse officiel de l'épreuve E5 est un document distinct : il recense toutes mes réalisations, avec leurs dates. Il est protégé par un code, que je donne de vive voix.</p>
+      <form class="synthese" id="synthese" autocomplete="off">
+        <label class="synthese__etiquette" for="synthese-code">Code d'accès</label>
+        <div class="synthese__ligne">
+          <input class="synthese__champ" id="synthese-code" name="code" type="password" required autocapitalize="characters" spellcheck="false">
+          <button class="synthese__bouton" type="submit">Télécharger le tableau</button>
+        </div>
+        <p class="synthese__message" id="synthese-message" role="status" aria-live="polite"></p>
+      </form>
+      <noscript><p>Le téléchargement demande JavaScript.</p></noscript>
     </section>
 
     <!-- *** SUITE DE LA TRAVERSÉE (css/immersion.css, section 6) ***

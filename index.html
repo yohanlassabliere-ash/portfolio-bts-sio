@@ -29,17 +29,17 @@
   <!-- Police du site : Cormorant Garamond, servie par le site (css/polices.css + assets/polices/), sans Google.
        Préchargée pour s'afficher dès le premier écran ; Georgia en repli. -->
   <link rel="preload" href="assets/polices/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/polices.css?v=20261212-10">
-  <link rel="stylesheet" href="css/accueil.css?v=20261212-10">
-  <link rel="stylesheet" href="css/immersion.css?v=20261212-10">
-  <link rel="stylesheet" href="css/menu.css?v=20261212-10">
-  <script src="js/accueil.js?v=20261212-10"></script>
-  <script src="js/menu.js?v=20261212-10" defer></script>
+  <link rel="stylesheet" href="css/polices.css?v=20261212-12">
+  <link rel="stylesheet" href="css/accueil.css?v=20261212-12">
+  <link rel="stylesheet" href="css/immersion.css?v=20261212-12">
+  <link rel="stylesheet" href="css/menu.css?v=20261212-12">
+  <script src="js/accueil.js?v=20261212-12"></script>
+  <script src="js/menu.js?v=20261212-12" defer></script>
   <!-- Souffle de sable sur les textes (js/souffle.js) et ambiances animées + transitions entre les heures (js/ambiance.js) -->
-  <script src="js/souffle.js?v=20261212-10" defer></script>
-  <script src="js/ambiance.js?v=20261212-10" defer></script>
+  <script src="js/souffle.js?v=20261212-12" defer></script>
+  <script src="js/ambiance.js?v=20261212-12" defer></script>
   <!-- Note que le visiteur vient d'une autre étape : à son entrée dans la VIIe heure, Apophis sera intact (js/apophis.js) -->
-  <script src="js/apophis.js?v=20261212-10" defer></script>
+  <script src="js/apophis.js?v=20261212-12" defer></script>
 </head>
 
 
@@ -102,7 +102,7 @@
 
 
   <!-- ===== 3. MAIN : contenu principal de la page =====
-       Textes validés par Yohan (LIAISON, section 16), en six rubriques numérotées.
+       Textes : brief « I — À propos, version enrichie » (LIAISON, 12/12/2026), en six rubriques numérotées.
        Chaque rubrique : un surtitre (numéro et thème, classe rubrique__surtitre) puis le titre h2.
        Mise en forme : css/accueil.css, section 8. -->
   <main id="contenu" tabindex="-1">
@@ -113,73 +113,112 @@
       <p class="ouverture__phrase">Un nom effacé. Une histoire à reconstruire.</p>
     </section>
 
+    <!-- Contenu : brief « I — À propos : version enrichie et composition validée » (LIAISON, 12/12/2026),
+         prioritaire sur la section 16. Compositions variées (frise, vignettes, symboles, axes, mosaïque),
+         sans panneau opaque ni cartes : filets et touches d'or posés sur le décor (css/accueil.css, section 8b).
+         Les illustrations et pictogrammes prévus par Work viendront s'ajouter ; la page fonctionne sans. -->
+
     <!-- *** 01. MON IDENTITÉ *** -->
     <section id="a-propos">
       <p class="rubrique__surtitre">01 — Mon identité</p>
       <h2>Qui suis-je ?</h2>
-      <p>Yohan Lassablière, ancien directeur dans la restauration, aujourd'hui étudiant en BTS SIO, option SISR, et en alternance dans un service informatique.</p>
+      <p class="identite__nom">Yohan Lassablière<span>Étudiant BTS SIO — SISR</span></p>
+      <p>En alternance au sein du service informatique d'une enseigne de restauration, je construis mon avenir professionnel autour des systèmes, des réseaux et de la cybersécurité.</p>
     </section>
 
-    <!-- *** 02. MON PARCOURS *** -->
+    <!-- *** 02. MON PARCOURS : frise chronologique légère, trait doré fin (pas de dates précises : brief) *** -->
     <section>
       <p class="rubrique__surtitre">02 — Mon parcours</p>
       <h2>Une nouvelle existence</h2>
-      <p>Après plusieurs années dans le management et la gestion opérationnelle, j'ai choisi de donner une nouvelle direction à mon parcours professionnel en me tournant vers l'informatique.</p>
+      <ol class="frise">
+        <li class="frise__etape">
+          <p class="frise__titre">Sept années de management dans la réparation de smartphones</p>
+          <p>Une expérience managériale dans un environnement technologique.</p>
+        </li>
+        <li class="frise__etape">
+          <p class="frise__titre">Directeur en restauration</p>
+          <p>Management, gestion opérationnelle et pilotage d'établissement.</p>
+        </li>
+        <li class="frise__etape frise__etape--present">
+          <p class="frise__titre">Reconversion dans l'informatique, depuis 2026</p>
+          <p>BTS SIO en alternance, option SISR.</p>
+        </li>
+      </ol>
+      <p class="citation">« Je ne renie pas mon passé. J'en fais le socle de mon avenir. »</p>
     </section>
 
-    <!-- *** 03. MES UNIVERS : trois passions, une phrase chacune (liste de définitions dl/dt/dd) *** -->
+    <!-- *** 03. MES UNIVERS : trois vignettes légères (illustrations originales facultatives, par Work) *** -->
     <section>
       <p class="rubrique__surtitre">03 — Mes univers</p>
       <h2>Au-delà de l'informatique</h2>
-      <dl class="univers">
-        <dt>Soulslike</dt>
-        <dd>La persévérance, le défi et la découverte.</dd>
-        <dt>Mythologie égyptienne</dt>
-        <dd>Un univers de symboles, de dualité et de transformation.</dd>
-        <dt>Mangas seinen</dt>
-        <dd>Des récits complexes et des personnages confrontés à leurs propres limites.</dd>
-      </dl>
+      <ul class="vignettes">
+        <li class="vignette">
+          <p class="vignette__titre">Soulslike</p>
+          <p>L'exigence, la persévérance et le dépassement de soi.</p>
+        </li>
+        <li class="vignette">
+          <p class="vignette__titre">Mythologie égyptienne</p>
+          <p>Une fascination pour ses divinités, ses symboles et ses récits.</p>
+        </li>
+        <li class="vignette">
+          <p class="vignette__titre">Mangas seinen</p>
+          <p>Des univers sombres et des personnages complexes.</p>
+        </li>
+      </ul>
     </section>
 
-    <!-- *** 04. MES AMBITIONS : des axes d'intérêt, PAS des compétences déjà maîtrisées (section 16) *** -->
+    <!-- *** 04. MES AMBITIONS : trois symboles dorés, sans cadre. Axes d'intérêt, PAS des expertises acquises *** -->
     <section>
       <p class="rubrique__surtitre">04 — Mes ambitions</p>
       <h2>Ma destination</h2>
       <p>Évoluer dans la cybersécurité et me spécialiser dans les tests d'intrusion.</p>
-      <p>Mes axes d'intérêt :</p>
-      <ul>
-        <li>l'infiltration ;</li>
-        <li>la défense ;</li>
-        <li>la rétro-ingénierie.</li>
+      <p class="symboles__intro">Mes axes d'intérêt :</p>
+      <ul class="symboles">
+        <li class="symbole symbole--infiltration">
+          <p class="symbole__titre">Infiltration</p>
+          <p>Identifier les failles, dans un cadre autorisé.</p>
+        </li>
+        <li class="symbole symbole--defense">
+          <p class="symbole__titre">Défense</p>
+          <p>Protéger les systèmes.</p>
+        </li>
+        <li class="symbole symbole--retro">
+          <p class="symbole__titre">Rétro-ingénierie</p>
+          <p>Comprendre les programmes.</p>
+        </li>
       </ul>
     </section>
 
-    <!-- *** 05. MON QUOTIDIEN (remplace l'ancien « Dans ma peau 1 journée ») *** -->
+    <!-- *** 05. MON QUOTIDIEN : quatre axes courts, pictogrammes discrets (simples ornements dorés en attendant Work) *** -->
     <section>
       <p class="rubrique__surtitre">05 — Mon quotidien</p>
       <h2>Au fil de la traversée</h2>
-      <p>Entre formation et alternance au sein du service informatique d'une enseigne de restauration, je confronte mes connaissances théoriques aux besoins concrets de l'entreprise. Chaque journée représente une occasion d'apprendre, d'expérimenter et de progresser.</p>
+      <dl class="axes">
+        <div class="axe"><dt>Apprendre</dt><dd>La formation BTS SIO.</dd></div>
+        <div class="axe"><dt>Appliquer</dt><dd>L'alternance en service informatique.</dd></div>
+        <div class="axe"><dt>Expérimenter</dt><dd>Laboratoires et projets personnels.</dd></div>
+        <div class="axe"><dt>Entreprendre</dt><dd>Le développement de Stay Shift !</dd></div>
+      </dl>
     </section>
 
-    <!-- *** 06. MES OUTILS : tableau déplacé depuis contact.html (section 16).
-         N'afficher que les usages réels : GLPI n'est pas présenté comme un déploiement professionnel. *** -->
+    <!-- *** 06. MES OUTILS : mosaïque de noms ; chaque usage s'ouvre au clic, au clavier ou au doigt
+         (<details> : marche sans JavaScript, pas seulement au survol). Logos : à venir avec Work.
+         GLPI : découverte, PAS de déploiement professionnel (brief). *** -->
     <section>
       <p class="rubrique__surtitre">06 — Mes outils</p>
       <h2>Les instruments de ma traversée</h2>
-      <table>
-        <tr>
-          <th scope="col">Outil</th>
-          <th scope="col">Usage</th>
-        </tr>
-        <tr><td>Cisco Packet Tracer</td><td>Simulation réseau</td></tr>
-        <tr><td>Wireshark</td><td>Capture et analyse du trafic</td></tr>
-        <tr><td>VirtualBox</td><td>Virtualisation et tests</td></tr>
-        <tr><td>GLPI</td><td>Gestion de parc et incidents</td></tr>
-        <tr><td>GitHub</td><td>Versions et publication de projets</td></tr>
-        <tr><td>Thunderbird</td><td>Messageries</td></tr>
-      </table>
+      <p class="outils__aide">Touchez ou sélectionnez un outil pour voir à quoi il me sert.</p>
+      <ul class="outils">
+        <li><details class="outil"><summary>Packet Tracer</summary><p>Simulation réseau.</p></details></li>
+        <li><details class="outil"><summary>Wireshark</summary><p>Analyse du trafic réseau.</p></details></li>
+        <li><details class="outil"><summary>VirtualBox</summary><p>Virtualisation.</p></details></li>
+        <li><details class="outil"><summary>GLPI</summary><p>Découverte de la gestion de parc et de l'assistance.</p></details></li>
+        <li><details class="outil"><summary>Git et GitHub</summary><p>Gestion des versions et publication.</p></details></li>
+        <li><details class="outil"><summary>Thunderbird</summary><p>Messagerie.</p></details></li>
+        <li><details class="outil"><summary>Ubuntu</summary><p>Administration système.</p></details></li>
+        <li><details class="outil"><summary>Outils d'IA, dont ChatGPT</summary><p>Assistance au développement, à la documentation et à la création.</p></details></li>
+      </ul>
     </section>
-
     <!-- *** SUITE DE LA TRAVERSÉE (css/immersion.css, section 6) ***
          Après la Première heure (Accueil / À propos) vient la Quatrième heure, Ro-Sétaou (Veille). -->
     <nav class="traversee traversee--seul" aria-label="Suite de la traversée">

@@ -11,9 +11,10 @@
     3. main   : le contenu, en 2 sections
                 A. Introduction
                 C. Me joindre (B, le tableau des logiciels, est passé sur l'accueil)
+                D. Clôture : « Achever la traversée » et l'écran final « L'accomplissement »
     4. footer : copyright
 
-  Les zones marquées "A COMPLETER" attendent un texte de Yohan.
+  Coordonnées : LinkedIn et GitHub (choix de Yohan, pas d'e-mail en ligne). Clôture : section D.
   ================================================================
 -->
 
@@ -28,15 +29,17 @@
   <!-- Police du site : Cormorant Garamond, servie par le site (css/polices.css + assets/polices/), sans Google.
        Préchargée pour s'afficher dès le premier écran ; Georgia en repli. -->
   <link rel="preload" href="assets/polices/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/polices.css?v=20261212-10">
-  <link rel="stylesheet" href="css/immersion.css?v=20261212-10">
-  <link rel="stylesheet" href="css/menu.css?v=20261212-10">
-  <script src="js/menu.js?v=20261212-10" defer></script>
+  <link rel="stylesheet" href="css/polices.css?v=20261212-12">
+  <link rel="stylesheet" href="css/immersion.css?v=20261212-12">
+  <link rel="stylesheet" href="css/menu.css?v=20261212-12">
+  <script src="js/menu.js?v=20261212-12" defer></script>
   <!-- Souffle de sable sur les textes (js/souffle.js) et ambiances animées + transitions entre les heures (js/ambiance.js) -->
-  <script src="js/souffle.js?v=20261212-10" defer></script>
-  <script src="js/ambiance.js?v=20261212-10" defer></script>
+  <script src="js/souffle.js?v=20261212-12" defer></script>
+  <script src="js/ambiance.js?v=20261212-12" defer></script>
   <!-- Note que le visiteur vient d'une autre étape : à son entrée dans la VIIe heure, Apophis sera intact (js/apophis.js) -->
-  <script src="js/apophis.js?v=20261212-10" defer></script>
+  <script src="js/apophis.js?v=20261212-12" defer></script>
+  <!-- Clôture de la traversée : lumière solaire puis écran final (js/accomplissement.js) -->
+  <script src="js/accomplissement.js?v=20261212-12" defer></script>
 </head>
 
 
@@ -73,20 +76,48 @@
   <!-- ===== 3. MAIN : contenu principal de la page ===== -->
   <main>
 
-    <!-- *** A. INTRODUCTION *** -->
+    <!-- Contenu : brief « XII — Contact, version validée » (LIAISON, 12/12/2026) : page épurée, sans CV,
+         sans formulaire, téléphone ni adresse postale.
+         E-mail : Yohan a choisi de ne pas publier d'adresse (12/12/2026) → deux liens, LinkedIn et GitHub. -->
+
+    <!-- *** A. ACCROCHE ET INTRODUCTION *** -->
     <section>
-      <!-- A COMPLETER : une phrase pour dire pourquoi on peut te contacter (stage, projet, question) -->
+      <p class="contact__accroche">Un nouveau cycle commence.</p>
+      <p>Une question, un projet ou simplement l'envie d'échanger autour de l'informatique et de la cybersécurité ?</p>
+      <p class="contact__identite">Yohan Lassablière<span>BTS SIO, option SISR · Étudiant en alternance</span></p>
     </section>
 
-    <!-- (L'ancien tableau des logiciels est passé sur l'accueil, rubrique 06 « Mes outils » : LIAISON, section 16) -->
-
-    <!-- *** C. ME JOINDRE *** -->
+    <!-- *** C. ME JOINDRE : liens avec un ornement discret (pictogrammes de Work à venir).
+         L'adresse LinkedIn contient un « è », écrit %C3%A8 dans le lien (codage des adresses web). -->
     <section>
-      <!-- A COMPLETER : adresse mail cliquable (lien mailto) et éventuellement LinkedIn -->
-      <!-- Lien vers le compte GitHub de Yohan -->
-      <p><a href="https://github.com/yohanlassabliere-ash">Mon GitHub</a></p>
+      <h2>Me joindre</h2>
+      <ul class="contact__liens">
+        <li><a href="https://www.linkedin.com/in/yohan-lassabli%C3%A8re-718913381" rel="noopener">Mon profil LinkedIn</a></li>
+        <li><a href="https://github.com/yohanlassabliere-ash" rel="noopener">Mes projets sur GitHub</a></li>
+      </ul>
+      <p class="contact__conclusion">Toute fin porte en elle un nouveau commencement.</p>
     </section>
+    <!-- *** D. CLÔTURE DE LA TRAVERSÉE (brief « Animation de la douzième heure et clôture », LIAISON) ***
+         « Achever la traversée » : la lumière du soleil levant envahit l'écran (fondu doré), puis l'écran final
+         « L'accomplissement » apparaît (js/accomplissement.js, css/immersion.css section 9f).
+         Sans JavaScript : le lien mène simplement à l'écran final, affiché en bas de page.
+         Les coordonnées ci-dessus restent accessibles sans déclencher la séquence. -->
+    <nav class="traversee traversee--seul" aria-label="Fin de la traversée">
+      <a class="traversee__lien traversee__lien--fin" href="#accomplissement">Achever la traversée</a>
+    </nav>
 
+    <section class="accomplissement" id="accomplissement" aria-labelledby="accomplissement-titre" tabindex="-1">
+      <div class="accomplissement__contenu">
+        <h2 class="accomplissement__titre" id="accomplissement-titre">XII — L'accomplissement</h2>
+        <p class="accomplissement__devise">Toute fin est une renaissance.</p>
+        <p class="accomplissement__merci">Merci d'avoir partagé ma traversée.</p>
+        <p class="accomplissement__signature">Yohan Lassablière<span>BTS SIO — SISR</span></p>
+        <p class="accomplissement__liens">
+          <a class="accomplissement__recommencer" href="index.html">Recommencer la traversée</a>
+          <a class="accomplissement__retour" href="#accomplissement-fermer">Revenir aux Champs de roseaux</a>
+        </p>
+      </div>
+    </section>
   </main>
 
 
