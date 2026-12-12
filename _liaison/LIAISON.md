@@ -970,3 +970,18 @@ Yohan valide la nouvelle composition variée, prioritaire sur la section 16 pour
 - Continuer la traversée vers IV Veille.
 
 Aucun panneau opaque ni multiplication de cartes. Varier les compositions tout en préservant la lisibilité et le panorama plein écran. Prévoir une présentation de secours sans illustrations supplémentaires ; leur génération ne bloque pas la réalisation. Les détails graphiques sont coordonnés avec la session artistique. Aucun code modifié par ChatGPT.
+
+
+## Brief pédagogique XI — Mes compétences / La pesée du cœur
+
+Proposition de cadrage pédagogique confiée à ChatGPT par Yohan. Les illustrations restent exclusivement pilotées par la branche work. Référentiel officiel : arrêté du 8 juillet 2024 et modification du 22 novembre 2024, https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049926463 et https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000050764180 . Priorité au bloc 1, Support et mise à disposition de services informatiques (E5), six intitulés officiels. Les identifiants C1 à C6 sont des repères éditoriaux, pas des codes officiels.
+
+Introduction : « La connaissance ne se mesure pas aux intentions, mais aux actes. » Ajouter une phrase explicite : « Cette page présente les compétences du référentiel BTS SIO que je développe au fil de ma formation, de mon alternance et de mes projets. »
+- Gérer le patrimoine informatique : découverte GLPI et mécanisme de restauration VM Ubuntu. Preuves : documentation SOC, captures GLPI à récupérer. Ne pas assimiler restauration d'instantané à une politique complète de sauvegarde.
+- Répondre aux incidents et aux demandes d'assistance et d'évolution : découverte du suivi des demandes via GLPI ; interventions réelles en alternance à documenter. Aucun traitement réel de ticket revendiqué sans preuve.
+- Développer la présence en ligne de l'organisation : Stay Shift !, site vitrine entrepreneurial complémentaire ; lien et historique de publication à vérifier. Ne pas assimiler automatiquement cette activité à une AP SISR admissible.
+- Travailler en mode projet : Enquête SOC et Stay Shift !, définition des besoins, objectifs, cahiers des charges et organisation des tests. Documents retrouvés : cahier des charges SOC et PV du 08/12/2026, cahier des charges management gamifié du 01/12/2026 (ne publier que le contenu non confidentiel).
+- Mettre à disposition des utilisateurs un service informatique : Enquête SOC, préparation de l'environnement autonome virtualisé et documentation ; tests automatisés documentés, validation matérielle et utilisation réelle à confirmer.
+- Organiser son développement professionnel : portfolio et démarche de veille initiée le 12/12/2026, synthèses assistées à relire, collecte RSS non encore configurée.
+
+Présentation : six éléments dépliables avec titre officiel, symbole discret, description concrète, liens vers fiches et preuves disponibles, mention des justificatifs manquants si nécessaire. Filets dorés fins, pas de cartes opaques, ni jauges de maîtrise, ni pourcentages, ni affirmation de validation officielle. Navigation clavier et mobile ; contenu accessible sans JS. Ajouter une mention claire que les associations sont provisoires et évolutives. Les deux autres blocs SISR (administration systèmes/réseaux et cybersécurité des services informatiques) pourront être développés ultérieurement avec preuves, sans les confondre avec E5. Continuer vers XII Contact. Le tableau de synthèse officiel E5 reste un document distinct à compléter et vérifier avec les fiches AP ; cette page ne le remplace pas. Aucun code modifié par ChatGPT.
