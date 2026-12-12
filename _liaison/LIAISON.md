@@ -44,6 +44,8 @@ Le fichier `.gitignore` exclut `docs/`, `.vscode/`, `*.xlsx` et `*.docx`. **Ne j
 | 2026-12-08 | Hébergement sur GitHub Pages, dépôt `portfolio-bts-sio`. L'adresse ne doit plus changer, car elle sera inscrite dans le tableau de synthèse. |
 | 2026-12-12 | Accueil en deux écrans, porte puis panorama : intégration demandée par Yohan. Les textes restent à valider. |
 | 2026-12-12 | Page Réalisations autour du « Salon Your Future » : intégration demandée par Yohan. Les textes restent à valider. |
+| 2026-12-12 | Correction de l'accueil (brief P1) : l'ouverture de la porte ne se joue qu'à la première arrivée. Plus de bouton central : un clic ou un appui n'importe où sur la porte l'ouvre, ou Entrée et Espace au clavier. |
+| 2026-12-12 | Page Réalisations (brief P1) : utiliser l'image fleuve, barque et trois dieux, avec l'animation cadrée avec Codex. Non intégré : voir la section 7, point 13. |
 | Permanent | Tout doit être vrai et refaisable par Yohan devant le jury. Rien n'est inventé : ce qui manque est marqué `A COMPLETER` dans le code. |
 
 ## 2. Cahier des charges actualisé
@@ -98,6 +100,9 @@ Le fichier `.gitignore` exclut `docs/`, `.vscode/`, `*.xlsx` et `*.docx`. **Ne j
 | Navigation à cinq entrées sur toutes les pages | RÉALISÉ | toutes les pages |
 | Accueil : porte, gravures qui s'illuminent, battants qui s'ouvrent, lumière dorée, puis panorama et deux lignes | RÉALISÉ, rythme à valider sur téléphone | `index.html`, `css/accueil.css`, `js/accueil.js` |
 | Accueil : repli sans JavaScript, mouvement réduit, accès clavier, lien d'accès direct | RÉALISÉ | idem |
+| Accueil : porte jouée une seule fois par onglet. Retour par « Accueil » sans porte. Mémoire `sessionStorage`, effacée à la fermeture de l'onglet | RÉALISÉ le 2026-12-12, test navigateur à faire | `js/accueil.js` section 1, `css/accueil.css` section 6f |
+| Accueil : toute la porte est cliquable et tactile, sans bouton. Entrée ou Espace au clavier. Le lien d'accès direct est conservé | RÉALISÉ le 2026-12-12, test navigateur à faire | `index.html` 2b, `js/accueil.js` section 5 |
+| Page Réalisations : image fleuve, barque et trois dieux en fond, avec l'animation cadrée avec Codex | EN ATTENTE, éléments manquants | `realisations.html`, `css/realisations.css` |
 | Page Réalisations : bandeau du fleuve, deux lignes cliquables séparées par un filet d'or | RÉALISÉ, focus clavier à vérifier | `realisations.html`, `css/realisations.css` |
 | Fiche Nexi : Infection, sept rubriques et lien de retour | RÉALISÉ, contenu vide | `realisation-nexi-infection.html` |
 | Fiche Enquête SOC, sept rubriques et lien de retour | RÉALISÉ, contenu vide | `realisation-enquete-soc.html` |
@@ -113,7 +118,7 @@ Le fichier `.gitignore` exclut `docs/`, `.vscode/`, `*.xlsx` et `*.docx`. **Ne j
 ## 5. Contenus déjà rédigés
 
 **Accueil.**
-- Porte : « Yohan Lassablière », « BTS SIO, option SISR », bouton « Entrer dans la Douât », lien « Accéder directement au portfolio ». À VALIDER.
+- Porte : « Yohan Lassablière », « BTS SIO, option SISR », lien « Accéder directement au portfolio ». À VALIDER. Le bouton a été retiré : « Entrer dans la Douât » n'est plus visible et sert seulement de libellé pour les lecteurs d'écran.
 - Panorama : « Première heure de la nuit », « Mes réalisations ». À VALIDER.
 - Titre : « Bonjour rejeton d'Apep ! ». Texte de Yohan, jugé risqué devant un jury.
 - À propos : « Je me nomme Yohan », « Ancien pharaon oublié... Damnatio memoriae ! ». Texte de Yohan.
@@ -158,6 +163,12 @@ Sources : https://www.reussirmonbtssio.com/tp/fiche-portfolio-attendus et https:
 10. **La date officielle de dépôt** et les consignes de l'établissement.
 11. **Les pages recommandées par le cours** : Parcours, Projet professionnel, Mentions légales.
 12. **Le contenu réel de l'Enquête SOC**, qui doit être vrai et refaisable.
+13. **Le fond animé de la page Réalisations, non intégré faute d'éléments.**
+    - L'image fleuve, barque et trois dieux est déjà dans le dépôt : `assets/visuels/panorama-douat.webp`, 1672 × 941 px. Elle sert déjà de bandeau de 30 % de la hauteur d'écran, cadré sur l'eau. Les dieux y sont donc à peine visibles.
+    - À préciser : le cadrage voulu, soit le bandeau actuel, soit l'image en fond plein écran derrière la liste, soit l'image entière en haut.
+    - L'animation cadrée dans la discussion Codex n'a été retrouvée dans aucun fichier du projet, et Claude Code n'a pas accès à cette discussion. Il faut la décrire précisément : ce qui bouge, la durée, si elle tourne en boucle, si elle est déclenchée ou activable, et son comportement en mouvement réduit.
+    - Seule trace écrite : « reflets et clapotis activable du fleuve », prévu en finition P3. Ce n'est pas assez précis pour être intégré sans inventer.
+14. **Aucune indication visible pour ouvrir la porte** depuis le retrait du bouton. Le curseur devient une main à la souris, mais rien n'est affiché sur téléphone. Ajouter un court texte, par exemple « touchez la porte », serait un nouveau contenu, donc à décider.
 
 ## 8. Prochaines étapes
 

@@ -9,3 +9,6 @@ docs/
 # Documents officiels de l'épreuve (infos personnelles)
 *.xlsx
 *.docx
+
+# Réglages locaux de Claude Code (serveur de test)
+.claude/

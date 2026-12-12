@@ -5,25 +5,50 @@
    LIÉ À   : index.html et css/accueil.css
 
    PLAN DU FICHIER
-     1. Signaler que JavaScript fonctionne
+     1. Signaler que JavaScript fonctionne + porte déjà vue ?
      2. Repérer les éléments de la page
      3. Fonctions : verrouiller / libérer la page, terminer l'introduction
-     4. Le clic sur « Entrer dans la Douât » : la suite d'étapes
-     5. Le lien « Accéder directement au portfolio »
+     4. Ouvrir la porte : la suite d'étapes
+     5. Déclencheurs : clic ou appui n'importe où, Entrée ou Espace au clavier
+     6. Le lien « Accéder directement au portfolio »
    ================================================================ */
 
-/* ----- 1. Signaler que JavaScript fonctionne -----
-   Ce script est chargé dans le <head> : cette ligne s'exécute avant l'affichage.
-   Le CSS s'en sert (.js) pour cacher la porte quand JavaScript est absent. */
-document.documentElement.classList.add('js');
+/* ----- 1. Signaler que JavaScript fonctionne + porte déjà vue ? -----
+   Ce script est chargé dans le <head> : ces lignes s'exécutent AVANT l'affichage,
+   donc la porte n'apparaît même pas une fraction de seconde quand elle est sautée. */
+document.documentElement.classList.add('js');   // le CSS s'en sert (.js) pour montrer la porte
+
+// La porte ne se joue qu'à la PREMIÈRE arrivée sur le site.
+// On le retient dans sessionStorage : une petite mémoire du navigateur, propre à l'onglet,
+// effacée quand on ferme l'onglet. Donc :
+//   - cliquer sur « Accueil » dans la navigation → pas de porte, l'accueil est déjà ouvert ;
+//   - le jury ouvre le lien dans un nouvel onglet → il voit la porte une fois.
+// Pour revoir la porte en test : fermer l'onglet et rouvrir le site.
+var CLE_PORTE = 'douat-porte-vue';   // nom de la case mémoire (choix libre)
+
+function porteDejaVue() {
+  try { return sessionStorage.getItem(CLE_PORTE) === 'oui'; }
+  catch (e) { return false; }        // mémoire bloquée par le navigateur : on joue la porte
+}
+function retenirPorteVue() {
+  try { sessionStorage.setItem(CLE_PORTE, 'oui'); } catch (e) { /* rien à faire */ }
+}
+
+var introSautee = porteDejaVue();
+if (introSautee) {
+  // Le CSS (section 4b) cache la porte et affiche directement les lignes du panorama
+  document.documentElement.classList.add('intro-vue');
+}
 
 document.addEventListener('DOMContentLoaded', function () {
 
   /* ----- 2. Repérer les éléments de la page ----- */
   var porte = document.querySelector('.porte');
-  if (!porte) { return; }                       // page sans porte : on ne fait rien
+  if (!porte || introSautee) { return; }       // pas de porte, ou porte déjà vue : on ne fait rien
 
-  var bouton = porte.querySelector('.porte__bouton');
+  retenirPorteVue();   // dès cette première arrivée, les prochains passages sauteront la porte
+
+  var scene = porte.querySelector('.porte__cadre');   // la double porte, activable au clavier
   var acces = porte.querySelector('.porte__acces');
   var panorama = document.querySelector('.panorama');
   var lienReal = document.querySelector('.panorama__lien');
@@ -40,6 +65,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var T_LUMIERE = 1800;   // la lumière monte jusqu'à couvrir l'écran
   var T_FONDU = 1400;     // la lumière s'estompe
 
+  var lancee = false;     // la porte a-t-elle déjà été déclenchée ? (évite un double clic)
   var termine = false;
 
   /* ----- 3. Fonctions ----- */
@@ -70,11 +96,13 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   verrouiller(true);   // dès le chargement, la porte bloque la page derrière
-  bouton.focus();      // le bouton reçoit le focus : Entrée ou Espace suffit au clavier
+  scene.focus();       // la porte reçoit le focus : Entrée ou Espace suffit au clavier
 
-  /* ----- 4. Le clic sur « Entrer dans la Douât » ----- */
-  bouton.addEventListener('click', function () {
-    bouton.disabled = true;                    // évite un double clic
+  /* ----- 4. Ouvrir la porte : la suite d'étapes ----- */
+  function ouvrir() {
+    if (lancee) { return; }                    // déjà en cours : on ignore les clics suivants
+    lancee = true;
+    porte.classList.add('porte--ouverture');   // le CSS retire le curseur "main"
 
     if (reduit) {                              // mouvement réduit : pas d'animation
       terminer(false);
@@ -103,9 +131,24 @@ document.addEventListener('DOMContentLoaded', function () {
     setTimeout(function () {
       terminer(false);
     }, T_GRAVURES + T_BATTANTS + T_LUMIERE + T_FONDU);
+  }
+
+  /* ----- 5. Déclencheurs ----- */
+  // Clic à la souris ou appui au doigt N'IMPORTE OÙ sur la porte (textes compris)…
+  porte.addEventListener('click', function (e) {
+    if (e.target.closest('.porte__acces')) { return; }   // …sauf sur le lien d'accès direct
+    ouvrir();
   });
 
-  /* ----- 5. Le lien « Accéder directement au portfolio » ----- */
+  // Au clavier : Entrée ou Espace quand la porte a le focus
+  scene.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+      e.preventDefault();      // Espace ferait sinon défiler la page
+      ouvrir();
+    }
+  });
+
+  /* ----- 6. Le lien « Accéder directement au portfolio » ----- */
   acces.addEventListener('click', function (e) {
     e.preventDefault();         // on gère nous-mêmes : fermer l'intro puis aller au contenu
     terminer(true);

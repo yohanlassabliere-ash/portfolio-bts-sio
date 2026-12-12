@@ -9,7 +9,7 @@
      2. Écran 2 : le panorama (fond + deux lignes)
      3. En-tête posé sur le panorama
      4. Écran 1 : la porte (deux battants en gros plan)
-     5. Textes et bouton de la porte
+     5. Textes de la porte, curseur et focus (plus de bouton)
      6. Les étapes de l'animation (pilotées par js/accueil.js)
      7. Mouvement réduit
    ================================================================ */
@@ -147,7 +147,7 @@ body > header a:focus-visible { outline: 3px solid var(--or); outline-offset: 3p
 }
 
 
-/* ===== 5. TEXTES ET BOUTON DE LA PORTE ===== */
+/* ===== 5. TEXTES DE LA PORTE, CURSEUR ET FOCUS ===== */
 /* Posés en bas de l'écran, sur un dégradé sombre pour que le texte reste lisible */
 .porte__textes {
   position: absolute;
@@ -165,22 +165,17 @@ body > header a:focus-visible { outline: 3px solid var(--or); outline-offset: 3p
 .porte__nom   { margin: 0; font: 600 clamp(1.4rem, 4.5vw, 2.4rem) Georgia, "Times New Roman", serif; }
 .porte__cursus{ margin: 0; font-size: clamp(1rem, 3vw, 1.3rem); }
 
-.porte__bouton {
-  margin-top: 0.4rem;
-  padding: 0.8rem 1.6rem;
-  min-height: 44px;            /* taille confortable au doigt */
-  font: 600 1.05rem Georgia, "Times New Roman", serif;
-  color: #1a1206;
-  background: var(--or);
-  border: 2px solid #fff1c4;
-  border-radius: 4px;
-  cursor: pointer;
-}
-.porte__bouton:hover { background: #ffd982; }
-.porte__bouton:focus-visible,
-.porte__acces:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+/* Plus de bouton : TOUTE la porte est cliquable (js/accueil.js, section 5).
+   Le curseur "main" le signale à la souris ; il disparaît une fois l'ouverture lancée. */
+.js .porte { cursor: pointer; }
+.js .porte.porte--ouverture { cursor: default; }
 
-.porte__acces { color: var(--texte-clair); font-size: 0.95rem; }
+/* Focus clavier sur la porte : un cadre doré à l'intérieur de l'écran */
+.porte__cadre:focus { outline: none; }
+.porte__cadre:focus-visible { outline: 3px solid var(--or); outline-offset: -8px; }
+
+.porte__acces { color: var(--texte-clair); font-size: 0.95rem; min-height: 44px; display: inline-flex; align-items: center; }
+.porte__acces:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 
 
 /* ===== 6. LES ÉTAPES DE L'ANIMATION ===== */
@@ -211,6 +206,11 @@ body > header a:focus-visible { outline: 3px solid var(--or); outline-offset: 3p
 
 /* Pendant l'introduction, la page dessous ne défile pas */
 body.intro-ouverte { overflow: hidden; }
+
+/* 6f. Porte déjà vue dans cet onglet (retour par « Accueil ») : js/accueil.js met la
+   classe .intro-vue sur <html> AVANT l'affichage. Pas de porte, lignes déjà visibles. */
+.js.intro-vue .porte { display: none; }
+.js.intro-vue .panorama__ligne { opacity: 1; transition: none; }
 
 
 /* ===== 7. MOUVEMENT RÉDUIT ===== */
