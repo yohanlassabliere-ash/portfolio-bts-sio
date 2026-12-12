@@ -23,10 +23,17 @@ document.documentElement.classList.add('js');   // le CSS s'en sert (.js) pour m
 // effacée quand on ferme l'onglet. Donc :
 //   - cliquer sur « Accueil » dans la navigation → pas de porte, l'accueil est déjà ouvert ;
 //   - le jury ouvre le lien dans un nouvel onglet → il voit la porte une fois.
-// Pour revoir la porte en test : fermer l'onglet et rouvrir le site.
+// Pour revoir la porte : recharger l'accueil (F5), ou fermer l'onglet et rouvrir le site.
 var CLE_PORTE = 'douat-porte-vue';   // nom de la case mémoire (choix libre)
 
+// Recharger l'accueil (F5) = repartir du tout début, porte comprise (retour de Yohan, 2026-12-13 :
+// il ne pouvait plus revoir la porte sans fermer l'onglet). Même règle que pour Apophis (js/apophis.js).
+function accueilRecharge() {
+  try { var nav = performance.getEntriesByType('navigation')[0]; return !!nav && nav.type === 'reload'; }
+  catch (e) { return false; }
+}
 function porteDejaVue() {
+  if (accueilRecharge()) { return false; }
   try { return sessionStorage.getItem(CLE_PORTE) === 'oui'; }
   catch (e) { return false; }        // mémoire bloquée par le navigateur : on joue la porte
 }

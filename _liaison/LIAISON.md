@@ -1103,3 +1103,13 @@ Version des CSS et JS : `?v=20261213-5`.
 Troisième clip Gemini intégré : `animations-douat/transition-vii-xi-gemini.mp4`, 10 s, sans le son. Il se lance au clic sur « Continuer la traversée » des Réalisations : Seth face à Apophis, un mur de pierre passe devant, puis la salle de la pesée du cœur. Sa dernière image est le décor des Compétences, qui s'ouvre dessus sans saut (raccord `transition-vii-xi-derniere-image.webp`), puis le souffle révèle le texte.
 
 Seule XI → XII attend encore son clip. Version des CSS et JS : `?v=20261213-6`.
+
+## 70. Sable plus dense et tablettes « Outil IA » — Claude Code, 13 décembre 2026
+
+Réponse aux consignes de `docs/consignes-en-cours.md`, validées par Yohan :
+- **Souffle :** la rafale du titre reçoit toujours ses 785 grains, comme le prototype validé. Avant, le nombre dépendait de la surface du titre et était souvent plus bas. Les blocs de texte gardent une densité selon leur taille. Sur téléphone, le coefficient passe de 0,45 à 0,70. La cadence rapide sur téléphone et le mouvement réduit ne changent pas. À vérifier par Yohan sur son téléphone avant de figer le coefficient.
+- **Outils :** « Outils d'IA, dont ChatGPT » devient « Outil IA ». Les outils sont présentés en tablettes de pierre, d'après l'aperçu de Codex : grille à colonnes égales, liseré minéral, chevron discret, description gravée dans la tablette. Ce sont toujours des `details` natifs, fermés au départ, avec le focus visible. Toutes les descriptions sont conservées.
+- **Porte :** recharger l'accueil (F5) fait revenir la porte, pour recommencer du tout début. Avant, il fallait fermer l'onglet.
+- **VII → XI :** Yohan garde le clip publié (commit 9ec63a9) tel quel pour l'instant. Pas de retour au voile sombre.
+
+Version des CSS et JS : `?v=20261213-7`.

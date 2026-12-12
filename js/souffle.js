@@ -64,8 +64,8 @@
     return c;
   })();
 
-  /* TÉLÉPHONE (retour de Yohan, 2026-12-12 : trop long et saccadé) : rafale plus courte, deux fois
-     moins de grains et une toile moins fine, pour garder un mouvement fluide sur un petit processeur. */
+  /* TÉLÉPHONE (retour de Yohan, 2026-12-12 : trop long et saccadé) : rafale plus courte, 70 % des
+     grains (section 2) et une toile moins fine, pour garder un mouvement fluide sur un petit processeur. */
   var TELEPHONE = Math.min(window.innerWidth, window.innerHeight) < 700;
   var DUREE = TELEPHONE ? 1.1 : 1.55;   /* secondes pour qu'une rafale traverse son bloc (prototype : 1,9) */
   var RAPPORT = DUREE / 1.9;         /* rapport appliqué à tous les temps du prototype */
@@ -78,7 +78,7 @@
   var rafales = [];
   var animation = 0;
 
-  function lancerRafale(elements) {
+  function lancerRafale(elements, estTitre) {
     var sy = window.scrollY, sx = window.scrollX;
     var boites = elements.map(function (el) {
       var r = el.getBoundingClientRect();
@@ -95,9 +95,13 @@
        Tous les temps de la rafale suivent ce rapport (RAPPORT = 1,55 / 1,9). */
     var vitesse = (droite - origine + 110) / DUREE;
 
-    /* Nombre de grains : 785 dans le prototype (trois lignes de titre) ; un petit bloc en reçoit moins */
+    /* Nombre de grains : 785 dans le prototype validé (apercu-poussiere-douat-filaments.html, trois lignes
+       de titre). Consigne de GPT validée par Yohan (2026-12-13) : la rafale du TITRE reçoit toujours ses
+       785 grains (avant : selon sa surface, souvent moins) ; un bloc de texte en reçoit selon sa taille.
+       Téléphone : 70 % des grains (avant : 45 %, jugé trop clairsemé). */
     var surface = (droite - origine) * h;
-    var nombre = Math.round(borner(surface / 260, 260, 785) * (TELEPHONE ? 0.45 : 1));
+    var base = estTitre ? 785 : borner(surface / 260, 260, 785);
+    var nombre = Math.round(base * (TELEPHONE ? 0.7 : 1));
     var graine = 33948 + rafales.length * 7919;
     function hasard() { graine = (Math.imul(graine, 1664525) + 1013904223) >>> 0; return graine / 4294967296; }
     var seuilFin = Math.round(nombre * 0.44);       /* 345 / 785 dans le prototype : gros flocons, puis grains fins */
@@ -197,7 +201,7 @@
     var liste = (groupe || [el]).filter(function (e) { return e.getAttribute("data-souffle") === "attente"; });
     if (!liste.length) { return; }
     liste.forEach(function (e) { e.setAttribute("data-souffle", "fait"); });
-    lancerRafale(liste);
+    lancerRafale(liste, !!groupe);   /* groupe = les lignes du titre (section 5) */
   }
 
   /* Clavier : un lien encore caché qui reçoit le focus fait apparaître son bloc tout de suite */
