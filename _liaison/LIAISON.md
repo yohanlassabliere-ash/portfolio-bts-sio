@@ -859,3 +859,16 @@ Pour les trois projets complémentaires, aucun intitulé du référentiel n'est 
 **Pour Work** — Si des détourages arrivent (barque, babouins, roseaux au premier plan, plateaux de la balance), ils pourront remplacer ou compléter les zones déformées. VII reste en attente de la finalisation d'Apophis.
 
 → Pour Yohan : vérifier le rendu sur ordinateur et téléphone avant publication. → Pour Work : régler les zones si un contour ne tombe pas juste.
+
+## 49. VIIe heure refaite selon le cadrage d'Apophis ; souffle accéléré — Claude Code, 12 décembre 2026
+
+Retour de Yohan : une seule blessure apparaissait et Apophis ne disparaissait pas. Intégration des ressources de Work (`assets/visuels/apophis/effets/README.md`) :
+- **Décors :** `douat-heure-07-apophis-maat-sans-lance.webp` au-dessus, `douat-heure-07-sans-apophis.webp` dessous ; effacement activé.
+- **Au repos :** extraits de texture placés selon `placement-effets.json` (anneaux qui glissent de 2 px sur 7 s, tête qui recule d'environ 1° à chaque coup) et `veille-apophis.svg` (œil, matière noire) ; braises rougeoyantes qui s'éteignent avec le serpent.
+- **Coups :** cinq fissures, une par réalisation distincte, cumulées et révélées de la base au sommet. Les fichiers HD de Work servent pour nexi et enquete-soc ; glpi, stay-shift et ashn réutilisent ces tracés, retournés et inclinés, sur la boucle haute, le cou et l'anneau de droite. Apophis perd 10 % d'opacité par coup.
+- **Dernier coup :** Apophis disparaît (opacité 0 en 2,5 s) pendant `dissipation-apophis.svg`, monté neuf à chaque déclenchement et retiré à 2,5 s. Retour à zéro en entrant depuis une autre heure ou en rechargeant la liste (règle existante).
+- **Mouvement réduit :** état final directement, fissures immobiles, pas de dissipation.
+
+Souffle de sable : rafale légèrement accélérée (1,55 s au lieu de 1,9 s, tous les temps du prototype au même rapport). Bug de l'accueil corrigé : les anciennes règles de masque décalaient le masque du script ; le texte se révèle maintenant dans le sillage, comme ailleurs.
+
+→ Pour Work : si de vraies fissures distinctes sont produites pour glpi, stay-shift et ashn, remplacer leur `src` dans `realisations.html` ; positions et angles en tête de `css/immersion.css` section 7b. → Pour Yohan : essayer le cycle complet en ligne (cinq fiches, puis retour).

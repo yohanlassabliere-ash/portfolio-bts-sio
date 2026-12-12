@@ -195,54 +195,91 @@ body.immersif main a:focus-visible { outline: 3px solid #f0c060; outline-offset:
   height: max(100vh, calc(100vw * 941 / 1672));
   width: max(100cqw, calc(100cqh * 1672 / 941));    /* le plus grand des deux : l'écran est toujours couvert */
   height: max(100cqh, calc(100cqw * 941 / 1672));
-  /* COUCHE DU DESSOUS : le décor SANS Apophis, révélé à mesure qu'il disparaît.
-     ⚠ Cette image n'existe pas encore. En attendant, on met le même décor AVEC Apophis :
-     le mécanisme tourne, mais on ne voit pas le serpent s'effacer.
-     Quand l'image sans Apophis sera déposée (même cadrage, 1672 × 941), remplacer l'adresse
-     ci-dessous par la sienne, par exemple "../assets/visuels/douat-heure-07-sans-apophis.webp",
-     PUIS, dans realisations.html, passer data-effacement="attente" à "actif" pour lancer l'effacement. */
-  background: url("../assets/visuels/douat-heure-07-apophis-maat-sans-lance.webp") center / 100% 100% no-repeat;
+  /* COUCHE DU DESSOUS : le décor SANS Apophis (Work, même cadrage 1672 × 941), révélé quand il disparaît */
+  background: url("../assets/visuels/douat-heure-07-sans-apophis.webp") center / 100% 100% no-repeat;
 }
 
-/* COUCHE DU DESSUS : Apophis (le décor complet) et ses blessures.
-   Son opacité baisse à chaque réalisation vue : 2 réalisations → 100 %, puis 50 %, puis 0 %.
-   js/apophis.js calcule la valeur ; la transition rend l'effacement progressif (2,5 s). */
+/* COUCHE DU DESSUS : Apophis (le décor complet), ses effets et ses blessures, qui s'effacent avec lui.
+   Opacité calculée par js/apophis.js : chaque coup l'affaiblit un peu (−10 % par réalisation vue),
+   et au DERNIER coup elle tombe à 0 : Apophis a disparu (cadrage VII validé par Yohan). */
 .decor-scene__apophis {
   position: absolute;
   inset: 0;
   background: url("../assets/visuels/douat-heure-07-apophis-maat-sans-lance.webp") center / 100% 100% no-repeat;
-  transition: opacity 2.5s ease-in-out 0.6s;        /* 0,6 s d'attente : on voit d'abord le coup, puis il s'efface */
+  transition: opacity 2.5s ease-in-out 0.9s;        /* 0,9 s d'attente : on voit d'abord le coup, puis il s'efface */
 }
 
 /* Le voile de lecture (section 4) passe PAR-DESSUS l'image, mais SOUS les blessures (z-index 1 < 2) :
    sinon il les assombrit (retour de Yohan : pas assez lumineuses). Il est posé dans le cadre,
-   donc il suit son recadrage ; sur téléphone le voile est uniforme, sur ordinateur le cadre ≈ l'écran. */
-.decor-scene__cadre::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--fond-voile, transparent); }
+   donc il suit son recadrage ; sur téléphone le voile est uniforme, sur ordinateur le cadre ≈ l'écran.
+   Le voile est donc posé deux fois : sur le décor du dessous, et dans la couche d'Apophis. */
+.decor-scene__cadre::after,
+.decor-scene__apophis::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--fond-voile, transparent); pointer-events: none; }
 
-/* Une blessure : cachée tant que la fiche correspondante n'a pas été consultée */
+/* ----- 7a. APOPHIS AU REPOS (ressources de Work : assets/visuels/apophis/effets/README.md) -----
+   Deux extraits de la texture de l'image (tête, anneaux), posés exactement à leur place
+   (rectangles de placement-effets.json, en % du cadre) ; leurs bords restent fondus dans le décor.
+   - les anneaux glissent de 1 à 3 px sur 7 s (respiration profonde) ;
+   - la tête recule d'environ 1 degré à chaque coup (classe "est-frappe", posée par js/apophis.js) ;
+   - veille-apophis.svg : l'œil pulse et la matière noire s'écoule de la gueule. */
+.apophis-patch, .apophis-veille { position: absolute; display: block; pointer-events: none; }
+.apophis-veille { inset: 0; width: 100%; height: 100%; z-index: 0; }
+.apophis-patch--tete {          /* rect 890, 53, 514 × 484 ; pivot 410, 131 */
+  left: calc(890 / 1672 * 100%); top: calc(53 / 941 * 100%);
+  width: calc(514 / 1672 * 100%); height: calc(484 / 941 * 100%);
+  transform-origin: calc(410 / 514 * 100%) calc(131 / 484 * 100%);
+}
+.apophis-patch--anneaux {       /* rect 555, 522, 840 × 215 ; pivot 443, 136 */
+  left: calc(555 / 1672 * 100%); top: calc(522 / 941 * 100%);
+  width: calc(840 / 1672 * 100%); height: calc(215 / 941 * 100%);
+  animation: anneaux-respirent 7s ease-in-out infinite;
+}
+@keyframes anneaux-respirent { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(2px, -2px); } }
+.decor-scene.est-frappe .apophis-patch--tete { animation: tete-recule 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+@keyframes tete-recule {
+  0% { transform: rotate(0); } 20% { transform: rotate(1.1deg) translate(2px, -1px); }
+  45% { transform: rotate(-0.4deg); } 100% { transform: rotate(0); }
+}
+
+/* ----- 7b. LES CINQ FISSURES (une par réalisation, cumulées) -----
+   Fichiers haute définition de Work (590 × 690 et 720 × 690) ; tailles d'AFFICHAGE inchangées
+   pour nexi et enquete-soc. Les trois nouvelles réutilisent ces tracés, retournés et inclinés
+   autrement, posés sur d'autres parties du corps (boucle haute, cou, anneau de droite).
+   Position = x / 1672, y / 941, largeur / 1672, hauteur / 941 (x, y = coin haut gauche).
+     enquete-soc : centre (1141 ; 639.5), 129.6 × 124.2, miroir + 30°   (anneau du bas, à droite)
+     glpi        : centre (800 ; 445),    120 × 115,     −58°           (boucle haute, à gauche)
+     stay-shift  : centre (1135 ; 220),   104 × 122,     miroir + 32°   (cou)
+     nexi        : centre (790.5 ; 614.5), 177 × 207,    −22°           (anneau du bas, à gauche)
+     ashn        : centre (1335 ; 505),   118 × 138,     miroir − 12°   (anneau de droite) */
 .blessure { position: absolute; z-index: 2; display: none; }   /* z-index 2 : au-dessus du voile */
 .blessure.est-infligee { display: block; }
-/* TAILLE, POSITION, ORIENTATION : deux fissures DIFFÉRENTES (retour de Yohan : trop symétriques,
-   « trop carrées »). Chacune garde le centre donné par placement.json, donc reste sur les anneaux,
-   mais avec sa propre taille et sa propre inclinaison, qui suit la courbe du corps.
-   Position = x / 1672, y / 941, largeur / 1672, hauteur / 941. Pour changer la taille en gardant
-   le centre : nouvelle largeur = largeur d'origine × facteur, et x = centre − nouvelle largeur / 2.
-     Nexi : centre (790.5 ; 614.5), d'origine 59 × 69, facteur 3   → 177 × 207,  inclinée de −22°
-     SOC  : centre (1141 ; 639.5),  d'origine 72 × 69, facteur 1.8 → 129.6 × 124.2, retournée et inclinée de 30° */
+.blessure--enquete-soc {
+  left: calc(1076.2 / 1672 * 100%); top: calc(577.4 / 941 * 100%);
+  width: calc(129.6 / 1672 * 100%); height: calc(124.2 / 941 * 100%);
+  transform: scaleX(-1) rotate(30deg);
+}
+.blessure--glpi {
+  left: calc(740 / 1672 * 100%); top: calc(387.5 / 941 * 100%);
+  width: calc(120 / 1672 * 100%); height: calc(115 / 941 * 100%);
+  transform: rotate(-58deg);
+}
+.blessure--stay-shift {
+  left: calc(1083 / 1672 * 100%); top: calc(159 / 941 * 100%);
+  width: calc(104 / 1672 * 100%); height: calc(122 / 941 * 100%);
+  transform: scaleX(-1) rotate(32deg);
+}
 .blessure--nexi {
   left: calc(702 / 1672 * 100%); top: calc(511 / 941 * 100%);
   width: calc(177 / 1672 * 100%); height: calc(207 / 941 * 100%);
   transform: rotate(-22deg);
 }
-.blessure--enquete-soc {
-  left: calc(1076.2 / 1672 * 100%); top: calc(577.4 / 941 * 100%);
-  width: calc(129.6 / 1672 * 100%); height: calc(124.2 / 941 * 100%);
-  transform: scaleX(-1) rotate(30deg);              /* retournée en miroir : elle ne ressemble plus à sa voisine */
+.blessure--ashn {
+  left: calc(1276 / 1672 * 100%); top: calc(436 / 941 * 100%);
+  width: calc(118 / 1672 * 100%); height: calc(138 / 941 * 100%);
+  transform: scaleX(-1) rotate(-12deg);
 }
 
-/* LUMINOSITÉ (retour de Yohan : pas assez lumineuses). Le voile de lecture passe sous les
-   fissures (voir plus haut) ; on ajoute un double halo orangé, comme une braise. Pas de fort
-   éclaircissement (brightness) : au-delà de 1,3, l'orange sature et vire au vert. */
+/* LUMINOSITÉ : le voile passe sous les fissures ; double halo orangé, comme une braise. */
 .blessure.est-infligee {
   filter: brightness(1.2) drop-shadow(0 0 3px rgba(255, 150, 40, 1)) drop-shadow(0 0 10px rgba(255, 100, 10, 0.9));
   animation: braise 2.6s ease-in-out infinite;      /* la fissure rougeoie doucement */
@@ -252,23 +289,28 @@ body.immersif main a:focus-visible { outline: 3px solid #f0c060; outline-offset:
   50%      { filter: brightness(1.3) drop-shadow(0 0 5px rgba(255, 170, 60, 1))   drop-shadow(0 0 18px rgba(255, 110, 20, 1)); }
 }
 
-/* Le coup qui vient d'être porté (première fois seulement) : la fissure COURT DE SA BASE À SON
-   SOMMET (retour de Yohan : elles avaient l'air « posées »), dans un éclat, puis elle rougeoie.
-   clip-path: inset(haut droite bas gauche) découpe l'image : on part de inset(100% 0 0 0),
-   tout est caché par le haut, et on descend la découpe jusqu'à 0 : l'image se dévoile du bas vers
-   le haut. La découpe suit l'inclinaison de la fissure : elle avance le long de sa propre base. */
-.blessure.est-nouvelle { animation: fissure-court 1.1s cubic-bezier(0.3, 0.7, 0.4, 1) both, braise 2.6s ease-in-out 1.1s infinite; }
+/* Le coup qui vient d'être porté : la fissure COURT DE SA BASE À SON SOMMET dans un éclat
+   (clip-path descend de 100 % à 0), puis elle rougeoie. */
+.blessure.est-nouvelle { animation: fissure-court 1.1s cubic-bezier(0.3, 0.7, 0.4, 1) 0.35s both, braise 2.6s ease-in-out 1.45s infinite; }
 @keyframes fissure-court {
-  0%   { clip-path: inset(100% 0 0 0); filter: brightness(1.4) drop-shadow(0 0 14px #ff9a2e); }
-  15%  { clip-path: inset(80% 0 0 0);  filter: brightness(1.4) drop-shadow(0 0 14px #ff9a2e); }   /* le coup frappe : la base s'ouvre */
+  0%   { clip-path: inset(100% 0 0 0); filter: brightness(1.6) drop-shadow(0 0 16px #ffb04a); }
+  15%  { clip-path: inset(80% 0 0 0);  filter: brightness(1.5) drop-shadow(0 0 14px #ff9a2e); }   /* le coup frappe : la base s'ouvre */
   100% { clip-path: inset(0 0 0 0);    filter: brightness(1.1) drop-shadow(0 0 3px rgba(255, 150, 40, 0.95)) drop-shadow(0 0 8px rgba(255, 100, 10, 0.8)); }
 }
+
+/* ----- 7c. DISSIPATION FINALE (dernier coup) -----
+   dissipation-apophis.svg : particules sombres et dorées qui se dispersent (1,4 s), au-dessus du voile.
+   js/apophis.js crée une image neuve à chaque fois (l'animation redémarre) et la retire vers 2,5 s. */
+.apophis-dissipation { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+
 @media (prefers-reduced-motion: reduce) {
   .blessure.est-infligee,
-  .blessure.est-nouvelle { animation: none; }       /* mouvement réduit : la fissure apparaît, lumineuse mais immobile */
-  .decor-scene__apophis { transition: none; }       /* et Apophis passe directement à sa nouvelle opacité */
+  .blessure.est-nouvelle,
+  .apophis-patch--anneaux,
+  .decor-scene.est-frappe .apophis-patch--tete { animation: none; }   /* fissures lumineuses mais immobiles */
+  .decor-scene__apophis { transition: none; }       /* Apophis passe directement à son nouvel état */
+  .apophis-dissipation { display: none; }
 }
-
 
 /* ===== 8. SOUFFLE DE SABLE : RÉVÉLATION DES TITRES (brief docs/consignes-en-cours.md) ===== */
 /* Un titre (classe "souffle") se révèle de GAUCHE À DROITE, avec un bord irrégulier et doux,
@@ -369,6 +411,15 @@ html.souffle-js .apparition {
   animation: none !important;
   -webkit-mask-image: none;
           mask-image: none;
+  /* Le masque posé par le script doit couvrir l'élément tel quel : les anciennes règles
+     (taille 200 % ou 300 %, position 120 % de l'accueil) le décalaient, et sur l'accueil le texte
+     restait caché pendant le souffle puis apparaissait d'un coup (retour de Yohan, 2026-12-12). */
+  -webkit-mask-size: 100% 100% !important;
+          mask-size: 100% 100% !important;
+  -webkit-mask-position: 0 0 !important;
+          mask-position: 0 0 !important;
+  -webkit-mask-repeat: no-repeat !important;
+          mask-repeat: no-repeat !important;
 }
 html.souffle-js .souffle::after { display: none; }
 /* La toile où la poussière est dessinée : tout l'écran, sous le menu (55-60) et la porte (100) */

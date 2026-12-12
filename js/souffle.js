@@ -64,6 +64,8 @@
     return c;
   })();
 
+  var DUREE = 1.55;            /* secondes pour qu'une rafale traverse son bloc (prototype : 1,9) */
+  var RAPPORT = DUREE / 1.9;         /* rapport appliqué à tous les temps du prototype */
   var MASQUE_CACHE = "linear-gradient(transparent, transparent)";
   function masquer(el, valeur) { el.style.webkitMaskImage = valeur; el.style.maskImage = valeur; }
   function borner(v, min, max) { return Math.max(min, Math.min(max, v)); }
@@ -86,7 +88,9 @@
     var droite = Math.max.apply(null, boites.map(function (b) { return b.x + b.w; }));
     var haut = boites[0].y, bas = boites[boites.length - 1].y + boites[boites.length - 1].h;
     var h = Math.max(bas - haut, 1);
-    var vitesse = (droite - origine + 110) / 1.9;   /* la rafale traverse le groupe en 1,9 s */
+    /* DUREE : le prototype traversait en 1,9 s ; légèrement accéléré à 1,55 s (retour de Yohan, 2026-12-12).
+       Tous les temps de la rafale suivent ce rapport (RAPPORT = 1,55 / 1,9). */
+    var vitesse = (droite - origine + 110) / DUREE;
 
     /* Nombre de grains : 785 dans le prototype (trois lignes de titre) ; un petit bloc en reçoit moins */
     var surface = (droite - origine) * h;
@@ -99,14 +103,14 @@
       var fin = i > seuilFin;
       var bande = hasard() < 0.61 ? 0.37 : 0.68;
       grains.push({
-        depart: 0.68 * Math.pow(hasard(), 1.37),
+        depart: 0.68 * RAPPORT * Math.pow(hasard(), 1.37),
         y: borner(bande + (hasard() + hasard() - 1) * 0.44, 0, 1),
         vx: vitesse * (0.88 + hasard() * 0.23),
         vy: (hasard() - 0.48) * (fin ? 23 : 42),
         phase: hasard() * Math.PI * 2,
         rayon: fin ? 0.4 + hasard() * 0.65 : 4 + hasard() * 12,
         opacite: fin ? 0.11 + hasard() * 0.26 : 0.026 + hasard() * 0.067,
-        vie: 1.04 + hasard() * 1.35,
+        vie: (1.04 + hasard() * 1.35) * RAPPORT,
         fin: fin
       });
     }
@@ -129,7 +133,7 @@
         var p = R.grains[i], age = t - p.depart;
         if (age <= 0 || age >= p.vie) { continue; }
         /* Un vent commun pousse les grains ; les plus fins montent, les plus gros retombent (prototype) */
-        var k = 1 - Math.exp(-age * 3.1);
+        var k = 1 - Math.exp(-age / RAPPORT * 3.1);
         var x = R.origine + p.vx * age + Math.sin(p.phase + age * 6) * k * 8;
         var remous = R.h * (0.13 * Math.sin((x - R.origine) / 103 + p.y * 5) + 0.047 * Math.sin(x / 32 + p.phase)) * k;
         var y = R.haut + R.h * p.y + remous + p.vy * age + (p.fin ? 15 : -8) * age * age;
@@ -155,12 +159,12 @@
           ech.sort(function (u, v) { return u - v; });
           B.front = Math.max(B.front, ech[Math.floor(ech.length * 0.69)] - B.x);
         }
-        if (t > 2.05) { B.front = Math.max(B.front, R.origine + R.vitesse * (t - 0.13) - B.x); }
-        if (B.front >= B.w + 17 || t > 3) { masquer(B.el, ""); B.fini = true; return; }
+        if (t > 2.05 * RAPPORT) { B.front = Math.max(B.front, R.origine + R.vitesse * (t - 0.13 * RAPPORT) - B.x); }
+        if (B.front >= B.w + 17 || t > 3 * RAPPORT) { masquer(B.el, ""); B.fini = true; return; }
         tousFinis = false;
         masquer(B.el, "linear-gradient(90deg, #000 " + (B.front - 17) + "px, transparent " + B.front + "px)");
       });
-      if (t >= 2.65 && tousFinis) { rafales.splice(r, 1); }
+      if (t >= 2.65 * RAPPORT && tousFinis) { rafales.splice(r, 1); }
     }
     if (rafales.length) { animation = requestAnimationFrame(dessiner); }
     else { ctx.clearRect(0, 0, largeur, hauteur); animation = 0; }

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941">
+
+<style>
+@keyframes pulse {0%,100%{opacity:.15}50%{opacity:.75}}
+@keyframes ooze {0%,100%{opacity:0;transform:translateY(-4px) scaleY(.18)}30%{opacity:.68}75%{opacity:.32;transform:translateY(12px) scaleY(1)}}
+.eye{animation:pulse 5.5s ease-in-out infinite}
+.soot{transform-origin:963px 505px;animation:ooze 7.3s ease-in-out infinite}
+.late{animation-delay:-3.1s}
+@media(prefers-reduced-motion:reduce){.eye,.soot{animation:none;opacity:0}}
+</style>
+<defs><radialGradient id="glow"><stop stop-color="#ffe4a3"/><stop offset=".25" stop-color="#ffab46" stop-opacity=".85"/><stop offset=".65" stop-color="#f97921" stop-opacity=".18"/><stop offset="1" stop-color="#f97921" stop-opacity="0"/></radialGradient></defs>
+<ellipse class="eye" cx="1035" cy="368" rx="18" ry="20" fill="url(#glow)"/>
+<path class="soot" d="M969 497q-10 14-7 23t-14 27q9-18 5-28t10-22z" fill="#130d09"/>
+<path class="soot late" d="M980 510q-7 23-5 29t-7 17q4-13 1-19t7-27z" fill="#1e110b"/>
+
+</svg>

@@ -103,7 +103,19 @@
     }
   };
 
+  /* VII — Apophis : la page « Mes réalisations » n'a pas de classe de fond (son décor est le bloc .decor-scene).
+     Particules rougeoyantes autour du serpent ; elles s'éteignent avec lui (voir « lie » dans image()). */
+  SCENES.apophis = {
+    lie: ".decor-scene__apophis",
+    zones: [],
+    lueurs: [],
+    sources: [
+      { type: "braises", points: [[720, 600], [900, 640], [1100, 650], [1300, 560], [760, 420], [1180, 300], [960, 480]], nombre: 55 },
+      { type: "poussiere", zone: [600, 300, 1450, 760], nombre: 45, couleur: "190,80,40" }
+    ]
+  };
   var nomScene = Object.keys(SCENES).filter(function (c) { return document.body.classList.contains(c); })[0];
+  if (!nomScene && document.querySelector(".decor-scene")) { nomScene = "apophis"; }
 
   /* ================================================================
      2. LA TRANSITION D'ARRIVÉE (fin de la transition commencée sur la page précédente)
@@ -329,6 +341,13 @@
     precedent = maintenant;
     var t = maintenant / 1000;
     ctx.clearRect(0, 0, vw, vh);
+    /* Scène liée à un élément (Apophis) : les particules suivent son opacité et disparaissent avec lui */
+    var force = 1;
+    if (scene.lie) {
+      var lie = document.querySelector(scene.lie);
+      force = lie ? parseFloat(window.getComputedStyle(lie).opacity) : 1;
+      if (!(force >= 0)) { force = 1; }
+    }
 
     /* b. Les lumières qui respirent (mode « lighter » : elles éclairent sans masquer) */
     ctx.globalCompositeOperation = "lighter";
@@ -362,7 +381,7 @@
       if (p.type === "braises") { ox = Math.sin(t * 5 + i) * 2.5; p.vy *= 0.995; }
       if (p.type === "eclats") { a *= 0.5 + 0.5 * Math.sin(t * 9 + i * 2.1); }
       var x = ecranX(p.x) + ox, y = ecranY(p.y) + oy, r = p.r * Math.max(echelle, 0.6);
-      ctx.globalAlpha = Math.max(0, a);
+      ctx.globalAlpha = Math.max(0, a * force);
       if (p.type === "brume" || p.type === "sable") {
         ctx.globalCompositeOperation = "source-over";
         var w = r * (p.type === "sable" ? 3.2 : 2.6), h = r * (p.type === "sable" ? 0.35 : 0.5);
