@@ -488,3 +488,25 @@ Yohan a déposé deux illustrations, déjà au format WebP en 1672 × 941. Elles
 - Tests : le rendu n'a pas été vu dans un navigateur.
 
 → Pour Yohan : confirmer la variante B comme image définitive de l'heure I, ou déposer la variante A pour comparer.
+
+## 32. Heure I validée ; VIIe heure : Apophis et ses blessures — Claude Code, 12 décembre 2026
+
+**Heure I :** Yohan valide la variante B (`douat-heure-01-variante-b.webp`) comme image définitive. Cela clôt le point laissé ouvert en section 31.
+
+**VIIe heure, Apophis (Réalisations) :** l'intégration suit la consigne la plus récente déposée avec les images, `assets/visuels/apophis/blessures-statiques/README.md`.
+
+- **Fond :** `douat-heure-07-apophis-maat-sans-lance.webp`. Sur `realisations.html`, le fond est un bloc `.decor-scene` qui reproduit le cadrage « cover » et porte les calques. Sur les deux fiches, c'est le fond simple `.fond-apophis`.
+- **Blessures :** une fissure par réalisation, positionnée en pourcentages d'après `placement.json`, donc fidèle au serpent sur toutes les tailles d'écran. Le code est dans `css/immersion.css`, section 7, et dans `js/apophis.js`.
+- **Fonctionnement :**
+  - Ouvrir une fiche porte le coup (`data-blessure` sur `<body>`, mémorisé dans `sessionStorage`, donc par onglet).
+  - Au retour sur la liste, la fissure apparaît tout de suite, avec un bref éclat la première fois seulement. Il n'y a pas d'éclat en mouvement réduit.
+  - Les deux fissures restent visibles si les deux fiches ont été vues, et revoir une fiche ne crée pas de nouvelle blessure.
+  - Le bouton Retour du navigateur est géré grâce à l'événement `pageshow`.
+- **Accessibilité :** les calques sont purement décoratifs (`aria-hidden`, `pointer-events: none`) et les liens restent cliquables.
+- **Fichiers non utilisés,** laissés en place et non publiés : `douat-heure-07-apophis.webp`, `-lit-sec`, `-maat`, ainsi que les calques animés décrits dans `apophis/calques.json` (tête, anneaux, œil, bras de Seth, `blessure-1` à `blessure-3`, étincelles). Ils pourront servir à une animation plus riche plus tard.
+- **Tests :**
+  - Vu dans le navigateur intégré, sur le fichier local : le cadrage est correct sur écran étroit et en 1280 × 720, et les fissures, affichées de force, tombent sur les anneaux.
+  - La mémoire d'onglet n'a pas pu être testée dans cet aperçu, qui l'interdit. Elle reste à essayer sur le site en ligne.
+  - En grand écran, la fissure Nexi se trouve derrière la colonne de texte de la liste, sous le voile sombre : elle y est moins visible.
+
+→ Pour Yohan : essayer le parcours en ligne (ouvrir une fiche, revenir, constater la fissure) et dire si la fissure Nexi est assez visible.

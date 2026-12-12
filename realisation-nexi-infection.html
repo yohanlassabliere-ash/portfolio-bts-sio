@@ -42,12 +42,14 @@
   <link rel="stylesheet" href="css/immersion.css">
   <link rel="stylesheet" href="css/menu.css">
   <script src="js/menu.js" defer></script>
+  <script src="js/apophis.js" defer></script>   <!-- porte le coup à Apophis (data-blessure sur <body>) -->
 </head>
 
 
 <!-- ===== CORPS DE LA PAGE : tout ce que le visiteur voit ===== -->
-<!-- VIIe heure (Apophis) : pas encore d'illustration, nuit sombre. Ajouter "fond-apophis" quand elle sera prête. -->
-<body class="page-fiche immersif">
+<!-- VIIe heure (Apophis) en fond. data-blessure : ouvrir cette fiche porte un coup au serpent ;
+     la fissure apparaîtra au retour sur « Mes réalisations » (js/apophis.js). -->
+<body class="page-fiche immersif fond-apophis" data-blessure="nexi">
 
   <!-- ===== 2. HEADER : titre principal et navigation ===== -->
   <header>

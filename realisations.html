@@ -7,9 +7,8 @@
   AUTEUR  : Yohan Lassablière (code intégré avec Claude, 2026-12-12)
   STYLE   : css/realisations.css (page) et css/menu.css (panneau de navigation)
   SCRIPT  : js/menu.js (confort du menu : Échap, clic à côté)
-  IMAGE   : pas encore d'illustration pour la VIIe heure (Apophis) : fond de nuit sombre.
-            Quand elle sera prête : classe "fond-apophis" sur <body> (css/immersion.css).
-            Toujours en FOND PLEIN ÉCRAN, jamais en bandeau (LIAISON, section 19).
+  IMAGE   : assets/visuels/douat-heure-07-apophis-maat-sans-lance.webp, en FOND PLEIN ÉCRAN,
+            avec les fissures d'Apophis en calques (section 3 ci-dessous, js/apophis.js).
   SAUVEGARDES : docs/sauvegarde-2026-12-12/ puis docs/sauvegarde-2026-12-12-c/
 
   TRAVERSÉE (brief du 2026-12-12) : la porte de l'accueil s'ouvre directement sur
@@ -25,7 +24,7 @@
   PLAN DE LA PAGE
     1. head   : réglages invisibles pour le navigateur
     2. header : le menu (panneau latéral ouvrant)
-    3. décor plein écran de la VIIe heure (via css/immersion.css ; nuit sombre en attendant)
+    3. décor plein écran de la VIIe heure : Apophis et ses blessures (css/immersion.css section 7)
     4. main   : la Septième heure, le titre et les deux lignes cliquables
     5. footer : copyright
 
@@ -49,11 +48,12 @@
   <link rel="stylesheet" href="css/immersion.css">
   <link rel="stylesheet" href="css/menu.css">
   <script src="js/menu.js" defer></script>
+  <script src="js/apophis.js" defer></script>   <!-- blessures d'Apophis (section 3 ci-dessous) -->
 </head>
 
 
 <!-- VII — Apophis (LIAISON, section 24) : chaque réalisation est un coup porté au serpent.
-     Pas encore de classe de fond : ajouter "fond-apophis" quand l'illustration sera prête. -->
+     Pas de classe de fond ici : le décor est le bloc .decor-scene (section 3), qui porte les blessures. -->
 <body class="page-liste immersif">
 
   <!-- ===== 2. HEADER : le menu, même bloc sur chaque page =====
@@ -73,8 +73,18 @@
     </details>
   </header>
 
-  <!-- ===== 3. DÉCOR : la VIIe heure couvrira tout l'écran, derrière le contenu =====
-       Il n'est pas dans le HTML : c'est le fond fixe posé par css/immersion.css. -->
+  <!-- ===== 3. DÉCOR : la VIIe heure, Apophis, en plein écran derrière le contenu =====
+       Contrairement aux autres pages, le décor est ici dans le HTML, car il porte des calques :
+       une fissure par réalisation consultée (css/immersion.css section 7, js/apophis.js).
+       aria-hidden : purement décoratif, ignoré par les lecteurs d'écran ; les clics le traversent. -->
+  <div class="decor-scene" aria-hidden="true">
+    <div class="decor-scene__cadre">
+      <img class="blessure blessure--nexi" data-blessure="nexi"
+           src="assets/visuels/apophis/blessures-statiques/blessure-nexi.png" alt="">
+      <img class="blessure blessure--enquete-soc" data-blessure="enquete-soc"
+           src="assets/visuels/apophis/blessures-statiques/blessure-enquete-soc.png" alt="">
+    </div>
+  </div>
 
 
 
