@@ -9,7 +9,7 @@
     1. head   : réglages invisibles pour le navigateur (+ css/accueil.css, js/accueil.js)
     2. header : titre principal et cartouche « Menu » (panneau latéral, css/menu.css)
     2b. PORTE : écran 1, porte fermée cliquable partout (masquée sans JavaScript, et après la 1re visite)
-    2c. PANORAMA : écran 2, la Première heure (barque et trois dieux) : deux lignes dont le lien « À propos »
+    2c. EN-TÊTE DE LA PREMIÈRE HEURE : l'heure, « L'horizon occidental », puis le titre h1 « À propos »
     3. main   : le contenu, en 5 sections
                 A. A propos
                 B. Mes passions
@@ -41,7 +41,8 @@
 
 
 <!-- ===== CORPS DE LA PAGE : tout ce que le visiteur voit ===== -->
-<body class="immersif fond-barque">
+<!-- "page-domaine" : même cadre que les autres étapes (voile continu à gauche, colonne de texte : css/immersion.css 4 et 4b) -->
+<body class="page-domaine immersif fond-barque">
 
   <!-- ===== 2. HEADER : titre principal et navigation ===== -->
   <header>
@@ -84,14 +85,16 @@
   </section>
 
 
-  <!-- ===== 2c. PANORAMA (ÉCRAN 2) : la PREMIÈRE HEURE DE LA NUIT = l'À propos =====
-       Fond : la barque sur le fleuve avec les trois dieux (assets/visuels/douat-heure-01-variante-b.webp : horizon occidental et babouins),
-       réglé par la variable --panorama-fond de css/accueil.css.
-       Le lien descend vers la section À propos, juste en dessous (id="a-propos"). -->
+  <!-- ===== 2c. EN-TÊTE DE LA PREMIÈRE HEURE = l'À propos =====
+       Même gabarit que les autres étapes (retour de Yohan, 2026-12-12) : l'heure, le nom du lieu,
+       puis le titre de la page, en haut à gauche ; le contenu suit directement.
+       « L'horizon occidental » : lieu retenu pour la Première heure (LIAISON, section 28, variante B).
+       Décor : assets/visuels/douat-heure-01-variante-b.webp (horizon occidental et babouins), fixe.
+       La classe "panorama" est gardée : js/accueil.js s'en sert pour lancer le souffle après la porte. -->
   <section class="panorama">
     <!-- souffle : révélation par un souffle de sable après la porte (css/immersion.css section 8, css/accueil.css section 2) -->
-    <p class="panorama__ligne panorama__titre souffle">Première heure de la nuit</p>
-    <p class="panorama__ligne souffle"><a class="panorama__lien" href="#a-propos">À propos</a></p>
+    <p class="heure souffle">Première heure de la nuit <span class="heure__lieu">L'horizon occidental</span></p>
+    <h1 class="souffle">À propos</h1>
   </section>
 
 

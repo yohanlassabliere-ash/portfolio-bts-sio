@@ -634,3 +634,19 @@ Work peut démarrer ce socle sans attendre le cadrage des animations spécifique
 Règle commune prioritaire : la barque ne progresse physiquement que lorsque le visiteur poursuit la traversée. Pendant la lecture, elle reste sur place, avec animations ambiantes et léger balancement adapté au milieu ; pas de défilement continu du paysage. Parallaxe de déplacement réservée à la transition.
 
 I — animations validées : léger mouvement vertical de la barque, ondulations et reflets du soleil couchant, mouvements discrets des bras des babouins adorateurs, brume légère et poussière, diminution très progressive de la luminosité solaire, respiration presque imperceptible des divinités, profondeur des falaises lors du déplacement. Rythme lent, majestueux et mystérieux. Work adapte la réalisation aux calques disponibles, sans compromettre la lecture ni modifier les illustrations originales. Aucun code modifié par ChatGPT.
+
+
+## 40. L'accueil au gabarit des autres étapes — Claude Code, 12 décembre 2026
+
+Demande de Yohan : la Première heure (Accueil / À propos) doit ressembler aux autres étapes.
+- **Avant :** après la porte, un écran plein à part, avec deux lignes centrées en bas (« Première heure de la nuit » et un lien « À propos »).
+- **Maintenant :** même en-tête que la Veille, les Compétences et le Contact, en haut à gauche :
+  - « Première heure de la nuit » ;
+  - le lieu, « L'horizon occidental » (variante B validée, section 28) ;
+  - le titre `h1` « À propos » ;
+  - le contenu suit directement, sur le même voile continu (classe `page-domaine`).
+- **Gardé :** la porte, le décor fixe de la barque, et le souffle de sable sur l'heure puis le titre après l'ouverture de la porte. Après la porte, le focus clavier va au contenu.
+- **Fichiers :** `index.html` (section 2c et classe du body), `css/accueil.css` (section 2), `js/accueil.js` (cible du focus).
+- **À arbitrer :** la page garde aussi sa rubrique « - A propos » juste en dessous du titre, ce qui fait doublon. Les textes de l'accueil validés en section 16 ne sont pas encore intégrés.
+
+→ Pour Yohan : valider le nom du lieu « L'horizon occidental » et dire si la rubrique « - A propos » doit disparaître au profit des textes de la section 16.

@@ -51,7 +51,9 @@ document.addEventListener('DOMContentLoaded', function () {
   var scene = porte.querySelector('.porte__cadre');   // la double porte, activable au clavier
   var acces = porte.querySelector('.porte__acces');
   var panorama = document.querySelector('.panorama');
-  var lienReal = document.querySelector('.panorama__lien');
+  // Après la porte, le focus clavier va au contenu (l'ancien lien « À propos » du panorama
+  // a laissé place au titre h1, comme sur les autres étapes : 2026-12-12)
+  var lienReal = document.querySelector('.panorama__lien') || document.getElementById('contenu');
   var contenu = document.getElementById('contenu');
   // Ce qui est derrière la porte : on le rend "inerte" (ni cliquable ni tabulable) pendant l'intro
   var derriere = document.querySelectorAll('body > header, .panorama, main, footer');

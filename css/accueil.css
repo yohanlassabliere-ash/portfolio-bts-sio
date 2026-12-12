@@ -41,24 +41,26 @@
 }
 
 
-/* ===== 2. ÉCRAN 2 : LE PANORAMA ===== */
+/* ===== 2. EN-TÊTE DE LA PREMIÈRE HEURE (ex-« écran 2, le panorama ») ===== */
+/* Retour de Yohan (2026-12-12) : l'accueil doit ressembler aux autres étapes.
+   Plus d'écran plein à part avec deux lignes centrées : comme sur la Veille, les Compétences
+   et le Contact, on lit EN HAUT À GAUCHE l'heure, le nom du lieu, puis le titre (h1) ;
+   le contenu suit directement. Mêmes marges et même titre doré que css/immersion.css (4b).
+   Le paysage reste le décor FIXE de toute la page (css/immersion.css, .fond-barque). */
 .panorama {
-  min-height: 100vh;          /* repli pour les vieux navigateurs */
-  min-height: 100svh;         /* un écran entier, même avec la barre du téléphone */
-  /* Le paysage lui-même est le décor FIXE de toute la page (css/immersion.css, .fond-barque).
-     Ici, on ne pose qu'un voile en bas pour lire les deux lignes : la barque reste visible
-     et le reste de l'accueil défile ensuite sur ce même paysage, sans rupture. */
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15) 0%, transparent 35%, rgba(0, 0, 0, 0.75) 100%);
   color: var(--texte-clair);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;  /* les deux lignes en bas de l'écran */
-  padding: 6rem 1rem 14vh;
-  box-sizing: border-box;     /* le padding est compté DANS la hauteur d'un écran */
-  text-align: center;
+  padding: 1rem 7.5rem 0 clamp(1rem, 6vw, 6rem);   /* à droite : place du cartouche « Menu » */
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 14px rgba(0, 0, 0, 0.7);
+}
+.panorama .heure { margin-top: 1.5rem; }
+.panorama h1 {
+  margin: 0.6rem 0;
+  color: var(--or);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 4.5vw, 2.4rem);
 }
 
+/* (Anciennes lignes centrées du panorama : classes gardées pour mémoire, plus utilisées dans index.html) */
 .panorama__ligne {
   margin: 0.4rem 0;
   font-family: Georgia, "Times New Roman", serif;
@@ -76,8 +78,7 @@
 /* SOUFFLE DE SABLE (brief docs/consignes-en-cours.md ; effet commun : css/immersion.css section 8).
    Les lignes portant la classe "souffle" n'utilisent plus le fondu ci-dessus : elles restent
    cachées par leur masque, puis, dès que la barque est visible (textes-visibles), le souffle
-   les révèle de gauche à droite : « Première heure de la nuit », puis « À propos » 150 ms après. */
-.panorama__ligne.souffle { margin-inline: auto; }   /* centrées, comme avant */
+   les révèle de gauche à droite : l'heure, puis le titre « À propos » 150 ms après. */
 .js .panorama .souffle {
   opacity: 1;
   transition: none;
@@ -249,7 +250,8 @@ body.immersif main {
   max-width: 40rem;
   margin: 0;
   padding: 4rem clamp(1rem, 6vw, 6rem) 5rem;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.5) 60%, transparent 100%);
+  /* Plus de voile propre au contenu : l'accueil utilise le voile continu des autres étapes
+     (body.page-domaine, css/immersion.css section 4), sans bande sombre qui commence d'un coup. */
 }
 body.immersif main section { margin: 0 0 2.5rem; }
 body.immersif main h2 { color: var(--or); font-weight: 600; }
