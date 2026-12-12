@@ -535,3 +535,20 @@ Une fois l'image déposée, il suffit de changer une adresse dans `css/immersion
 Facultatif : des fissures en plus haute définition, d'environ 150 × 170 px, rendraient mieux sur grand écran. Le format reste un PNG transparent, sur le même centre.
 
 → Pour ChatGPT : produire avec Yohan le décor de la VIIe heure sans Apophis, au cadrage strictement identique.
+
+## 34. XIe heure : la pesée du cœur en fond de Compétences — Claude Code, 12 décembre 2026
+
+Yohan a déposé `assets/visuels/douat-heure-11-pesee-du-coeur-raccord.webp` (1672 × 941). L'image est conforme à la section 25 :
+- Anubis à la balance, avec le cœur et la plume de Maât ;
+- Thot qui écrit, Ammit couchée, Osiris sur son trône ;
+- au premier plan, la barque avec Rê faucon, Maât et Seth.
+
+Intégration : classe `.fond-pesee` dans `css/immersion.css` (section 1), posée sur le `<body>` de `competences.html`. Le texte, à gauche, passe au-dessus de Rê et de Maât, sous le voile. La scène du jugement reste visible au centre et à droite.
+
+Rendu vu dans le navigateur intégré, sur le fichier local, en écran étroit.
+
+Hors image, une remarque déjà présente avant ce changement : la page affiche deux fois « Compétences », dans le h1 et dans le titre h2 de la première section.
+
+→ Pour Yohan : il reste l'illustration de la XIIe heure (Champs de roseaux, page Contact) et le décor de la VIIe heure sans Apophis (section 33).
+
+**Correctif, même jour :** Yohan constate en ligne que les blessures n'apparaissent pas au retour. La cause : les fissures sont posées sur la couche d'Apophis, qui s'efface. Faute de décor sans Apophis, seules les fissures s'estompaient, à moitié après la première fiche, puis totalement après la seconde. L'effacement est donc suspendu (``data-effacement="attente"`` sur ``.decor-scene`` dans ``realisations.html``, vérifié par ``js/apophis.js``), et les fissures restent pleinement visibles. Une fois le décor sans Apophis déposé, il faudra brancher son adresse dans ``css/immersion.css``, section 7, puis passer l'attribut à ``"actif"``.

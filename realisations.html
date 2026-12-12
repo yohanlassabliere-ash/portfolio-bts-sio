@@ -77,7 +77,10 @@
        Contrairement aux autres pages, le décor est ici dans le HTML, car il porte des calques :
        une fissure par réalisation consultée (css/immersion.css section 7, js/apophis.js).
        aria-hidden : purement décoratif, ignoré par les lecteurs d'écran ; les clics le traversent. -->
-  <div class="decor-scene" aria-hidden="true">
+  <!-- data-effacement : "attente" tant que le décor SANS Apophis n'existe pas (Apophis ne s'efface pas,
+       sinon ses blessures disparaîtraient avec lui) ; passer à "actif" quand ce décor sera déposé
+       et branché dans css/immersion.css, section 7 (.decor-scene__cadre). -->
+  <div class="decor-scene" aria-hidden="true" data-effacement="attente">
     <div class="decor-scene__cadre">                <!-- dessous : le décor sans Apophis -->
       <div class="decor-scene__apophis">            <!-- dessus : Apophis, qui s'efface à chaque réalisation vue -->
         <!-- Une image par réalisation. Pour une nouvelle réalisation : ajouter une ligne ici

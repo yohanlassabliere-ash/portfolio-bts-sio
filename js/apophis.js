@@ -80,7 +80,15 @@
      CSS (css/immersion.css, section 7) fait l'effacement sous les yeux de l'examinateur. */
   function effacerApophis(total, avant, apres) {
     var apophis = document.querySelector(".decor-scene__apophis");
+    var decor = document.querySelector(".decor-scene");
     if (!apophis || total === 0) { return; }
+
+    /* Effacement suspendu tant que le décor sans Apophis manque (data-effacement="attente"
+       dans realisations.html) : sinon, seules les blessures s'estomperaient à l'écran. */
+    if (!decor || decor.getAttribute("data-effacement") !== "actif") {
+      apophis.style.opacity = "";
+      return;
+    }
 
     var opaciteAvant = 1 - avant / total;
     var opaciteApres = 1 - apres / total;
