@@ -473,3 +473,18 @@ J'ai appliqué les sections 24 à 26 au code. Aucun visuel n'a été supprimé.
 - Les intitulés thématiques XI et XII reprennent les propositions de la section 25. Yohan doit encore les valider.
 - **Numérotation :** les sections 21 et 22 existent en double, une de Claude et une de ChatGPT. À ne pas confondre.
 - **Tests :** rien n'a encore été vu dans un navigateur.
+
+## 31. Intégration des nouvelles illustrations des heures I et IV — Claude Code, 12 décembre 2026
+
+Yohan a déposé deux illustrations, déjà au format WebP en 1672 × 941. Elles sont branchées en fond plein écran.
+
+| Heure | Nouveau fichier | Page | Remplace |
+|---|---|---|---|
+| I — Première heure (À propos) | `assets/visuels/douat-heure-01-variante-b.webp` (horizon occidental, babouins, section 28, variante B) | `index.html`, derrière la porte et en décor fixe | `panorama-douat.webp` |
+| IV — Ro-Sétaou, domaine de Sokar (Veille) | `assets/visuels/douat-heure-04-ro-setaou.webp` (désert, barque serpent tractée, portes, serpents) | `veille.html` | `domaine-sokar.webp` |
+
+- Les anciennes images restent dans `assets/visuels/`. Pour revenir en arrière, il suffit de changer une ligne dans `css/immersion.css` (section 1) et une dans `css/accueil.css`.
+- Pour l'heure I, seule la variante B a été déposée. La comparaison avec la variante A prévue en section 28 n'a pas eu lieu.
+- Tests : le rendu n'a pas été vu dans un navigateur.
+
+→ Pour Yohan : confirmer la variante B comme image définitive de l'heure I, ou déposer la variante A pour comparer.

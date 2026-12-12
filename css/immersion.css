@@ -36,8 +36,9 @@
      I À propos → IV Veille → VII Réalisations → XI Compétences → XII Contact.
    Pour un nouveau domaine : ajouter une ligne ici, puis la classe sur <body>.
    Une page SANS classe de fond affiche la nuit sombre (#050403) : c'est voulu en attendant l'image. */
-.fond-barque { --fond-image: url("../assets/visuels/panorama-douat.webp"); }   /* I — Première heure (Accueil / À propos) */
-.fond-sokar  { --fond-image: url("../assets/visuels/domaine-sokar.webp"); }    /* IV — Ro-Sétaou, domaine de Sokar (Veille) ; refonte prévue (section 28) */
+.fond-barque { --fond-image: url("../assets/visuels/douat-heure-01-variante-b.webp"); }   /* I — Première heure (Accueil / À propos) : horizon occidental, babouins (section 28, variante B) */
+.fond-sokar  { --fond-image: url("../assets/visuels/douat-heure-04-ro-setaou.webp"); }    /* IV — Ro-Sétaou, domaine de Sokar (Veille) : désert, barque serpent tractée (sections 28-29) */
+/* Anciennes versions, gardées dans assets/visuels/ pour revenir en arrière : panorama-douat.webp (I), domaine-sokar.webp (IV). */
 /* À venir, quand les illustrations seront validées et déposées :
    .fond-apophis (VII, Réalisations), .fond-pesee (XI, Compétences), .fond-roseaux (XII, Contact).
    La Bibliothèque de Thot est retirée du parcours (section 24) : sa classe .fond-thot a été supprimée,
