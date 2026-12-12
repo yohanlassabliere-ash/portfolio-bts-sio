@@ -940,3 +940,11 @@ Retour de Yohan sur téléphone : en portrait, on ne voit que le centre des illu
 ## 58. Police du site : Cormorant Garamond — Claude Code, 12 décembre 2026
 
 Choix de Yohan (option A) : Cormorant Garamond, pour ses courbes souples ; l'italique du nom du lieu donne le côté mystique. Elle remplace Georgia sur les 10 pages : textes, titres, menu, accueil. Elle est chargée depuis Google Fonts (romain 400/500/600, italique 400/500) ; hors ligne, Georgia prend le relais. Le texte courant passe en ivoire doux (`#efe4cc`) et 15 % plus grand, car Cormorant paraît plus petite que Georgia à taille égale. La section 3 (« Police : Georgia ») est donc remplacée par celle-ci. Version des CSS et JS : `?v=20261212-8`.
+
+## 59. Police servie par le site, hors ligne — Claude Code, 12 décembre 2026
+
+Avec l'accord de Yohan, Cormorant Garamond n'est plus chargée depuis Google Fonts : elle est dans le site, pour s'afficher même sans internet le jour de l'oral.
+- `assets/polices/` : 4 fichiers woff2 (romain et italique, chacun en latin et latin étendu ; 33 à 38 Ko) et la licence `OFL.txt` (SIL Open Font License 1.1, libre, à garder avec les fichiers).
+- `css/polices.css` : déclare la police ; un seul fichier par style couvre les graisses 400 à 600.
+- Les 10 pages chargent `css/polices.css` et préchargent le fichier principal ; plus aucun appel à Google.
+- Version des CSS et JS : `?v=20261212-9`.

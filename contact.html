@@ -25,19 +25,18 @@
   <title>Mon champ de roseaux</title>
 
   <!-- Cadre commun des étapes (css/immersion.css) et panneau de navigation latéral (css/menu.css, js/menu.js) -->
-  <!-- Police du site : Cormorant Garamond (choix de Yohan, 2026-12-12), servie par Google Fonts.
-       Si elle ne charge pas (hors ligne), Georgia prend le relais (css : "Cormorant Garamond", Georgia, …). -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
-  <link rel="stylesheet" href="css/immersion.css?v=20261212-8">
-  <link rel="stylesheet" href="css/menu.css?v=20261212-8">
-  <script src="js/menu.js?v=20261212-8" defer></script>
+  <!-- Police du site : Cormorant Garamond, servie par le site (css/polices.css + assets/polices/), sans Google.
+       Préchargée pour s'afficher dès le premier écran ; Georgia en repli. -->
+  <link rel="preload" href="assets/polices/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/polices.css?v=20261212-9">
+  <link rel="stylesheet" href="css/immersion.css?v=20261212-9">
+  <link rel="stylesheet" href="css/menu.css?v=20261212-9">
+  <script src="js/menu.js?v=20261212-9" defer></script>
   <!-- Souffle de sable sur les textes (js/souffle.js) et ambiances animées + transitions entre les heures (js/ambiance.js) -->
-  <script src="js/souffle.js?v=20261212-8" defer></script>
-  <script src="js/ambiance.js?v=20261212-8" defer></script>
+  <script src="js/souffle.js?v=20261212-9" defer></script>
+  <script src="js/ambiance.js?v=20261212-9" defer></script>
   <!-- Note que le visiteur vient d'une autre étape : à son entrée dans la VIIe heure, Apophis sera intact (js/apophis.js) -->
-  <script src="js/apophis.js?v=20261212-8" defer></script>
+  <script src="js/apophis.js?v=20261212-9" defer></script>
 </head>
 
 
