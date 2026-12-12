@@ -32,6 +32,78 @@
   var IMG_L = 1672, IMG_H = 941;     /* taille de toutes les illustrations */
 
   /* ================================================================
+     0. PANORAMIQUE SUR TÉLÉPHONE (choix de Yohan, 2026-12-12)
+        En portrait, l'écran ne montre que le centre de l'illustration. Le visiteur découvre les côtés :
+          a. en INCLINANT le téléphone (gyroscope) : à gauche → côté gauche, à droite → côté droit ;
+             sur iPhone, Safari demande l'autorisation au premier toucher (la porte de l'accueil,
+             un lien, n'importe où) ;
+          b. sinon (refus, pas de capteur, ordinateur) : le décor glisse avec le DÉFILEMENT du texte,
+             du côté gauche (haut de page) vers le côté droit (bas de page).
+        Le résultat est la variable CSS --pan (0 à 1, 0,5 = centre), utilisée par le décor, le décor
+        d'Apophis, la vidéo de transition et les ambiances (cadrer() plus bas).
+        Rien ne change quand l'image tient déjà en largeur (ordinateur, paysage).
+     ================================================================ */
+  var panActuel = 0.5, panCible = 0.5;
+  var gyroActif = false, gyroBase = null;
+  var INCLINAISON_MAX = 22;   /* degrés d'inclinaison pour aller d'un bord à l'autre (± 22°) */
+
+  function debordeEnLargeur() {   /* l'image recadrée est-elle plus large que l'écran ? */
+    var e = Math.max(window.innerWidth / IMG_L, window.innerHeight / IMG_H);
+    return IMG_L * e > window.innerWidth * 1.08;
+  }
+  function borne(v) { return Math.max(0, Math.min(1, v)); }
+
+  /* b. Repli : la position suit le défilement (15 % en haut de page → 85 % en bas) */
+  function panSelonDefilement() {
+    var course = document.documentElement.scrollHeight - window.innerHeight;
+    var p = course > 40 ? window.scrollY / course : 0.5;
+    return course > 40 ? 0.15 + 0.7 * borne(p) : 0.5;
+  }
+
+  /* a. Gyroscope : gamma = inclinaison gauche/droite (portrait). La première mesure sert de position
+     neutre (le visiteur tient son téléphone comme il veut) ; elle se recale au changement d'orientation. */
+  function surOrientation(ev) {
+    if (ev.gamma === null || ev.gamma === undefined) { return; }
+    var angle = (window.screen.orientation && Math.abs(window.screen.orientation.angle) === 90) ? ev.beta : ev.gamma;
+    if (gyroBase === null) { gyroBase = angle; }
+    gyroActif = true;
+    panCible = borne(0.5 + (angle - gyroBase) / (2 * INCLINAISON_MAX));
+  }
+  function ecouterGyroscope() { window.addEventListener("deviceorientation", surOrientation); }
+  window.addEventListener("orientationchange", function () { gyroBase = null; });
+
+  if (window.DeviceOrientationEvent) {
+    ecouterGyroscope();   /* Android : les mesures arrivent sans rien demander */
+    if (typeof window.DeviceOrientationEvent.requestPermission === "function" && debordeEnLargeur()) {
+      /* iPhone / iPad (et Chrome récent) : autorisation demandée pendant un toucher du visiteur ;
+         tant qu'elle n'est pas donnée, aucune mesure n'arrive et le défilement prend le relais */
+      var demander = function () {
+        document.removeEventListener("click", demander, true);
+        window.DeviceOrientationEvent.requestPermission().catch(function () { /* refus : défilement */ });
+      };
+      document.addEventListener("click", demander, true);
+    }
+  }
+
+  /* Départ : directement à la bonne position (pas de glissement au chargement) */
+  if (debordeEnLargeur()) { panActuel = panCible = panSelonDefilement(); }
+
+  /* Mouvement doux : la position rejoint la cible progressivement (pas d'à-coups du capteur) */
+  (function suivre() {
+    if (debordeEnLargeur()) {
+      if (!gyroActif) { panCible = panSelonDefilement(); }
+      panActuel += (panCible - panActuel) * (reduit ? 1 : 0.08);
+    } else {
+      panActuel = 0.5;
+    }
+    var valeur = panActuel.toFixed(4);
+    if (document.documentElement.style.getPropertyValue("--pan") !== valeur) {
+      document.documentElement.style.setProperty("--pan", valeur);
+    }
+    requestAnimationFrame(suivre);
+  })();
+
+  /* ================================================================
      1. LES SCÈNES : ce qui s'anime dans chaque heure
         zones   : déformations de l'image (type "eau", "vent" ou "chaleur", contour en points)
         lueurs  : lumières qui respirent (x, y, rayon, couleur, période en secondes)
@@ -250,7 +322,7 @@
   function cadrer() {
     vw = window.innerWidth; vh = window.innerHeight;
     echelle = Math.max(vw / IMG_L, vh / IMG_H);
-    decalX = (vw - IMG_L * echelle) / 2;
+    decalX = (vw - IMG_L * echelle) * panActuel;   /* cadrage horizontal (section 0) ; 0,5 = centré */
     decalY = (vh - IMG_H * echelle) / 2;
   }
   function ecranX(x) { return decalX + x * echelle; }
@@ -405,7 +477,7 @@
     b.fillStyle = g; b.fillRect(0, 0, 64, 64); return c;
   })();
 
-  var precedent = null, enPause = false;
+  var precedent = null, enPause = false, panDessine = panActuel;
   document.addEventListener("visibilitychange", function () {
     enPause = document.hidden;
     if (!enPause) { precedent = null; requestAnimationFrame(image); }
@@ -416,6 +488,8 @@
     var dt = precedent === null ? 0.016 : Math.min((maintenant - precedent) / 1000, 0.05);
     precedent = maintenant;
     var t = maintenant / 1000;
+    /* Le cadrage a bougé (gyroscope ou défilement, section 0) : on recale lumières, particules et zones */
+    if (panActuel !== panDessine) { panDessine = panActuel; cadrer(); decouperZones(); }
     ctx.clearRect(0, 0, vw, vh);
     /* Scène liée à un élément (Apophis) : les particules suivent son opacité et disparaissent avec lui */
     var force = 1;

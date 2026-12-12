@@ -45,7 +45,7 @@
   document.body.appendChild(canvas);
   var dpr = 1, largeur = 0, hauteur = 0;
   function dimensionner() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, Math.min(window.innerWidth, window.innerHeight) < 700 ? 1.25 : 2);
     largeur = window.innerWidth; hauteur = window.innerHeight;
     canvas.width = Math.round(largeur * dpr); canvas.height = Math.round(hauteur * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -64,7 +64,10 @@
     return c;
   })();
 
-  var DUREE = 1.55;            /* secondes pour qu'une rafale traverse son bloc (prototype : 1,9) */
+  /* TÉLÉPHONE (retour de Yohan, 2026-12-12 : trop long et saccadé) : rafale plus courte, deux fois
+     moins de grains et une toile moins fine, pour garder un mouvement fluide sur un petit processeur. */
+  var TELEPHONE = Math.min(window.innerWidth, window.innerHeight) < 700;
+  var DUREE = TELEPHONE ? 1.1 : 1.55;   /* secondes pour qu'une rafale traverse son bloc (prototype : 1,9) */
   var RAPPORT = DUREE / 1.9;         /* rapport appliqué à tous les temps du prototype */
   var MASQUE_CACHE = "linear-gradient(transparent, transparent)";
   function masquer(el, valeur) { el.style.webkitMaskImage = valeur; el.style.maskImage = valeur; }
@@ -94,7 +97,7 @@
 
     /* Nombre de grains : 785 dans le prototype (trois lignes de titre) ; un petit bloc en reçoit moins */
     var surface = (droite - origine) * h;
-    var nombre = Math.round(borner(surface / 260, 260, 785));
+    var nombre = Math.round(borner(surface / 260, 260, 785) * (TELEPHONE ? 0.45 : 1));
     var graine = 33948 + rafales.length * 7919;
     function hasard() { graine = (Math.imul(graine, 1664525) + 1013904223) >>> 0; return graine / 4294967296; }
     var seuilFin = Math.round(nombre * 0.44);       /* 345 / 785 dans le prototype : gros flocons, puis grains fins */

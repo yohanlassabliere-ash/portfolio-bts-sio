@@ -921,3 +921,18 @@ Correction : le clip reste figé sur sa dernière image pendant le chargement. L
 ## 56. Recharger l'accueil relance aussi le cycle d'Apophis — Claude Code, 12 décembre 2026
 
 Demande de Yohan : F5 sur l'accueil doit aussi remettre Apophis à neuf. Recharger l'accueil ou la liste « Mes réalisations » efface désormais toute la mémoire d'Apophis : à l'entrée suivante en VIIe heure, il est intact, sans cicatrice. Version des CSS et JS : `?v=20261212-6`.
+
+## 57. Téléphone : panoramique du décor au gyroscope, souffle allégé — Claude Code, 12 décembre 2026
+
+Retour de Yohan sur téléphone : en portrait, on ne voit que le centre des illustrations, et le souffle est long et saccadé.
+
+**Panoramique (choix de Yohan : gyroscope, avec repli) :**
+- En inclinant le téléphone vers la gauche ou la droite, on découvre le côté correspondant de l'illustration (±22° d'un bord à l'autre ; la position de départ sert de référence).
+- Sur iPhone, Safari demande l'autorisation au premier toucher (la porte de l'accueil, un lien…).
+- Sans gyroscope ou sans autorisation, le décor glisse avec le défilement du texte : côté gauche en haut de page, côté droit en bas.
+- Le fond, le décor d'Apophis et ses cicatrices, les ambiances, la vidéo I → IV et son image de raccord suivent tous le même cadrage (`--pan`).
+- Rien ne change sur ordinateur.
+
+**Souffle sur téléphone :** rafale plus courte (1,1 s), deux fois moins de grains, toile moins fine.
+
+→ Pour Yohan : essayer sur téléphone, inclinaison et défilement. Le voile de lecture du téléphone est assez dense : à alléger si le décor paraît trop sombre.
