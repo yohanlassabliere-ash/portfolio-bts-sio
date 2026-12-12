@@ -16,6 +16,8 @@
         si son coup a été porté. La PREMIÈRE fois, elle reçoit un éclat (classe est-nouvelle).
      3. Les deux fissures restent si les deux fiches ont été vues ; revoir une fiche
         ne crée pas de nouvelle blessure.
+     3b. Apophis s'efface d'autant : quand toutes les réalisations ont été vues, il a disparu
+        (souhait de Yohan, 2026-12-12). Voir effacerApophis() plus bas.
      4. Bouton Retour du navigateur : la page peut revenir depuis le cache sans se recharger.
         L'événement "pageshow" relit l'état à chaque affichage, même dans ce cas.
 
@@ -46,10 +48,14 @@
     ecrire(fiche, "portee");
   }
 
-  /* --- 2. Sur la liste : afficher les blessures --- */
+  /* --- 2. Sur la liste : afficher les blessures, puis effacer Apophis d'autant --- */
   function afficherBlessures() {
     var blessures = document.querySelectorAll(".blessure[data-blessure]");
-    for (var i = 0; i < blessures.length; i++) {
+    var total = blessures.length;   /* nombre de réalisations = nombre de coups pour l'abattre */
+    var dejaVues = 0;               /* coups montrés lors d'une visite précédente */
+    var nouvelles = 0;              /* coups portés depuis la dernière visite de la liste */
+
+    for (var i = 0; i < total; i++) {
       var img = blessures[i];
       var cle = img.getAttribute("data-blessure");
       var etat = lire(cle);
@@ -58,10 +64,32 @@
       if (etat === "portee") {
         img.classList.add("est-infligee", "est-nouvelle");   /* le coup vient d'être porté : éclat */
         ecrire(cle, "vue");
+        nouvelles++;
       } else if (etat === "vue") {
         img.classList.add("est-infligee");                    /* déjà vue : la fissure reste */
+        dejaVues++;
       }
     }
+
+    effacerApophis(total, dejaVues, dejaVues + nouvelles);
+  }
+
+  /* --- 3. Effacement progressif d'Apophis ---
+     Opacité = 1 − (coups portés / total). Avec 2 réalisations : 1, puis 0,5, puis 0 (disparu).
+     On part de l'opacité de la visite précédente, puis on passe à la nouvelle : la transition
+     CSS (css/immersion.css, section 7) fait l'effacement sous les yeux de l'examinateur. */
+  function effacerApophis(total, avant, apres) {
+    var apophis = document.querySelector(".decor-scene__apophis");
+    if (!apophis || total === 0) { return; }
+
+    var opaciteAvant = 1 - avant / total;
+    var opaciteApres = 1 - apres / total;
+
+    apophis.style.transition = "none";            /* 1. se placer sans animation à l'état précédent */
+    apophis.style.opacity = String(opaciteAvant);
+    void apophis.offsetWidth;                     /*    (oblige le navigateur à appliquer ce départ) */
+    apophis.style.transition = "";                /* 2. rendre la transition du CSS */
+    apophis.style.opacity = String(opaciteApres); /* 3. et laisser Apophis s'effacer jusqu'au nouvel état */
   }
 
   /* "pageshow" se déclenche au premier affichage ET au retour depuis le cache du navigateur */

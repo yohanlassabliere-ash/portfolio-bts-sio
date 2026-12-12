@@ -154,17 +154,38 @@ body.immersif th { color: #f0c060; font-weight: 600; border-bottom-color: #f0c06
   height: max(100vh, calc(100vw * 941 / 1672));
   width: max(100cqw, calc(100cqh * 1672 / 941));    /* le plus grand des deux : l'écran est toujours couvert */
   height: max(100cqh, calc(100cqw * 941 / 1672));
+  /* COUCHE DU DESSOUS : le décor SANS Apophis, révélé à mesure qu'il disparaît.
+     ⚠ Cette image n'existe pas encore. En attendant, on met le même décor AVEC Apophis :
+     le mécanisme tourne, mais on ne voit pas le serpent s'effacer.
+     Quand l'image sans Apophis sera déposée (même cadrage, 1672 × 941), remplacer l'adresse
+     ci-dessous par la sienne, par exemple "../assets/visuels/douat-heure-07-sans-apophis.webp". */
   background: url("../assets/visuels/douat-heure-07-apophis-maat-sans-lance.webp") center / 100% 100% no-repeat;
 }
+
+/* COUCHE DU DESSUS : Apophis (le décor complet) et ses blessures.
+   Son opacité baisse à chaque réalisation vue : 2 réalisations → 100 %, puis 50 %, puis 0 %.
+   js/apophis.js calcule la valeur ; la transition rend l'effacement progressif (2,5 s). */
+.decor-scene__apophis {
+  position: absolute;
+  inset: 0;
+  background: url("../assets/visuels/douat-heure-07-apophis-maat-sans-lance.webp") center / 100% 100% no-repeat;
+  transition: opacity 2.5s ease-in-out 0.6s;        /* 0,6 s d'attente : on voit d'abord le coup, puis il s'efface */
+}
+
 /* Le voile de lecture (section 4) passe PAR-DESSUS l'image et les blessures */
 .decor-scene::after { content: ""; position: absolute; inset: 0; background: var(--fond-voile, transparent); }
 
 /* Une blessure : cachée tant que la fiche correspondante n'a pas été consultée */
 .blessure { position: absolute; display: none; }
 .blessure.est-infligee { display: block; }
-/* Position = x / 1672, y / 941, largeur / 1672, hauteur / 941 (placement.json) */
-.blessure--nexi { left: calc(761 / 1672 * 100%); top: calc(580 / 941 * 100%); width: calc(59 / 1672 * 100%); height: calc(69 / 941 * 100%); }
-.blessure--enquete-soc { left: calc(1105 / 1672 * 100%); top: calc(605 / 941 * 100%); width: calc(72 / 1672 * 100%); height: calc(69 / 941 * 100%); }
+/* Position = x / 1672, y / 941, largeur / 1672, hauteur / 941.
+   Taille AGRANDIE 2,5 fois autour du centre donné par placement.json (retour de Yohan :
+   les fissures ne couvraient qu'une ou deux écailles). Pour changer la taille, garder le même
+   centre : nouvelle largeur = largeur d'origine × facteur, et x = centre − nouvelle largeur / 2.
+     Nexi : centre (790.5 ; 614.5), d'origine 59 × 69  → 147.5 × 172.5
+     SOC  : centre (1141 ; 639.5),  d'origine 72 × 69  → 180 × 172.5 */
+.blessure--nexi { left: calc(716.75 / 1672 * 100%); top: calc(528.25 / 941 * 100%); width: calc(147.5 / 1672 * 100%); height: calc(172.5 / 941 * 100%); }
+.blessure--enquete-soc { left: calc(1051 / 1672 * 100%); top: calc(553.25 / 941 * 100%); width: calc(180 / 1672 * 100%); height: calc(172.5 / 941 * 100%); }
 
 /* Le coup qui vient d'être porté (première fois seulement) : un éclat bref, puis la fissure reste.
    Elle est visible tout de suite ; l'éclat ne fait que la souligner. */
@@ -176,6 +197,7 @@ body.immersif th { color: #f0c060; font-weight: 600; border-bottom-color: #f0c06
 }
 @media (prefers-reduced-motion: reduce) {
   .blessure.est-nouvelle { animation: none; }       /* mouvement réduit : la fissure apparaît, sans éclat */
+  .decor-scene__apophis { transition: none; }       /* et Apophis passe directement à sa nouvelle opacité */
 }
 
 

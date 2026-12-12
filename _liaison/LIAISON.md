@@ -510,3 +510,28 @@ Yohan a déposé deux illustrations, déjà au format WebP en 1672 × 941. Elles
   - En grand écran, la fissure Nexi se trouve derrière la colonne de texte de la liste, sous le voile sombre : elle y est moins visible.
 
 → Pour Yohan : essayer le parcours en ligne (ouvrir une fiche, revenir, constater la fissure) et dire si la fissure Nexi est assez visible.
+
+## 33. Apophis : blessures agrandies et effacement progressif — Claude Code, 12 décembre 2026
+
+Retour de Yohan après essai en ligne : les fissures sont trop petites, elles couvrent à peine une ou deux écailles. De plus, Apophis doit s'effacer à chaque réalisation vue, jusqu'à disparaître complètement quand l'examinateur les a toutes consultées.
+
+**Ce qui est fait dans le code :**
+- **Fissures agrandies 2,5 fois,** autour du centre donné par `placement.json` (`css/immersion.css`, section 7). Les PNG d'origine font environ 60 × 70 px : agrandis, ils restent nets sur téléphone mais deviennent un peu flous sur grand écran.
+- **Mécanisme d'effacement :** le décor a maintenant deux couches.
+  - En dessous, le décor sans Apophis.
+  - Au-dessus, le décor complet avec ses fissures, dont l'opacité vaut 1 − coups portés / nombre de réalisations. Avec deux réalisations, elle passe de 100 % à 50 %, puis à 0 %.
+  - À chaque retour sur la liste, le coup apparaît, puis Apophis s'efface en 2,5 s. Ce calcul est dans `js/apophis.js`, fonction `effacerApophis`.
+  - Le total s'adapte tout seul si une réalisation est ajoutée.
+
+**Ce qui manque : le décor SANS Apophis.** Aucun fichier déposé n'en contient. `douat-heure-07-apophis-lit-sec.webp` montre le même serpent. Les calques `apophis-tete` et `apophis-anneaux` ne découpent qu'une partie du corps, si bien que les boucles du fond resteraient visibles. Tant que ce décor manque, la couche du dessous reprend la même image, et l'effacement ne se voit pas.
+
+Image attendue :
+- même scène, même cadrage et même taille (1672 × 941), avec Rê faucon, Maât, Seth et la barque à l'identique ;
+- Apophis entièrement retiré : le désert et les falaises sombres apparaissent là où il se trouvait ;
+- nom suggéré : `assets/visuels/douat-heure-07-sans-apophis.webp`.
+
+Une fois l'image déposée, il suffit de changer une adresse dans `css/immersion.css`, section 7 (`.decor-scene__cadre`).
+
+Facultatif : des fissures en plus haute définition, d'environ 150 × 170 px, rendraient mieux sur grand écran. Le format reste un PNG transparent, sur le même centre.
+
+→ Pour ChatGPT : produire avec Yohan le décor de la VIIe heure sans Apophis, au cadrage strictement identique.

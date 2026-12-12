@@ -78,11 +78,16 @@
        une fissure par réalisation consultée (css/immersion.css section 7, js/apophis.js).
        aria-hidden : purement décoratif, ignoré par les lecteurs d'écran ; les clics le traversent. -->
   <div class="decor-scene" aria-hidden="true">
-    <div class="decor-scene__cadre">
-      <img class="blessure blessure--nexi" data-blessure="nexi"
-           src="assets/visuels/apophis/blessures-statiques/blessure-nexi.png" alt="">
-      <img class="blessure blessure--enquete-soc" data-blessure="enquete-soc"
-           src="assets/visuels/apophis/blessures-statiques/blessure-enquete-soc.png" alt="">
+    <div class="decor-scene__cadre">                <!-- dessous : le décor sans Apophis -->
+      <div class="decor-scene__apophis">            <!-- dessus : Apophis, qui s'efface à chaque réalisation vue -->
+        <!-- Une image par réalisation. Pour une nouvelle réalisation : ajouter une ligne ici
+             (et sa position dans css/immersion.css, section 7), et data-blessure sur sa fiche.
+             Le nombre total de blessures sert à calculer l'effacement d'Apophis. -->
+        <img class="blessure blessure--nexi" data-blessure="nexi"
+             src="assets/visuels/apophis/blessures-statiques/blessure-nexi.png" alt="">
+        <img class="blessure blessure--enquete-soc" data-blessure="enquete-soc"
+             src="assets/visuels/apophis/blessures-statiques/blessure-enquete-soc.png" alt="">
+      </div>
     </div>
   </div>
 
