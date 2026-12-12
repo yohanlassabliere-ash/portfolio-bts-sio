@@ -242,3 +242,9 @@ Cette section complète et prime sur les dispositions contradictoires antérieur
 - Aperçu MP4 local vérifié par Claude : 1,49 Mo, 3 s, 90 images, 1280 × 720, 30 fps, lecture intégrale sans erreur. À 1,5 s, large bande verticale beige unie. Intégrité technique confirmée par Claude, qualité esthétique non validée. ChatGPT propose de ne pas l'intégrer telle quelle.
 - docs/consignes-en-cours.md contient encore l'ancien brief Réalisations. Récupérer le document de liaison actualisé avant toute intégration ; rapprocher les consignes locales sans écraser les fichiers non suivis.
 - Aucun changement de code demandé dans ce commit documentaire. Prochaine étape : cadrage visuel et ordre de traversée avec Yohan, puis brief d'intégration validé.
+
+## 12. Mouvement de traversée du panorama — 12 décembre 2026
+
+**Souhait exprimé par Yohan :** animer les falaises latérales du panorama validé de la barque pour donner la sensation d'avancer sur le fleuve, en cohérence avec la traversée. Conserver la scène et son identité visuelle.
+
+**Proposition technique à valider sur aperçu :** parallaxe en profondeur ; falaises proches défilant lentement vers les bords, reliefs éloignés moins mobiles, horizon quasi stable, eau animée, barque et divinités relativement stables avec éventuellement un balancement léger. Éviter un zoom uniforme de toute l'image, les déformations des personnages, les raccords de boucle visibles et tout déplacement du texte HTML. Une image unique ne contient pas les zones occultées : un rendu vidéo image-vers-vidéo ou des calques séparés peuvent être nécessaires. Tester la boucle, le cadrage mobile, le poids et le mode mouvement réduit. Le mouvement doit rester discret pour le jury. L'outil et la méthode définitive restent à choisir après comparaison des rendus ; Gemini est envisagé avec Yohan, sans accès ni génération confirmés à ce stade. Aucun code ni visuel modifié dans ce commit documentaire.
