@@ -240,6 +240,7 @@
     });
     attente.observe(panorama, { attributes: true, attributeFilter: ["class"] });
   } else {
-    setTimeout(demarrer, 250);   /* laisse le décor s'afficher */
+    /* laisse le décor s'afficher ; après la vidéo I → IV, attend la fin du fondu (css/immersion.css 9e) */
+    setTimeout(demarrer, document.documentElement.classList.contains("arrivee-video") ? 1500 : 250);
   }
 })();

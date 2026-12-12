@@ -909,3 +909,11 @@ Retour de Yohan : une fois Apophis disparu, il restait disparu même après F5. 
 Vérifié dans Chrome (ordinateur) : clic, lecture, arrivée sur la Veille avec la dernière image raccord. Reste à juger sur téléphone en portrait.
 
 → Pour Yohan : essayer la traversée I → IV en ligne, sur ordinateur et téléphone. → Pour Work : les transitions IV → VII, VII → XI et XI → XII gardent pour l'instant leurs voiles ; un clip par passage peut être branché de la même façon (`VIDEOS` dans `js/ambiance.js`).
+
+## 55. Raccord entre la fin du clip I → IV et la Veille — Claude Code, 12 décembre 2026
+
+Retour de Yohan : la fin du clip « sautait » vers la page. Trois écarts en cause : le chargement de la page, le voile de lecture de la Veille (absent du clip) et une flamme plus grande et plus claire dans la dernière image du clip que dans le décor. Le cadrage, lui, est identique.
+
+Correction : le clip reste figé sur sa dernière image pendant le chargement. La Veille affiche cette même image dès son premier affichage (`assets/visuels/animations-douat/transition-i-iv-derniere-image.webp`, extraite du clip ; le MP4 n'est pas modifié), puis la fond en 1,4 s dans la page. Le souffle révèle ensuite le titre. Le fondu est en CSS pur : il se fait même si un script échoue.
+
+→ Pour Work : si d'autres clips de transition arrivent, prévoir une dernière image la plus proche possible du décor d'arrivée (flamme, lumière) ; le même raccord sera appliqué.

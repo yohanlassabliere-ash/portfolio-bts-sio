@@ -570,8 +570,25 @@ html.traversee-en-cours body > header {
 }
 .traversee-video__passer:hover, .traversee-video__passer:focus-visible { background: rgba(40, 26, 12, 0.9); outline: 2px solid #f0c060; outline-offset: 3px; }
 
+/* 9e. Raccord vidéo → page (retour de Yohan : « ça saute » à la fin du clip I → IV).
+   Au départ, le clip reste figé sur sa dernière image pendant le chargement de la Veille.
+   À l'arrivée, cette même image (transition-i-iv-derniere-image.webp, extraite du clip) couvre
+   l'écran dès le premier affichage, puis se fond en 1,4 s dans la page : le voile de lecture,
+   la flamme et la lumière du décor apparaissent progressivement, puis le souffle révèle le titre.
+   Animation 100 % CSS : même si un script échoue, l'image s'efface toujours. */
+html.arrivee-video::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 96;
+  pointer-events: none;
+  background: #050403 url("../assets/visuels/animations-douat/transition-i-iv-derniere-image.webp") center / cover no-repeat;
+  animation: arrivee-fondu 1.4s ease-in-out 0.25s forwards;
+}
+@keyframes arrivee-fondu { to { opacity: 0; visibility: hidden; } }
 /* Mouvement réduit : ni voile ni effacement (navigation directe), ni animation d'ambiance */
 @media (prefers-reduced-motion: reduce) {
   .traversee-voile, .traversee-video, .ambiance-zone, .ambiance-toile { display: none; }
+  html.arrivee-video::after { display: none; }
   html.traversee-en-cours main, html.traversee-en-cours footer, html.traversee-en-cours body > header { opacity: 1; }
 }

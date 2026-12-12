@@ -219,7 +219,9 @@
     requestAnimationFrame(function () { bloc.classList.add("est-visible"); });
     passer.focus({ preventScroll: true });
 
-    video.addEventListener("ended", function () { partir("video"); });   /* fin du clip : la Veille s'ouvre */
+    /* Fin du clip : la vidéo reste figée sur sa dernière image (le navigateur la garde à l'écran
+       pendant le chargement de la Veille), puis la Veille reprend cette image et la fond (css 9e) */
+    video.addEventListener("ended", function () { video.pause(); partir("video"); });
     video.addEventListener("error", function () { partir("tenebres"); });  /* fichier introuvable : direct */
     var lecture = video.play();
     if (lecture && lecture.catch) { lecture.catch(function () { partir("tenebres"); }); }
