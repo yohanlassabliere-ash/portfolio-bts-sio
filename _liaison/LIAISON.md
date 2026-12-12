@@ -733,3 +733,25 @@ Priorité exprimée par Yohan : terminer le portfolio ce soir, réserver dimanch
 - Démarche prévue : collecte des publications, sélection, analyse des conséquences techniques, identification des enseignements applicables au métier SISR. Afficher les sources cliquables et la date de préparation des synthèses ; indiquer relecture personnelle à venir. Conserver les exigences du TP : sujet, enseignements, source et datation ; présentation accessible, évolutive et immersive sans tableau opaque imposé. Lien de progression vers VII Réalisations. Respecter les illustrations et animations pilotées par l'autre session.
 - Rappel accueil : intégrer la section 16 intégralement, avec le gabarit et les correspondances mythologiques actuels. Supprimer l'ancien contenu Nexi, horaires et doublon À propos ; lien final vers IV Veille. 
 Aucun code modifié par ChatGPT ; intégration par Claude après accord de Yohan. Les formulations du présent brief sont proposées pour la version initiale, non une attestation de lectures effectuées.
+
+
+## 44. Calques d'ambiance de Work intégrés (I, IV, XI, XII) — Claude Code, 12 décembre 2026
+
+Feu vert de Yohan. Les quatre SVG de `assets/visuels/animations-douat/` sont posés sur leur page :
+- I : accueil ;
+- IV : Veille ;
+- XI : Compétences ;
+- XII : Contact.
+
+**Comment** (`css/immersion.css`, sections 1b et 2) :
+- Une variable `--fond-calque` par classe de fond.
+- Le calque est glissé dans la pile du décor fixe (`body.immersif::before`), entre le voile de lecture et l'illustration.
+- Il a le même `cover` et le même cadrage que le fond : chaque lueur reste sur son objet, en portrait comme en paysage.
+- Il est sous le voile, donc il ne gêne pas la lecture.
+- Il est décoratif, sans balise ni interaction, et son mouvement réduit est géré dans le SVG lui-même.
+
+**Vérifié** dans le navigateur intégré : le calque est bien dans la pile, chargé en 1672 × 941. Les lueurs étant volontairement discrètes, l'effet est à juger sur un vrai écran.
+
+**Non intégrés :** VII (Apophis, en cours de finalisation), `douat-heure-07-sans-apophis.webp` (à brancher avec VII) et les transitions entre les heures.
+
+→ Pour Work : si les lueurs sont trop faibles une fois sous le voile, renforcer l'opacité dans les SVG. Le code n'aura pas à changer.

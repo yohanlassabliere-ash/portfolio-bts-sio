@@ -22,6 +22,7 @@
 
    PLAN DU FICHIER
      1. Les illustrations de chaque domaine
+     1b. Les calques d'ambiance animés (Work), posés sur l'illustration
      2. Le décor plein écran (body::before)
      3. Le texte posé sur le décor
      4. Les voiles de lecture, page par page
@@ -43,6 +44,21 @@
 .fond-apophis { --fond-image: url("../assets/visuels/douat-heure-07-apophis-maat-sans-lance.webp"); }   /* VII — Apophis (fiches de réalisation) */
 .fond-pesee  { --fond-image: url("../assets/visuels/douat-heure-11-pesee-du-coeur-raccord.webp"); }   /* XI — La pesée du cœur (Compétences) */
 .fond-roseaux { --fond-image: url("../assets/visuels/douat-heure-12-champs-de-roseaux-khepri-vertical.webp"); }   /* XII — Les champs de roseaux, Khépri (Contact) */
+/* ----- 1b. CALQUES D'AMBIANCE ANIMÉS (réalisés par Work : assets/visuels/animations-douat/README.md) -----
+   Chaque calque est un SVG TRANSPARENT de 1672 × 941, comme l'illustration : lueurs, reflets, poussière.
+   Ses animations sont écrites DANS le SVG et tournent seules, en boucle lente.
+   Il est glissé dans la pile du décor (section 2), entre le voile de lecture et l'illustration :
+     - même taille (cover) et même cadrage que le fond, donc chaque lueur reste sur son objet,
+       quelle que soit la taille de l'écran ;
+     - sous le voile, donc il ne gêne pas la lecture ; décoratif, il n'est pas lu par les lecteurs d'écran.
+   En mouvement réduit, le SVG coupe lui-même ses animations et devient invisible (media query interne).
+   Pour retirer un calque : supprimer sa ligne ci-dessous, le fond reste intact.
+   VII (Apophis) : reporté, l'heure est en cours de finalisation. */
+.fond-barque  { --fond-calque: url("../assets/visuels/animations-douat/heure-01-horizon.svg"); }   /* I : reflets du soleil, halo, poussière */
+.fond-sokar   { --fond-calque: url("../assets/visuels/animations-douat/heure-04-sokar.svg"); }     /* IV : reflets de feu, grains de poussière */
+.fond-pesee   { --fond-calque: url("../assets/visuels/animations-douat/heure-11-pesee.svg"); }     /* XI : lueur du cœur et de la plume, poussière dorée */
+.fond-roseaux { --fond-calque: url("../assets/visuels/animations-douat/heure-12-roseaux.svg"); }   /* XII : lueurs sur Khépri et le soleil, reflets, poussière */
+
 /* Anciennes versions, gardées dans assets/visuels/ pour revenir en arrière : panorama-douat.webp (I), domaine-sokar.webp (IV). */
 /* À venir, quand les illustrations seront validées et déposées :
    aucune : les cinq étapes ont leur illustration (I, IV, VII, XI, XII).
@@ -68,6 +84,7 @@ body.immersif::before {
   z-index: -1;                           /* derrière tout le contenu */
   background:
     var(--fond-voile, linear-gradient(transparent, transparent)),   /* voile de lecture (section 4) */
+    var(--fond-calque, none) var(--fond-cadrage, center) / cover no-repeat, /* calque d'ambiance animé (section 1b) */
     var(--fond-image) var(--fond-cadrage, center) / cover no-repeat, /* l'illustration */
     #050403;
 }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941">
+<style>
+@keyframes breathe { 0%,100% { opacity:.28 } 50% { opacity:.83 } }
+@keyframes drift { 0% { opacity:0; transform:translate(0,0) } 25% { opacity:.72 } 75% { opacity:.42 } 100% { opacity:0; transform:translate(42px,-12px) } }
+@keyframes ripple { 0%,100% { opacity:.18; transform:translateX(-4px) } 50% { opacity:.56; transform:translateX(6px) } }
+.pulse { animation:breathe 8s ease-in-out infinite }
+.slow { animation-duration:11s; animation-delay:-3s }
+.drift { animation:drift 13s linear infinite }
+.late { animation-delay:-7s }
+.ripple { animation:ripple 7s ease-in-out infinite }
+@media(prefers-reduced-motion:reduce) { .pulse,.drift,.ripple { animation:none; opacity:0 } }
+</style>
+<defs><radialGradient id="warm"><stop stop-color="#ffce78" stop-opacity=".19"/><stop offset="1" stop-color="#ffad44" stop-opacity="0"/></radialGradient><radialGradient id="coal"><stop stop-color="#ff5c32" stop-opacity=".54"/><stop offset="1" stop-color="#921a0d" stop-opacity="0"/></radialGradient></defs>
+<ellipse class="pulse slow" cx="929" cy="454" rx="76" ry="55" fill="url(#warm)"/>
+<g class="ripple" fill="none" stroke="#ffd293" stroke-opacity=".46" stroke-linecap="round"><path d="M892 521q24 2 50 0m-65 32q41 3 75 0m-56 34q24 2 49 0m-38 36h41"/><path d="M863 659q56 3 99 0m-79 32q53 1 77 0"/></g>
+<g class="drift" fill="#ecad6e" fill-opacity=".4"><circle cx="710" cy="450" r="1"/><circle cx="787" cy="455" r="1.3"/><circle cx="1003" cy="462" r="1"/><circle cx="1087" cy="460" r=".9"/></g>
+</svg>
