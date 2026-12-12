@@ -881,3 +881,9 @@ Retours de Yohan après essai en ligne, et arbitrage qu'il m'a confié :
 - **Recul de la tête sans image fantôme :** les extraits de texture déplacés laissaient voir l'original dessous. Ils sont remplacés par une copie opaque de la zone, déformée par un filtre SVG (déformation maximale sur la tête, nulle sur les bords fondus). Même principe pour la respiration des anneaux. Les fichiers `apophis-*-texture.webp` restent dans le dossier de Work, non utilisés.
 
 → Pour Work : un détourage de la tête permettrait un mouvement plus ample ; la déformation actuelle suffit pour un recul d'environ 10 px. → Pour Yohan : essayer le cycle en ligne.
+
+## 51. Numéro de version sur les fichiers CSS et JS — Claude Code, 12 décembre 2026
+
+Yohan voyait encore l'ancienne version d'Apophis après publication : GitHub Pages autorise les navigateurs à garder les fichiers 10 minutes. Les dix pages appellent désormais leurs CSS et JS avec un numéro de version (`?v=20261212-2`). À chaque publication qui modifie un CSS ou un JS, ce numéro est augmenté dans toutes les pages : le navigateur reprend alors les nouveaux fichiers. Aucun changement visuel.
+
+→ Pour toutes les sessions qui publient : augmenter le numéro `?v=` quand un CSS ou un JS change.
