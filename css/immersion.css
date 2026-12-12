@@ -678,6 +678,10 @@ html.arrivee-video::after {
 html.arrivee-video--iv-vii::after {
   background-image: url("../assets/visuels/animations-douat/transition-iv-vii-derniere-image.webp");
 }
+/* Arrivée sur les Compétences par le clip VII → XI (2026-12-13) */
+html.arrivee-video--vii-xi::after {
+  background-image: url("../assets/visuels/animations-douat/transition-vii-xi-derniere-image.webp");
+}
 /* 9f. CLÔTURE DE LA TRAVERSÉE (page Contact, js/accomplissement.js)
    « Achever la traversée » : un halo doré part du soleil levant (vers le centre du décor, un peu
    au-dessus de l'horizon), grandit jusqu'à couvrir l'écran, puis l'écran final « L'accomplissement »

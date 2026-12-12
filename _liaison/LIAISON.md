@@ -1097,3 +1097,9 @@ Yohan a déposé deux clips Gemini dans `assets/visuels/`. Ils sont intégrés, 
 Restent en attente de Gemini : VII → XI et XI → XII.
 
 Version des CSS et JS : `?v=20261213-5`.
+
+## 69. VII → XI en vidéo — Claude Code, 13 décembre 2026
+
+Troisième clip Gemini intégré : `animations-douat/transition-vii-xi-gemini.mp4`, 10 s, sans le son. Il se lance au clic sur « Continuer la traversée » des Réalisations : Seth face à Apophis, un mur de pierre passe devant, puis la salle de la pesée du cœur. Sa dernière image est le décor des Compétences, qui s'ouvre dessus sans saut (raccord `transition-vii-xi-derniere-image.webp`), puis le souffle révèle le texte.
+
+Seule XI → XII attend encore son clip. Version des CSS et JS : `?v=20261213-6`.

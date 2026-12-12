@@ -220,7 +220,7 @@
     var cible = (lien.getAttribute("href") || "").split("#")[0];
     var type = TYPES[cible];
     if (!type) { return; }
-    if (VIDEOS[cible] && lireVideo(e, lien, VIDEOS[cible])) { return; }   /* I → IV et IV → VII : vidéo (section 3b) */
+    if (VIDEOS[cible] && lireVideo(e, lien, VIDEOS[cible])) { return; }   /* I → IV, IV → VII et VII → XI : vidéo (section 3b) */
     e.preventDefault();
     try { window.sessionStorage.setItem(CLE_TRANSITION, type); } catch (err) { /* ignoré */ }
     document.documentElement.classList.add("traversee-en-cours");   /* l'interface s'efface (css section 9) */
@@ -245,7 +245,10 @@
      Réalisations (douat-heure-07-apophis-maat-sans-lance.webp). Même mécanique que I → IV. */
   var VIDEOS = {
     "veille.html": "assets/visuels/animations-douat/transition-i-iv-gemini.mp4",
-    "realisations.html": "assets/visuels/animations-douat/transition-iv-vii-gemini.mp4"
+    "realisations.html": "assets/visuels/animations-douat/transition-iv-vii-gemini.mp4",
+    /* VII → XI (ajout 2026-12-13) : clip Gemini de 10 s : Seth face à Apophis, un mur de pierre passe
+       devant, puis la salle de la pesée du cœur (dernière image = décor des Compétences) */
+    "competences.html": "assets/visuels/animations-douat/transition-vii-xi-gemini.mp4"
   };
 
   /* Images dont la page d'arrivée a besoin dès son premier affichage : la dernière image du clip
@@ -260,6 +263,10 @@
     "realisations.html": [
       "assets/visuels/animations-douat/transition-iv-vii-derniere-image.webp",
       "assets/visuels/douat-heure-07-apophis-maat-sans-lance.webp"
+    ],
+    "competences.html": [
+      "assets/visuels/animations-douat/transition-vii-xi-derniere-image.webp",
+      "assets/visuels/douat-heure-11-pesee-du-coeur-raccord.webp"
     ]
   };
   function prechargerImages(liste) {
