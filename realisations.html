@@ -3,18 +3,19 @@
 
 <!--
   ================================================================
-  PAGE    : realisations.html (« Mes réalisations » = la Quatrième heure de la nuit, domaine de Sokar)
+  PAGE    : realisations.html (« Mes réalisations » = la Septième heure de la nuit, l'affrontement contre Apophis)
   AUTEUR  : Yohan Lassablière (code intégré avec Claude, 2026-12-12)
   STYLE   : css/realisations.css (page) et css/menu.css (panneau de navigation)
   SCRIPT  : js/menu.js (confort du menu : Échap, clic à côté)
-  IMAGE   : assets/visuels/domaine-sokar.webp, en FOND PLEIN ÉCRAN (css/immersion.css,
-            classes "immersif fond-sokar" sur <body>). Jamais en bandeau (LIAISON, section 19).
+  IMAGE   : pas encore d'illustration pour la VIIe heure (Apophis) : fond de nuit sombre.
+            Quand elle sera prête : classe "fond-apophis" sur <body> (css/immersion.css).
+            Toujours en FOND PLEIN ÉCRAN, jamais en bandeau (LIAISON, section 19).
   SAUVEGARDES : docs/sauvegarde-2026-12-12/ puis docs/sauvegarde-2026-12-12-c/
 
   TRAVERSÉE (brief du 2026-12-12) : la porte de l'accueil s'ouvre directement sur
   cette page. Les textes se révèlent un par un, par un balayage de sable
   (css/realisations.css, section 5b), dans cet ordre :
-    a. « Quatrième heure de la nuit » + « Le domaine de Sokar »   classe apparition--1 (LIAISON section 14)
+    a. « Septième heure de la nuit » + « L'affrontement contre Apophis »   classe apparition--1 (LIAISON section 24)
     b. « Mes réalisations »                  classe apparition--2
     c. « Atelier Nexi : Infection »          classe apparition--3
     d. « Enquête SOC »                       classe apparition--4
@@ -24,8 +25,8 @@
   PLAN DE LA PAGE
     1. head   : réglages invisibles pour le navigateur
     2. header : le menu (panneau latéral ouvrant)
-    3. décor plein écran du domaine de Sokar (via css/immersion.css)
-    4. main   : la Quatrième heure, le titre et les deux lignes cliquables
+    3. décor plein écran de la VIIe heure (via css/immersion.css ; nuit sombre en attendant)
+    4. main   : la Septième heure, le titre et les deux lignes cliquables
     5. footer : copyright
 
   RÈGLES DU COURS
@@ -51,7 +52,9 @@
 </head>
 
 
-<body class="page-liste immersif fond-sokar">
+<!-- VII — Apophis (LIAISON, section 24) : chaque réalisation est un coup porté au serpent.
+     Pas encore de classe de fond : ajouter "fond-apophis" quand l'illustration sera prête. -->
+<body class="page-liste immersif">
 
   <!-- ===== 2. HEADER : le menu, même bloc sur chaque page =====
        Plus de bandeau horizontal : un cartouche « Menu » ouvre un panneau latéral. -->
@@ -70,7 +73,7 @@
     </details>
   </header>
 
-  <!-- ===== 3. DÉCOR : le domaine de Sokar couvre tout l'écran, derrière le contenu =====
+  <!-- ===== 3. DÉCOR : la VIIe heure couvrira tout l'écran, derrière le contenu =====
        Il n'est pas dans le HTML : c'est le fond fixe posé par css/immersion.css. -->
 
 
@@ -78,7 +81,7 @@
   <!-- ===== 4. MAIN : chaque élément porte sa classe d'apparition (ordre a, b, c, d) ===== -->
   <main>
     <!-- L'heure de la nuit + ce à quoi elle correspond dans la traversée de la Douât -->
-    <p class="heure apparition apparition--1">Quatrième heure de la nuit <span class="heure__lieu">Le domaine de Sokar</span></p>
+    <p class="heure apparition apparition--1">Septième heure de la nuit <span class="heure__lieu">L'affrontement contre Apophis</span></p>
     <!-- Titre principal de la page (h1) : il manquait jusqu'ici -->
     <h1 class="apparition apparition--2">Mes réalisations</h1>
 
@@ -99,8 +102,8 @@
       </li>
     </ul>
 
-    <!-- SUITE DE LA TRAVERSÉE (LIAISON, sections 17 et 20) : après le domaine de Sokar vient
-         la Pesée du cœur (Compétences), tant que l'étape Cybersécurité (VII — Apophis) n'existe pas.
+    <!-- SUITE DE LA TRAVERSÉE (LIAISON, sections 25 et 26) : après la VIIe heure (Apophis) vient
+         la XIe heure, la Pesée du cœur (Compétences).
          Il apparaît en 5e, après « Enquête SOC » (classe apparition--5). Facultatif : le menu
          permet toujours d'aller ailleurs. -->
     <nav class="traversee traversee--seul apparition apparition--5" aria-label="Suite de la traversée">

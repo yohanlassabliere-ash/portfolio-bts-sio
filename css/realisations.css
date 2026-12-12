@@ -57,9 +57,9 @@ main a:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
 
 
 /* ===== 4. DISPOSITION DE LA PAGE LISTE SUR LE DÉCOR ===== */
-/* Le domaine de Sokar couvre tout l'écran (css/immersion.css). Les textes sont posés
-   directement dessus, en colonne à GAUCHE (côté assombri par le voile), pour laisser
-   la barque, Seth et le domaine visibles à droite. Pas de bandeau, pas de panneau. */
+/* Le décor de la VIIe heure (Apophis) couvrira tout l'écran (css/immersion.css) ; en attendant
+   son illustration, c'est la nuit sombre. Les textes sont posés directement dessus, en colonne
+   à GAUCHE (côté assombri par le voile), pour laisser la scène visible à droite. */
 .page-liste main {
   max-width: 38rem;
   margin: 0 0 0 clamp(1rem, 6vw, 6rem);   /* décalé du bord gauche, pas centré */
@@ -71,9 +71,8 @@ main a:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
 
 
 /* ===== 5. LES DEUX LIGNES CLIQUABLES ===== */
-.heure { margin: 0 0 1rem; font-size: clamp(1.1rem, 3vw, 1.4rem); color: var(--or); letter-spacing: 0.04em; }
-/* Le lieu de la Douât qui correspond à cette heure : sur sa propre ligne, plus petit et plus pâle */
-.heure__lieu { display: block; margin-top: 0.2rem; font-size: 0.8em; font-style: italic; color: var(--texte-clair); opacity: 0.85; }
+/* « Septième heure de la nuit » et sa scène : style commun à toutes les étapes,
+   dans css/immersion.css (section 4b, classes heure et heure__lieu). */
 .page-liste h1 { margin: 0 0 1.2rem; font-size: clamp(1.6rem, 5vw, 2.6rem); font-weight: 600; }
 
 .projets { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--or); }

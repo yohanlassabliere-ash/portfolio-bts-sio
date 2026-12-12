@@ -438,3 +438,23 @@ IV : domaine-sokar.webp inspecté directement depuis GitHub. Rê bélier, Oupoua
 ## 29. Équilibre mythologie et fonction du portfolio — 12 décembre 2026
 
 Yohan valide la refonte de l'illustration IV (Ro-Sétaou, domaine de Sokar) pour corriger ses incohérences majeures. Règle transversale : rechercher un équilibre entre fidélité aux motifs mythologiques essentiels, interprétation réaliste et artistique, et exigences du portfolio BTS SIO. Ne pas reproduire exhaustivement les fresques au détriment de la lisibilité, de la navigation ou des contenus pédagogiques. Préserver la continuité immersive, les personnages récurrents et les espaces de lecture. Les détails de composition restent à valider sur illustration. Aucun code ni visuel modifié.
+
+## 30. Intégration Claude Code : alignement sur le parcours I, IV, VII, XI, XII — 12 décembre 2026
+
+J'ai appliqué les sections 24 à 26 au code. Aucun visuel n'a été supprimé.
+
+| Page | Heure affichée au-dessus du titre | Fond |
+|---|---|---|
+| `index.html` | Première heure de la nuit (inchangé) | barque, panorama |
+| `veille.html` | Quatrième heure de la nuit, Ro-Sétaou, le domaine de Sokar | `domaine-sokar.webp`, l'image actuelle en attendant sa refonte (section 28) |
+| `realisations.html` et les deux fiches | Septième heure de la nuit, L'affrontement contre Apophis | nuit sombre, en attendant l'illustration |
+| `competences.html` | Onzième heure de la nuit, Le renouvellement du temps · La pesée du cœur (Livre des morts, chapitre 125) | nuit sombre |
+| `contact.html` | Douzième heure de la nuit, La renaissance solaire · Les champs de roseaux (Livre des morts, chapitre 110) | nuit sombre |
+
+- La classe `.fond-thot` est supprimée. Le fichier `bibliotheque-thot.webp` reste dans le dépôt jusqu'à ce que Yohan décide de le retirer.
+- Le style de l'heure (`.heure` et `.heure__lieu`) est désormais commun à toutes les pages : il a été déplacé dans `css/immersion.css`, section 4b.
+- Les liens « Continuer la traversée » suivaient déjà l'ordre validé. Seuls leurs commentaires ont changé.
+- Les classes à ajouter quand les illustrations seront prêtes sont `fond-apophis`, `fond-pesee` et `fond-roseaux`.
+- Les intitulés thématiques XI et XII reprennent les propositions de la section 25. Yohan doit encore les valider.
+- **Numérotation :** les sections 21 et 22 existent en double, une de Claude et une de ChatGPT. À ne pas confondre.
+- **Tests :** rien n'a encore été vu dans un navigateur.

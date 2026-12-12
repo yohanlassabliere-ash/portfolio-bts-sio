@@ -32,12 +32,16 @@
 
 
 /* ===== 1. LES ILLUSTRATIONS DE CHAQUE DOMAINE ===== */
-/* Pour un nouveau domaine : ajouter une ligne ici, puis la classe sur <body>. */
-.fond-barque { --fond-image: url("../assets/visuels/panorama-douat.webp"); }   /* I — Première heure (Accueil) */
-.fond-thot   { --fond-image: url("../assets/visuels/bibliotheque-thot.webp"); } /* Bibliothèque de Thot (Veille) */
-.fond-sokar  { --fond-image: url("../assets/visuels/domaine-sokar.webp"); }    /* IV — Domaine de Sokar (Réalisations) */
-/* À venir : .fond-apophis (Cybersécurité), .fond-pesee (Compétences),
-   .fond-roseaux (Contact), quand les illustrations seront validées et déposées. */
+/* Parcours validé (LIAISON, sections 24 à 26) :
+     I À propos → IV Veille → VII Réalisations → XI Compétences → XII Contact.
+   Pour un nouveau domaine : ajouter une ligne ici, puis la classe sur <body>.
+   Une page SANS classe de fond affiche la nuit sombre (#050403) : c'est voulu en attendant l'image. */
+.fond-barque { --fond-image: url("../assets/visuels/panorama-douat.webp"); }   /* I — Première heure (Accueil / À propos) */
+.fond-sokar  { --fond-image: url("../assets/visuels/domaine-sokar.webp"); }    /* IV — Ro-Sétaou, domaine de Sokar (Veille) ; refonte prévue (section 28) */
+/* À venir, quand les illustrations seront validées et déposées :
+   .fond-apophis (VII, Réalisations), .fond-pesee (XI, Compétences), .fond-roseaux (XII, Contact).
+   La Bibliothèque de Thot est retirée du parcours (section 24) : sa classe .fond-thot a été supprimée,
+   l'image assets/visuels/bibliotheque-thot.webp reste dans le dossier tant que Yohan ne l'a pas retirée. */
 
 
 /* ===== 2. LE DÉCOR PLEIN ÉCRAN ===== */
@@ -108,6 +112,12 @@ body.page-domaine main {
 body.page-domaine main h2 { color: #f0c060; font-weight: 600; }
 body.page-domaine footer { padding: 1rem clamp(1rem, 6vw, 6rem); font-size: 0.9rem; opacity: 0.85; }
 
+/* L'HEURE DE LA NUIT, au-dessus du titre de chaque étape (ex. « Septième heure de la nuit »)
+   et, sur sa propre ligne, le lieu ou la scène qui lui correspond (classe heure__lieu). */
+body.immersif .heure { margin: 0 0 0.6rem; font-size: clamp(1.1rem, 3vw, 1.4rem); color: #f0c060; letter-spacing: 0.04em; }
+body.immersif .heure__lieu { display: block; margin-top: 0.2rem; font-size: 0.8em; font-style: italic; color: #f6ecd6; opacity: 0.85; }
+body.page-domaine > header .heure { margin-top: 1.5rem; }
+
 /* Tableaux posés sur le décor : de simples filets d'or, pas de cases opaques */
 body.immersif table { width: 100%; border-collapse: collapse; }
 body.immersif th,
@@ -117,7 +127,7 @@ body.immersif th { color: #f0c060; font-weight: 600; border-bottom-color: #f0c06
 
 /* ===== 6. « CONTINUER LA TRAVERSÉE » : PRÉSENT SUR CHAQUE ÉTAPE ===== */
 /* Le site simule la traversée de la Douât : chaque catégorie est une étape, et ce lien
-   mène à la suivante (ordre : LIAISON, section 17). Sur les fiches, il est accompagné de
+   mène à la suivante (ordre : LIAISON, sections 24 à 26). Sur les fiches, il est accompagné de
    « Retour aux réalisations ». Le menu latéral permet toujours d'aller ailleurs.
    Style voulu par Yohan : un simple TEXTE SOULIGNÉ, type lien, pas un bouton plein. */
 .traversee {
