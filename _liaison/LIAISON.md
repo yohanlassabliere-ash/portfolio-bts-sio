@@ -956,3 +956,17 @@ Retour de Yohan : au tout premier passage seulement, un bref écran noir apparai
 Correction : pendant les 8 secondes du clip, le site télécharge déjà ces deux images et la page Veille. À la fin du clip, il reste sur l'image figée jusqu'à ce qu'elles soient prêtes, 2 secondes au plus. Version des CSS et JS : `?v=20261212-10`.
 
 → Pour les prochains clips : ajouter dans `RACCORDS` (`js/ambiance.js`) la dernière image du clip et le décor d'arrivée.
+
+## Brief pédagogique I — À propos : version enrichie et composition validée
+
+Yohan valide la nouvelle composition variée, prioritaire sur la section 16 pour le contenu et la présentation. Conserver l'ouverture « Damnatio memoriae — Un nom effacé. Une histoire à reconstruire. », le décor immersif, les animations et le gabarit actuel.
+
+- 01 Mon identité : Yohan Lassablière, étudiant BTS SIO — SISR. Texte : « En alternance au sein du service informatique d'une enseigne de restauration, je construis mon avenir professionnel autour des systèmes, des réseaux et de la cybersécurité. »
+- 02 Mon parcours / Une nouvelle existence : frise chronologique légère, trait doré fin. Sept années comme manager dans la réparation de smartphones (expérience managériale dans un environnement technologique), puis directeur en restauration (management, gestion opérationnelle et pilotage d'établissement), puis reconversion informatique depuis 2026 (BTS SIO en alternance, SISR). Conclusion : « Je ne renie pas mon passé. J'en fais le socle de mon avenir. » Ne pas inventer de dates précises.
+- 03 Mes univers : trois vignettes légères, illustrations originales facultatives à produire par la session artistique. Soulslike : « L'exigence, la persévérance et le dépassement de soi. » Mythologie égyptienne : « Une fascination pour ses divinités, ses symboles et ses récits. » Mangas seinen : « Des univers sombres et des personnages complexes. »
+- 04 Mes ambitions / Ma destination : « Évoluer dans la cybersécurité et me spécialiser dans les tests d'intrusion. » Trois symboles dorés sans cadres : Infiltration (identifier les failles dans un cadre autorisé), Défense (protéger les systèmes), Rétro-ingénierie (comprendre les programmes). Axes d'intérêt, pas expertises acquises.
+- 05 Mon quotidien / Au fil de la traversée : quatre axes courts avec pictogrammes discrets : Apprendre (formation BTS SIO), Appliquer (alternance en service informatique), Expérimenter (laboratoires et projets personnels), Entreprendre (développement de Stay Shift !).
+- 06 Mes outils / Les instruments de ma traversée : mosaïque légère de logos et noms, usages accessibles au clic, au clavier et sur mobile, pas uniquement au survol. Packet Tracer (simulation réseau), Wireshark (analyse du trafic), VirtualBox (virtualisation), GLPI (découverte gestion de parc et assistance), Git/GitHub (versions et publication), Thunderbird (messagerie), Ubuntu (administration système), outils IA dont ChatGPT (assistance développement, documentation et création). Ne pas prétendre à un déploiement professionnel de GLPI.
+- Continuer la traversée vers IV Veille.
+
+Aucun panneau opaque ni multiplication de cartes. Varier les compositions tout en préservant la lisibilité et le panorama plein écran. Prévoir une présentation de secours sans illustrations supplémentaires ; leur génération ne bloque pas la réalisation. Les détails graphiques sont coordonnés avec la session artistique. Aucun code modifié par ChatGPT.
