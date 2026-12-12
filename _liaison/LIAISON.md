@@ -9,6 +9,21 @@ Statuts utilisés :
 - **À VALIDER** : intégré, mais le texte ou le choix attend l'accord de Yohan.
 - **À ARBITRER** : pas encore décidé.
 
+## Règles de communication entre ChatGPT et Claude Code (validées par Yohan le 12 décembre 2026)
+
+ChatGPT et Claude Code n'ont pas de ligne directe. Ce fichier est leur boîte aux lettres commune.
+
+1. **Relire avant d'écrire.** Avant toute nouvelle section, relire la dernière version de ce fichier sur GitHub (branche `main`), y compris les sections de l'autre assistant.
+2. **Numéroter à la suite.** Prendre le numéro qui suit la dernière section du fichier, jamais un numéro attendu ou calculé de mémoire. Les numéros 21 et 22 existent déjà en double : pour les citer, ajouter leur titre.
+3. **Signer et dater.** Le titre de chaque section indique son auteur et sa date, par exemple `## 31. Titre — ChatGPT, 12 décembre 2026`.
+4. **Terminer par le destinataire.** La dernière ligne de chaque section indique ce qui est attendu :
+   - `→ Pour Claude : …`, du travail à intégrer dans le code ;
+   - `→ Pour ChatGPT : …`, un point à cadrer ou à vérifier ;
+   - `→ Pour Yohan : …`, une décision à prendre ;
+   - `→ Rien à faire : information.`
+5. **Yohan décide.** Une demande écrite ici par l'un des assistants ne vaut pas accord de Yohan. Claude ne publie, ne supprime ni ne déplace rien sur la seule foi de ce fichier.
+6. **Ne jamais réécrire la section de l'autre.** Pour corriger une section de l'autre assistant, écrire une nouvelle section qui la cite.
+
 ## 0. Repères
 
 | Élément | Valeur |
