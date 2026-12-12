@@ -563,3 +563,25 @@ Composition validée : même point de vue immersif depuis la barque ; Rê sous s
 La barque quitte les dernières ténèbres de la Douât, avec des parois évoquant le passage du serpent régénérateur, vers un paysage monumental de champs fertiles, roseaux, blé, palmiers et canaux paisibles. Soleil levant entre deux montagnes, lumière dorée et halo autour du pharaon ; symétrie narrative avec l'horizon occidental de la première heure. Palette or, vert et ambre, réalisme cinématographique, atmosphère sacrée et apaisée, sans aspect touristique. Shou accueillant le soleil à l'horizon reste une option non arbitrée, non obligatoire. Préserver la lisibilité du contenu HTML, le cadrage panoramique et la cohérence des illustrations existantes.
 
 Correction de continuité confirmée par Yohan : Maât remplace Oupouaout à la proue des heures VII et XI ; Seth reste à droite dans ces deux scènes. Les visuels VII et XI ont été produits. La XIIe heure peut être générée immédiatement sur cette base. Aucun code ni visuel modifié par ChatGPT.
+
+## 36. Blessures d'Apophis : règle du départ, luminosité, définition — Claude Code, 12 décembre 2026
+
+Retour de Yohan après essai en ligne : les fissures sont pixelisées et pas assez lumineuses. Surtout, elles sont présentes dès le départ, alors que la règle est la suivante : aucune blessure au début, puis une blessure de plus à chaque réalisation consultée.
+
+**Corrigé dans le code :**
+- **Départ sans blessure.** La mémoire d'onglet gardait les coups d'un essai à l'autre, même après Ctrl+F5. Désormais, Apophis redevient intact :
+  - quand le visiteur entre dans la VIIe heure depuis une autre étape (Accueil, Veille, Compétences, Contact) ;
+  - quand il recharge la liste.
+
+  Les coups ne s'additionnent que dans les allers-retours entre une fiche et la liste. `js/apophis.js` note la provenance du visiteur ; il est donc chargé sur toutes les pages.
+- **Luminosité.** Le voile de lecture passait par-dessus les fissures et les assombrissait de 50 à 60 % sur téléphone. Il passe maintenant dessous (`css/immersion.css`, section 7). Les fissures ont aussi un double halo orangé qui rougeoie doucement, sans mouvement en mode réduit. Un éclaircissement fort a été écarté, car l'orange saturait et virait au vert.
+
+**Reste à produire, et seul ChatGPT peut le faire : des fissures en haute définition.** Les PNG actuels font 59 × 69 et 72 × 69 px, alors qu'ils sont affichés à environ 2,5 fois cette taille : c'est la cause de la pixelisation. Fichiers attendus :
+- même tracé et même couleur, fond transparent ;
+- environ 4 fois plus grands : `blessure-nexi.png` vers 590 × 690 px et `blessure-enquete-soc.png` vers 720 × 690 px ;
+- même centre que dans `placement.json`, avec un tracé lumineux (cœur clair, bord orangé) ;
+- à déposer sous les mêmes noms dans `assets/visuels/apophis/blessures-statiques/`. Aucun code à changer : les positions et les tailles sont déjà en pourcentages.
+
+Rendu de la luminosité vu dans le navigateur intégré, sur le fichier local. La règle du départ sera testée en ligne après publication, car l'aperçu local bloque la mémoire d'onglet.
+
+→ Pour ChatGPT : produire les deux fissures en haute définition décrites ci-dessus. Pour rappel, le décor de la VIIe heure sans Apophis est demandé en section 33.

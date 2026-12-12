@@ -20,6 +20,10 @@
         (souhait de Yohan, 2026-12-12). Voir effacerApophis() plus bas.
      4. Bouton Retour du navigateur : la page peut revenir depuis le cache sans se recharger.
         L'événement "pageshow" relit l'état à chaque affichage, même dans ce cas.
+     5. AU DÉBUT, AUCUNE BLESSURE (règle de Yohan) : Apophis redevient intact quand on entre
+        dans la VIIe heure depuis une autre étape, ou quand on recharge la liste.
+        Les blessures ne s'additionnent qu'en allant d'une fiche à la liste.
+        C'est pourquoi ce script est chargé sur TOUTES les pages (il note la provenance).
 
    MÉMOIRE (sessionStorage, propre à l'onglet, effacée à sa fermeture)
      clé "apophis-blessure-nexi" ou "apophis-blessure-enquete-soc"
@@ -42,18 +46,54 @@
     try { window.sessionStorage.setItem(PREFIXE + cle, valeur); } catch (e) { /* ignoré */ }
   }
 
-  /* --- 1. Sur une fiche : porter le coup (une seule fois) --- */
+  /* --- 0. D'où vient le visiteur ? (clé "apophis-blessure-provenance")
+     "fiche"   : il sort d'une fiche de réalisation → il revient de porter un coup ;
+     "ailleurs": il vient d'une autre étape (Accueil, Veille, Compétences, Contact) ;
+     "liste"   : il était sur la liste elle-même.
+     Ce script est chargé sur TOUTES les pages pour tenir cette information à jour. */
+  var PROVENANCE = "provenance";
   var fiche = document.body && document.body.getAttribute("data-blessure");
-  if (fiche && !lire(fiche)) {
-    ecrire(fiche, "portee");
+  var estListe = !!document.querySelector(".decor-scene");
+
+  /* --- 1. Sur une fiche : porter le coup (une seule fois) --- */
+  if (fiche) {
+    if (!lire(fiche)) { ecrire(fiche, "portee"); }
+    ecrire(PROVENANCE, "fiche");
+  } else if (!estListe) {
+    ecrire(PROVENANCE, "ailleurs");   /* une autre étape : la prochaine entrée dans la VIIe heure repart de zéro */
+  }
+
+  /* --- 1b. Remise à zéro : Apophis redevient intact, sans aucune blessure ---
+     Règle de Yohan : AU DÉBUT, pas de blessure. Les coups ne s'additionnent que pendant les
+     allers-retours entre la liste et les fiches. On repart donc de zéro quand le visiteur
+     ENTRE dans la VIIe heure depuis une autre étape, ou quand il RECHARGE la liste (F5). */
+  function remettreAZero(blessures) {
+    for (var i = 0; i < blessures.length; i++) {
+      blessures[i].classList.remove("est-infligee", "est-nouvelle");
+      try { window.sessionStorage.removeItem(PREFIXE + blessures[i].getAttribute("data-blessure")); } catch (e) { /* ignoré */ }
+    }
+  }
+  function estUnRechargement() {
+    try {
+      var nav = window.performance.getEntriesByType("navigation")[0];
+      return !!nav && nav.type === "reload";
+    } catch (e) { return false; }
   }
 
   /* --- 2. Sur la liste : afficher les blessures, puis effacer Apophis d'autant --- */
-  function afficherBlessures() {
+  function afficherBlessures(evenement) {
     var blessures = document.querySelectorAll(".blessure[data-blessure]");
     var total = blessures.length;   /* nombre de réalisations = nombre de coups pour l'abattre */
     var dejaVues = 0;               /* coups montrés lors d'une visite précédente */
     var nouvelles = 0;              /* coups portés depuis la dernière visite de la liste */
+    if (total === 0) { return; }    /* pas la liste : rien à afficher */
+
+    /* evenement.persisted = page ressortie du cache par le bouton Retour (pas un vrai chargement) */
+    var depuisLeCache = !!(evenement && evenement.persisted);
+    if (lire(PROVENANCE) !== "fiche" || (!depuisLeCache && estUnRechargement())) {
+      remettreAZero(blessures);
+    }
+    ecrire(PROVENANCE, "liste");
 
     for (var i = 0; i < total; i++) {
       var img = blessures[i];
