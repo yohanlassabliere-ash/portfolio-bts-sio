@@ -948,3 +948,11 @@ Avec l'accord de Yohan, Cormorant Garamond n'est plus chargée depuis Google Fon
 - `css/polices.css` : déclare la police ; un seul fichier par style couvre les graisses 400 à 600.
 - Les 10 pages chargent `css/polices.css` et préchargent le fichier principal ; plus aucun appel à Google.
 - Version des CSS et JS : `?v=20261212-9`.
+
+## 60. Plus d'écran noir au premier passage I → IV — Claude Code, 12 décembre 2026
+
+Retour de Yohan : au tout premier passage seulement, un bref écran noir apparaissait entre la fin du clip et la Veille. Les fois suivantes, tout était fluide. La cause : la première fois, ni la dernière image du clip (le raccord) ni le décor de la Veille n'étaient encore téléchargés.
+
+Correction : pendant les 8 secondes du clip, le site télécharge déjà ces deux images et la page Veille. À la fin du clip, il reste sur l'image figée jusqu'à ce qu'elles soient prêtes, 2 secondes au plus. Version des CSS et JS : `?v=20261212-10`.
+
+→ Pour les prochains clips : ajouter dans `RACCORDS` (`js/ambiance.js`) la dernière image du clip et le décor d'arrivée.

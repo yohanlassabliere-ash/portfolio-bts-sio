@@ -242,6 +242,28 @@
      ================================================================ */
   var VIDEOS = { "veille.html": "assets/visuels/animations-douat/transition-i-iv-gemini.mp4" };
 
+  /* Images dont la page d'arrivée a besoin dès son premier affichage : la dernière image du clip
+     (raccord, css 9e) et le décor. Retour de Yohan (2026-12-12) : au TOUT PREMIER passage, rien n'était
+     encore en cache, d'où un bref écran noir entre la vidéo et la Veille. On les télécharge donc
+     pendant la vidéo, et on attend qu'elles soient prêtes (2 s au plus) avant d'ouvrir la Veille. */
+  var RACCORDS = {
+    "veille.html": [
+      "assets/visuels/animations-douat/transition-i-iv-derniere-image.webp",
+      "assets/visuels/douat-heure-04-ro-setaou.webp"
+    ]
+  };
+  function prechargerImages(liste) {
+    return Promise.all((liste || []).map(function (src) {
+      return new Promise(function (ok) {
+        var img = new Image();
+        img.onload = img.onerror = function () {
+          if (img.decode) { img.decode().then(ok, ok); } else { ok(); }
+        };
+        img.src = src;
+      });
+    }));
+  }
+
   /* Préchargement : quand le bouton « Continuer » approche de l'écran, le navigateur télécharge déjà le clip */
   var prechargees = {};
   function precharger(src) {
@@ -264,6 +286,13 @@
   function lireVideo(e, lien, src) {
     e.preventDefault();
     var parti = false;
+    /* Pendant la vidéo : images de la Veille et page elle-même téléchargées en avance */
+    var cible = (lien.getAttribute("href") || "").split("#")[0];
+    var imagesPretes = false;
+    prechargerImages(RACCORDS[cible]).then(function () { imagesPretes = true; });
+    var page = document.createElement("link");
+    page.rel = "prefetch"; page.href = lien.href;
+    document.head.appendChild(page);
     function partir(type) {
       if (parti) { return; }
       parti = true;
@@ -293,7 +322,13 @@
 
     /* Fin du clip : la vidéo reste figée sur sa dernière image (le navigateur la garde à l'écran
        pendant le chargement de la Veille), puis la Veille reprend cette image et la fond (css 9e) */
-    video.addEventListener("ended", function () { video.pause(); partir("video"); });
+    video.addEventListener("ended", function () {
+      video.pause();
+      if (imagesPretes) { partir("video"); return; }
+      /* connexion lente : on reste sur l'image figée jusqu'à ce que le raccord soit prêt (2 s au plus) */
+      var attente = setInterval(function () { if (imagesPretes) { clearInterval(attente); partir("video"); } }, 100);
+      setTimeout(function () { clearInterval(attente); partir("video"); }, 2000);
+    });
     video.addEventListener("error", function () { partir("tenebres"); });  /* fichier introuvable : direct */
     var lecture = video.play();
     if (lecture && lecture.catch) { lecture.catch(function () { partir("tenebres"); }); }
