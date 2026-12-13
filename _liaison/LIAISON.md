@@ -1145,3 +1145,14 @@ Retour de Yohan : au premier lancement, un grand cadre blanc et gris entourait l
 Correction dans `css/immersion.css` (section 1) : `[tabindex="-1"]:focus { outline: none; }`. Le focus reste là pour le clavier et les lecteurs d'écran, mais il ne se voit plus. Les liens et boutons gardent leur contour doré. Version des CSS et JS : `?v=20261213-10`.
 
 — Claude Code, 13 décembre 2026
+
+## 74. Nouvelle vidéo de la porte — Claude Code, 13 décembre 2026
+
+Yohan a refait le clip de la porte pour corriger de petites incohérences. Le nouveau clip Gemini (10 s) remplace `animations-douat/ouverture-porte-gemini.mp4`, sous le même nom :
+- 0 à 1,4 s : la porte fermée, identique à l'image de l'écran d'accueil ;
+- 1,4 à 4,2 s : un trait de lumière l'ouvre ;
+- 4,2 à 10 s : la caméra s'approche lentement du lac jusqu'au cadrage exact du panorama.
+
+Le clip est gardé entier : le couper plus tôt casserait le raccord avec le lac. Dans `js/accueil.js` (2b), le clip reçoit un suffixe `?v=20261213-11` pour que les navigateurs oublient l'ancien, et le filet de sécurité passe de 10 à 15 s. Version des CSS et JS : `?v=20261213-11`.
+
+— Claude Code, 13 décembre 2026

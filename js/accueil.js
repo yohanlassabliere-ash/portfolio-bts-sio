@@ -78,12 +78,17 @@ document.addEventListener('DOMContentLoaded', function () {
   var termine = false;
 
   /* ----- 2b. LA VIDÉO DE LA PORTE (clip Gemini, 2026-12-13) -----
-     assets/visuels/animations-douat/ouverture-porte-gemini.mp4 : 5,9 s, muet.
+     assets/visuels/animations-douat/ouverture-porte-gemini.mp4 : 10 s, muet.
+     Nouvelle version (2026-12-13, refaite par Yohan pour corriger de petites incohérences) :
+     la porte reste fermée 1,4 s, la lumière l'ouvre jusqu'à 4,2 s, puis la caméra s'approche
+     lentement du lac jusqu'au cadrage exact du panorama (dernière image ≈ douat-heure-01-variante-b.webp).
+     Le clip est gardé entier : le couper plus tôt casserait ce raccord.
      Sa 1re image est la porte fermée (même image que porte-gros-plan.png), sa dernière
      le lac de la Ire heure (même image que le panorama) : la porte s'ouvre sans saut.
      Elle est téléchargée dès l'arrivée, pendant que le visiteur lit le nom sur la porte.
      Si elle manque ou ne démarre pas, l'ancienne ouverture en CSS (section 4b) prend le relais. */
-  var SRC_VIDEO = 'assets/visuels/animations-douat/ouverture-porte-gemini.mp4';
+  // ?v=… : le clip a changé sous le même nom ; ce suffixe oblige le navigateur à oublier l'ancien
+  var SRC_VIDEO = 'assets/visuels/animations-douat/ouverture-porte-gemini.mp4?v=20261213-11';
   var T_FONDU_VIDEO = 900;   // fondu de la dernière image vers le vrai panorama (css/accueil.css 6g)
   var video = null;
   if (!reduit) {
@@ -164,7 +169,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var lecture = video.play();
     if (lecture && lecture.catch) { lecture.catch(versRepli); }
     setTimeout(versRepli, 2500);                 // pas démarrée en 2,5 s (réseau lent) : repli
-    setTimeout(finir, 10000);                    // filet : la vidéo dure 5,9 s
+    setTimeout(finir, 15000);                    // filet : la vidéo dure 10 s (garder ce délai plus long)
     // Échap : passer la séquence
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && demarre) { finir(); }
