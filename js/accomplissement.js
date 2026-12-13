@@ -19,17 +19,20 @@
 (function () {
   "use strict";
 
+  /* ----- 1. Repérer le lien « Achever la traversée » et l'écran final (page Contact uniquement) ----- */
   var lien = document.querySelector(".traversee__lien--fin");
   var ecran = document.getElementById("accomplissement");
   if (!lien || !ecran) { return; }
   var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var html = document.documentElement;
 
-  /* Avec JavaScript, l'écran final est caché tant que la traversée n'est pas achevée */
+  /* ----- 2. Préparer l'écran final -----
+     Avec JavaScript, l'écran final est caché tant que la traversée n'est pas achevée */
   html.classList.add("accomplissement-js");
   /* L'écran final quitte <main> (qui s'efface pendant la séquence) pour se poser directement dans <body> */
   document.body.appendChild(ecran);
 
+  /* ----- 3. Montrer / refermer l'écran final ----- */
   function montrerEcran() {
     html.classList.add("accomplissement-ouvert");
     ecran.focus({ preventScroll: true });   /* lecteurs d'écran et clavier : on arrive sur l'écran final */
@@ -42,7 +45,8 @@
     lien.focus({ preventScroll: true });
   }
 
-  /* Le halo part du soleil peint dans le décor : (925, 408) dans l'illustration de 1672 × 941.
+  /* ----- 4. Placer le halo sur le soleil du décor -----
+     Le halo part du soleil peint dans le décor : (925, 408) dans l'illustration de 1672 × 941.
      On refait le calcul du recadrage « cover » (et du panoramique --pan sur téléphone) pour
      trouver où ce point tombe à l'écran. */
   function placerSurLeSoleil(halo) {
@@ -53,6 +57,7 @@
     halo.style.top = Math.round((vh - 941 * e) * 0.5 + 408 * e) + "px";
   }
 
+  /* ----- 5. Clic sur « Achever la traversée » : la lumière monte, puis l'écran final ----- */
   lien.addEventListener("click", function (e) {
     e.preventDefault();
     if (reduit) { montrerEcran(); return; }
@@ -68,7 +73,8 @@
     setTimeout(montrerEcran, 2600);                       /* l'écran final se lève dans la lumière */
   });
 
-  /* Recommencer : oublier la visite pour repartir du seuil (porte de l'accueil, Apophis intact) */
+  /* ----- 6. « Recommencer la traversée » -----
+     Recommencer : oublier la visite pour repartir du seuil (porte de l'accueil, Apophis intact) */
   var recommencer = ecran.querySelector(".accomplissement__recommencer");
   if (recommencer) {
     recommencer.addEventListener("click", function () {
@@ -83,6 +89,7 @@
     });
   }
 
+  /* ----- 7. « Revenir aux Champs de roseaux » (ou touche Échap) : refermer l'écran final ----- */
   var retour = ecran.querySelector(".accomplissement__retour");
   if (retour) {
     retour.addEventListener("click", function (e) { e.preventDefault(); fermer(); });
@@ -91,6 +98,7 @@
     if (e.key === "Escape" && html.classList.contains("accomplissement-ouvert")) { fermer(); }
   });
 
-  /* Bouton Retour du navigateur vers cette page restaurée depuis le cache : état de départ */
+  /* ----- 8. Retour arrière du navigateur -----
+     Bouton Retour du navigateur vers cette page restaurée depuis le cache : état de départ */
   window.addEventListener("pageshow", function (e) { if (e.persisted) { fermer(); } });
 })();
