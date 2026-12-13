@@ -73,6 +73,12 @@
    gyroscope ou le défilement, pour découvrir les côtés de l'illustration (choix de Yohan, 2026-12-12). */
 :root { --pan: 0.5; }
 html { background: #050403; }            /* nuit presque noire, si l'image tarde à charger */
+/* Conteneurs focalisés seulement par script (tabindex="-1" : le <main> de l'accueil après la porte,
+   l'écran final du Contact). Retour de Yohan (2026-12-13) : au premier lancement, Chrome dessinait
+   autour du <main> son anneau de focus par défaut, un grand cadre blanc et gris. Ce focus sert aux
+   lecteurs d'écran et au clavier (la touche Tab repart de là), pas à être vu : on retire le contour.
+   Les liens et boutons gardent leur focus visible doré. */
+[tabindex="-1"]:focus { outline: none; }
 
 body.immersif {
   margin: 0;

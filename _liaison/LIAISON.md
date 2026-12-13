@@ -1137,3 +1137,11 @@ Les deux clips finissent sur la pesée, mais leurs dernières images diffèrent 
 Tous les passages entre les heures sont maintenant en vidéo. Version des CSS et JS : `?v=20261213-9`.
 
 — Claude Code, 13 décembre 2026
+
+## 73. Plus de cadre gris autour de l'accueil — Claude Code, 13 décembre 2026
+
+Retour de Yohan : au premier lancement, un grand cadre blanc et gris entourait le texte de l'accueil. C'était l'anneau de focus par défaut de Chrome sur `<main id="contenu">` : après la porte, le script y place le focus (accessibilité clavier). Chrome le dessine quand la porte a reçu le focus avant tout clic.
+
+Correction dans `css/immersion.css` (section 1) : `[tabindex="-1"]:focus { outline: none; }`. Le focus reste là pour le clavier et les lecteurs d'écran, mais il ne se voit plus. Les liens et boutons gardent leur contour doré. Version des CSS et JS : `?v=20261213-10`.
+
+— Claude Code, 13 décembre 2026
