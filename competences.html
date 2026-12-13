@@ -31,26 +31,29 @@
   <title>Compétences</title>
   <!-- Arrivée par la vidéo VII → XI : avant le premier affichage, on pose les classes "arrivee-video" et
        "arrivee-video--vii-xi" ; le CSS (css/immersion.css 9e) couvre l'écran avec la dernière image du clip,
-       puis la fond dans la page. -->
-  <script>try { if (sessionStorage.getItem("douat-transition") === "video") { document.documentElement.classList.add("arrivee-video", "arrivee-video--vii-xi"); } } catch (e) {}</script>
+       puis la fond dans la page.
+       Apophis vaincu (2026-12-13) : le clip joué est celui SANS le serpent (js/ambiance.js, section 3b), qui a
+       sa propre dernière image ; la clé "douat-raccord" vaut alors "vii-xi-sans-apophis" et on pose
+       "arrivee-video--vii-xi-sans-apophis" à la place. -->
+  <script>try { if (sessionStorage.getItem("douat-transition") === "video") { document.documentElement.classList.add("arrivee-video", sessionStorage.getItem("douat-raccord") === "vii-xi-sans-apophis" ? "arrivee-video--vii-xi-sans-apophis" : "arrivee-video--vii-xi"); } } catch (e) {}</script>
 
   <!-- Cadre commun des étapes (css/immersion.css) et panneau de navigation latéral (css/menu.css, js/menu.js) -->
   <!-- Police du site : Cormorant Garamond, servie par le site (css/polices.css + assets/polices/), sans Google.
        Préchargée pour s'afficher dès le premier écran ; Georgia en repli. -->
   <link rel="preload" href="assets/polices/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/polices.css?v=20261213-8">
-  <link rel="stylesheet" href="css/immersion.css?v=20261213-8">
-  <link rel="stylesheet" href="css/menu.css?v=20261213-8">
-  <script src="js/menu.js?v=20261213-8" defer></script>
+  <link rel="stylesheet" href="css/polices.css?v=20261213-9">
+  <link rel="stylesheet" href="css/immersion.css?v=20261213-9">
+  <link rel="stylesheet" href="css/menu.css?v=20261213-9">
+  <script src="js/menu.js?v=20261213-9" defer></script>
   <!-- Souffle de sable sur les textes (js/souffle.js) et ambiances animées + transitions entre les heures (js/ambiance.js) -->
-  <script src="js/souffle.js?v=20261213-8" defer></script>
-  <script src="js/ambiance.js?v=20261213-8" defer></script>
+  <script src="js/souffle.js?v=20261213-9" defer></script>
+  <script src="js/ambiance.js?v=20261213-9" defer></script>
   <!-- Note que le visiteur vient d'une autre étape : à son entrée dans la VIIe heure, Apophis sera intact (js/apophis.js) -->
-  <script src="js/apophis.js?v=20261213-8" defer></script>
+  <script src="js/apophis.js?v=20261213-9" defer></script>
   <!-- Téléchargement du tableau de synthèse protégé par un code (js/synthese.js) -->
-  <script src="js/synthese.js?v=20261213-8" defer></script>
+  <script src="js/synthese.js?v=20261213-9" defer></script>
   <!-- Retour depuis une fiche : rouvre la compétence d'où l'on venait (js/retour.js) -->
-  <script src="js/retour.js?v=20261213-8" defer></script>
+  <script src="js/retour.js?v=20261213-9" defer></script>
 </head>
 
 

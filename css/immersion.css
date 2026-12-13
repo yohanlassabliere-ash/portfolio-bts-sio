@@ -682,6 +682,14 @@ html.arrivee-video--iv-vii::after {
 html.arrivee-video--vii-xi::after {
   background-image: url("../assets/visuels/animations-douat/transition-vii-xi-derniere-image.webp");
 }
+/* … ou par le clip VII → XI SANS Apophis, quand le serpent a été vaincu (2026-12-13, js/ambiance.js 3b) */
+html.arrivee-video--vii-xi-sans-apophis::after {
+  background-image: url("../assets/visuels/animations-douat/transition-vii-xi-sans-apophis-derniere-image.webp");
+}
+/* Arrivée sur le Contact par le clip XI → XII (2026-12-13) */
+html.arrivee-video--xi-xii::after {
+  background-image: url("../assets/visuels/animations-douat/transition-xi-xii-derniere-image.webp");
+}
 /* 9f. CLÔTURE DE LA TRAVERSÉE (page Contact, js/accomplissement.js)
    « Achever la traversée » : un halo doré part du soleil levant (vers le centre du décor, un peu
    au-dessus de l'horizon), grandit jusqu'à couvrir l'écran, puis l'écran final « L'accomplissement »

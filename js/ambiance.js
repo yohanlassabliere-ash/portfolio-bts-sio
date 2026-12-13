@@ -220,7 +220,8 @@
     var cible = (lien.getAttribute("href") || "").split("#")[0];
     var type = TYPES[cible];
     if (!type) { return; }
-    if (VIDEOS[cible] && lireVideo(e, lien, VIDEOS[cible])) { return; }   /* I → IV, IV → VII et VII → XI : vidéo (section 3b) */
+    var clip = clipPour(cible);   /* section 3b : le clip de cette destination (VII → XI : selon l'état d'Apophis) */
+    if (clip && lireVideo(e, lien, clip)) { return; }   /* I → IV, IV → VII, VII → XI et XI → XII : vidéo (section 3b) */
     e.preventDefault();
     try { window.sessionStorage.setItem(CLE_TRANSITION, type); } catch (err) { /* ignoré */ }
     document.documentElement.classList.add("traversee-en-cours");   /* l'interface s'efface (css section 9) */
@@ -248,7 +249,10 @@
     "realisations.html": "assets/visuels/animations-douat/transition-iv-vii-gemini.mp4",
     /* VII → XI (ajout 2026-12-13) : clip Gemini de 10 s : Seth face à Apophis, un mur de pierre passe
        devant, puis la salle de la pesée du cœur (dernière image = décor des Compétences) */
-    "competences.html": "assets/visuels/animations-douat/transition-vii-xi-gemini.mp4"
+    "competences.html": "assets/visuels/animations-douat/transition-vii-xi-gemini.mp4",
+    /* XI → XII (ajout 2026-12-13) : clip Gemini de 10 s : la balance s'illumine, la lumière dorée
+       envahit la salle, un ciel de nuages, puis les Champs de roseaux (dernière image = décor du Contact) */
+    "contact.html": "assets/visuels/animations-douat/transition-xi-xii-gemini.mp4"
   };
 
   /* Images dont la page d'arrivée a besoin dès son premier affichage : la dernière image du clip
@@ -267,8 +271,46 @@
     "competences.html": [
       "assets/visuels/animations-douat/transition-vii-xi-derniere-image.webp",
       "assets/visuels/douat-heure-11-pesee-du-coeur-raccord.webp"
+    ],
+    "contact.html": [
+      "assets/visuels/animations-douat/transition-xi-xii-derniere-image.webp",
+      "assets/visuels/douat-heure-12-champs-de-roseaux-khepri-vertical.webp"
     ]
   };
+
+  /* ----- VII → XI : DEUX CLIPS, SELON L'ÉTAT D'APOPHIS (ajout 2026-12-13) -----
+     - Apophis encore là (moins de 5 coups, ou disparition pas encore jouée) : clip AVEC le serpent
+       (VIDEOS["competences.html"] ci-dessus) ;
+     - Apophis vaincu : clip SANS le serpent, qui part du décor « après la victoire »
+       (douat-heure-07-sans-apophis.webp).
+     Même règle que js/apophis.js pour faire disparaître le serpent : les 5 coups sont portés
+     (clés sessionStorage "apophis-blessure-<nom>") ET la disparition a été jouée ("apophis-blessure-fin" = "jouee").
+     Les deux clips finissent sur la salle de la pesée, mais leurs dernières images diffèrent un peu :
+     chacun a donc la sienne, et la page des Compétences sait laquelle afficher grâce à la clé
+     "douat-raccord" (lue par le petit script de son <head>). */
+  var APOPHIS_COUPS = ["enquete-soc", "glpi", "stay-shift", "nexi", "ashn"];   /* les 5 réalisations (js/apophis.js) */
+  var CLE_RACCORD = "douat-raccord";
+  function apophisVaincu() {
+    try {
+      var s = window.sessionStorage;
+      if (s.getItem("apophis-blessure-fin") !== "jouee") { return false; }
+      return APOPHIS_COUPS.every(function (nom) { return !!s.getItem("apophis-blessure-" + nom); });
+    } catch (e) { return false; }   /* sessionStorage refusé : Apophis n'a jamais pu être vaincu */
+  }
+  var VII_XI_SANS_APOPHIS = {
+    src: "assets/visuels/animations-douat/transition-vii-xi-sans-apophis-gemini.mp4",
+    images: [
+      "assets/visuels/animations-douat/transition-vii-xi-sans-apophis-derniere-image.webp",
+      "assets/visuels/douat-heure-11-pesee-du-coeur-raccord.webp"
+    ],
+    raccord: "vii-xi-sans-apophis"
+  };
+  /* Le clip à jouer vers une page : { src, images à précharger, raccord } ; null s'il n'y en a pas */
+  function clipPour(cible) {
+    if (cible === "competences.html" && apophisVaincu()) { return VII_XI_SANS_APOPHIS; }
+    if (!VIDEOS[cible]) { return null; }
+    return { src: VIDEOS[cible], images: RACCORDS[cible], raccord: "" };
+  }
   function prechargerImages(liste) {
     return Promise.all((liste || []).map(function (src) {
       return new Promise(function (ok) {
@@ -291,29 +333,35 @@
   }
   if (!reduit && "IntersectionObserver" in window) {
     Array.prototype.forEach.call(document.querySelectorAll("a.traversee__lien--suite"), function (a) {
-      var src = VIDEOS[(a.getAttribute("href") || "").split("#")[0]];
-      if (!src) { return; }
+      var cible = (a.getAttribute("href") || "").split("#")[0];
+      if (!VIDEOS[cible]) { return; }
       var obs = new IntersectionObserver(function (entrees) {
-        if (entrees[0].isIntersecting) { obs.disconnect(); precharger(src); }
+        /* le clip est choisi au moment où le bouton approche (VII → XI : selon l'état d'Apophis) */
+        if (entrees[0].isIntersecting) { obs.disconnect(); precharger(clipPour(cible).src); }
       }, { rootMargin: "0px 0px 600px 0px" });
       obs.observe(a);
     });
   }
 
-  function lireVideo(e, lien, src) {
+  function lireVideo(e, lien, clip) {
     e.preventDefault();
     var parti = false;
-    /* Pendant la vidéo : images de la Veille et page elle-même téléchargées en avance */
-    var cible = (lien.getAttribute("href") || "").split("#")[0];
+    var src = clip.src;
+    /* Pendant la vidéo : images de la page d'arrivée et page elle-même téléchargées en avance */
     var imagesPretes = false;
-    prechargerImages(RACCORDS[cible]).then(function () { imagesPretes = true; });
+    prechargerImages(clip.images).then(function () { imagesPretes = true; });
     var page = document.createElement("link");
     page.rel = "prefetch"; page.href = lien.href;
     document.head.appendChild(page);
     function partir(type) {
       if (parti) { return; }
       parti = true;
-      try { window.sessionStorage.setItem(CLE_TRANSITION, type); } catch (err) { /* ignoré */ }
+      try {
+        window.sessionStorage.setItem(CLE_TRANSITION, type);
+        /* quelle dernière image la page d'arrivée doit reprendre (vide = celle par défaut) */
+        if (clip.raccord) { window.sessionStorage.setItem(CLE_RACCORD, clip.raccord); }
+        else { window.sessionStorage.removeItem(CLE_RACCORD); }
+      } catch (err) { /* ignoré */ }
       window.location.href = lien.href;
     }
     document.documentElement.classList.add("traversee-en-cours");   /* l'interface s'efface */
@@ -353,7 +401,7 @@
     var demarre = false;
     video.addEventListener("playing", function () { demarre = true; });
     setTimeout(function () { if (!demarre) { partir("tenebres"); } }, 4000);
-    setTimeout(function () { partir("video"); }, 15000);   /* filet : le plus long clip dure 10 s */
+    setTimeout(function () { partir("video"); }, 15000);   /* filet : les clips durent tous 10 s au plus (le plus long : 10,0 s) */
     return true;
   }
 

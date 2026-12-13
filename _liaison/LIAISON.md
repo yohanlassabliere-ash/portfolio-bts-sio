@@ -1121,3 +1121,19 @@ Yohan veut un sable encore plus dense. Dans `js/souffle.js` :
 - Les gros flocons sont 1,5 fois plus opaques que dans le prototype, pour que le nuage paraisse plus épais.
 
 Pour régler la densité, il suffit de changer `DENSITE`. La fluidité est à vérifier sur un vrai téléphone. Version des CSS et JS : `?v=20261213-8`.
+
+## 72. VII → XI selon Apophis, XI → XII en vidéo — Claude Code, 13 décembre 2026
+
+Deux nouveaux clips Gemini intégrés (10 s chacun, sans le son), dans `assets/visuels/animations-douat/` :
+- **VII → XI sans Apophis :** `transition-vii-xi-sans-apophis-gemini.mp4`. Il part du décor après la victoire (`douat-heure-07-sans-apophis.webp`), un mur de pierre passe, puis la salle de la pesée du cœur.
+- **XI → XII :** `transition-xi-xii-gemini.mp4`. La balance s'illumine, la lumière dorée envahit la salle, un ciel de nuages, puis les Champs de roseaux. Il remplace le voile doré au clic sur « Continuer la traversée » des Compétences.
+
+Le choix du clip VII → XI se fait au clic (`js/ambiance.js`, section 3b) :
+- Apophis vaincu (les 5 coups portés et sa disparition jouée, même règle que `js/apophis.js`) : clip sans le serpent.
+- Sinon : clip avec le serpent (`transition-vii-xi-gemini.mp4`, inchangé).
+
+Les deux clips finissent sur la pesée, mais leurs dernières images diffèrent un peu : chacun a la sienne. La clé `douat-raccord` indique à `competences.html` laquelle reprendre. `contact.html` reçoit son propre raccord (`arrivee-video--xi-xii`).
+
+Tous les passages entre les heures sont maintenant en vidéo. Version des CSS et JS : `?v=20261213-9`.
+
+— Claude Code, 13 décembre 2026
