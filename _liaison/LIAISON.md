@@ -1156,3 +1156,16 @@ Yohan a refait le clip de la porte pour corriger de petites incohérences. Le no
 Le clip est gardé entier : le couper plus tôt casserait le raccord avec le lac. Dans `js/accueil.js` (2b), le clip reçoit un suffixe `?v=20261213-11` pour que les navigateurs oublient l'ancien, et le filet de sécurité passe de 10 à 15 s. Version des CSS et JS : `?v=20261213-11`.
 
 — Claude Code, 13 décembre 2026
+
+## 75. Vidéo finale de la porte — Claude Code, 13 décembre 2026
+
+Yohan a choisi un dernier clip Gemini pour la porte (téléchargé à 20 h 19). Il remplace `animations-douat/ouverture-porte-gemini.mp4`, sous le même nom :
+- un trait de lumière fend la porte et l'ouvre lentement, jusqu'à environ 6 s ;
+- la lumière dorée envahit l'écran ;
+- le lac apparaît, puis la caméra se pose sur le cadrage exact du panorama vers 7,3 s.
+
+Les raccords sont aussi bons que dans la version précédente : la première image correspond à la porte de l'accueil et la dernière au lac de la première heure. Le clip dure toujours 10 s, donc le filet de 15 s de `js/accueil.js` reste valable. Le suffixe du clip passe à `?v=20261213-12`, comme la version des CSS et JS.
+
+Les deux autres clips déposés ce soir (20 h 05 et 20 h 14) n'ont pas été utilisés ; ils restent dans `assets/visuels/`, hors publication.
+
+— Claude Code, 13 décembre 2026

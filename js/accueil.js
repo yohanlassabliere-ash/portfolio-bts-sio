@@ -79,16 +79,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ----- 2b. LA VIDÉO DE LA PORTE (clip Gemini, 2026-12-13) -----
      assets/visuels/animations-douat/ouverture-porte-gemini.mp4 : 10 s, muet.
-     Nouvelle version (2026-12-13, refaite par Yohan pour corriger de petites incohérences) :
-     la porte reste fermée 1,4 s, la lumière l'ouvre jusqu'à 4,2 s, puis la caméra s'approche
-     lentement du lac jusqu'au cadrage exact du panorama (dernière image ≈ douat-heure-01-variante-b.webp).
+     Version finale (2026-12-13, 20 h 19, choisie par Yohan) : un trait de lumière fend la porte
+     et l'ouvre lentement (0 à 6 s), la lumière dorée envahit l'écran, puis le lac apparaît et la
+     caméra se pose sur le cadrage exact du panorama vers 7,3 s (dernière image ≈ douat-heure-01-variante-b.webp).
      Le clip est gardé entier : le couper plus tôt casserait ce raccord.
      Sa 1re image est la porte fermée (même image que porte-gros-plan.png), sa dernière
      le lac de la Ire heure (même image que le panorama) : la porte s'ouvre sans saut.
      Elle est téléchargée dès l'arrivée, pendant que le visiteur lit le nom sur la porte.
      Si elle manque ou ne démarre pas, l'ancienne ouverture en CSS (section 4b) prend le relais. */
   // ?v=… : le clip a changé sous le même nom ; ce suffixe oblige le navigateur à oublier l'ancien
-  var SRC_VIDEO = 'assets/visuels/animations-douat/ouverture-porte-gemini.mp4?v=20261213-11';
+  var SRC_VIDEO = 'assets/visuels/animations-douat/ouverture-porte-gemini.mp4?v=20261213-12';
   var T_FONDU_VIDEO = 900;   // fondu de la dernière image vers le vrai panorama (css/accueil.css 6g)
   var video = null;
   if (!reduit) {
