@@ -757,6 +757,25 @@ html.accomplissement-ouvert .accomplissement {
   transition: transform 2.6s cubic-bezier(0.55, 0, 0.75, 0.4), opacity 0.8s ease;
 }
 .lumiere-solaire.est-visible { opacity: 1; transform: translate(-50%, -50%) scale(5.5); }
+/* Rayons du halo (2026-12-17) : même éclat à rayons que dans la vidéo de la porte (accueil), refait
+   en CSS pour « achever la traversée » comme on l'a commencée. Deux séries de rayons de largeurs
+   différentes (rayons irréguliers), fondues vers le bord, qui tournent lentement avec l'agrandissement.
+   Pour les rendre plus ou moins marqués : changer les 0.4 / 0.26 (opacité) ; le flou est la ligne blur. */
+.lumiere-solaire::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(from 3deg, rgba(255, 244, 210, 0.4) 0deg 1.4deg, transparent 1.6deg 13deg),
+    repeating-conic-gradient(from 9deg, rgba(255, 226, 150, 0.26) 0deg 3deg, transparent 3deg 23deg);
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 8%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+          mask-image: radial-gradient(circle closest-side, #000 8%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+  filter: blur(4px);            /* rayons doux, comme une lumière et non un dessin */
+  transform: rotate(0deg);
+  transition: transform 2.6s ease-out;
+}
+.lumiere-solaire.est-visible::before { transform: rotate(24deg); }
 /* Mouvement réduit : ni voile ni effacement (navigation directe), ni animation d'ambiance */
 @media (prefers-reduced-motion: reduce) {
   .traversee-voile, .traversee-video, .ambiance-zone, .ambiance-toile { display: none; }
