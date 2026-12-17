@@ -40,7 +40,7 @@
        Préchargée pour s'afficher dès le premier écran ; Georgia en repli. -->
   <link rel="preload" href="assets/polices/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/polices.css?v=20261213-14">
-  <link rel="stylesheet" href="css/immersion.css?v=20261217-3">
+  <link rel="stylesheet" href="css/immersion.css?v=20261217-4">
   <link rel="stylesheet" href="css/menu.css?v=20261213-14">
   <script src="js/menu.js?v=20261213-14" defer></script>
   <!-- Souffle de sable sur les textes (js/souffle.js) et ambiances animées + transitions entre les heures (js/ambiance.js) -->
@@ -48,13 +48,14 @@
   <script src="js/ambiance.js?v=20261217-3" defer></script>
   <!-- Note que le visiteur vient d'une autre étape : à son entrée dans la VIIe heure, Apophis sera intact (js/apophis.js) -->
   <script src="js/apophis.js?v=20261217-3" defer></script>
+  <script src="js/veille.js?v=20261217-4" defer></script>
 </head>
 
 
 <!-- ===== CORPS DE LA PAGE : tout ce que le visiteur voit =====
      "immersif fond-sokar" : la IVe heure, le domaine de Sokar, couvre tout l'écran, derrière le contenu.
      "page-domaine" : disposition commune des pages de domaine (texte en colonne à gauche). -->
-<body class="page-domaine immersif fond-sokar">
+<body class="page-domaine immersif fond-sokar page-veille">
 
   <!-- ===== 2. HEADER : titre principal et menu ===== -->
   <header>
@@ -88,46 +89,97 @@
        Mise en forme : css/immersion.css, section 4c. -->
   <main>
 
-    <!-- *** A. INTRODUCTION + ACCÈS DIRECT AUX DEUX SUJETS (brief du 17/12/2026) *** -->
+    <!-- *** A. INTRODUCTION + ACCÈS DIRECT AUX DEUX SUJETS (consignes du 17/12/2026, version 2) *** -->
     <section>
       <p class="rubrique__surtitre">Introduction</p>
       <h2>Anticiper pour mieux se protéger</h2>
-      <p>Dans un environnement informatique en constante évolution, la veille technologique permet d'anticiper les nouvelles menaces et d'adapter les mécanismes de protection des systèmes d'information. Ma veille s'articule autour de deux thématiques liées à la cybersécurité.</p>
+      <p>Dans un environnement informatique en constante évolution, la veille technologique permet d'anticiper les nouvelles menaces et d'adapter les mécanismes de protection des systèmes d'information. Ma veille s'articule autour de deux thématiques : la cybersécurité et l'intelligence artificielle.</p>
       <ul class="veille__acces">
-        <li><a href="#sujet-logiciels-malveillants">Évolution des logiciels malveillants</a></li>
-        <li><a href="#sujet-ia-cybersecurite">IA générative et cybersécurité</a></li>
+        <li><a href="#cybersecurite">Cybersécurité</a></li>
+        <li><a href="#intelligence-artificielle">Intelligence artificielle</a></li>
       </ul>
-      <p class="veille__etat">Veille commencée le 12 décembre 2026, synthèses actualisées le 17 décembre 2026. Je les relirai et les approfondirai.</p>
+      <p class="veille__etat">Veille commencée le 12 décembre 2026, sujets renouvelés le 17 décembre 2026.</p>
     </section>
 
-    <!-- *** B. SUJET 01 : L'ÉVOLUTION DES LOGICIELS MALVEILLANTS ***
-         Source primaire : article d'ESET du 8 juillet 2026 (Jiří Kropáč). Phrase de synthèse, source datée et application SISR en évidence. -->
-    <section class="sujet" id="sujet-logiciels-malveillants">
-      <p class="rubrique__surtitre">Sujet 01</p>
-      <h2>L'évolution des logiciels malveillants</h2>
-      <p class="sujet__phrase">Les attaquants font évoluer des techniques connues (faux messages d'erreur, QR codes piégés) et cherchent à rendre les protections du poste inopérantes avant de poursuivre leur attaque.</p>
-      <p class="sujet__source">Source : ESET Research, <a href="https://www.eset.com/blog/en/research/eset-threat-report-h1-2026/">ESET Threat Report H1 2026</a>, 8 juillet 2026 · <a href="https://web-assets.esetstatic.com/blog/en/papers/threat-reports/eset-threat-report-h12026.pdf">rapport complet</a>. Synthèse actualisée le 17 décembre 2026.</p>
-      <p class="sujet__sisr"><strong>Application SISR.</strong> Surveiller les arrêts inhabituels de l'agent de protection, limiter les privilèges sur les postes et tester la restauration des sauvegardes. Inclure les faux messages d'assistance et les QR codes dans la sensibilisation, avec un canal clair pour signaler un doute.</p>
+    <!-- *** B. SUJET 01 : CYBERSÉCURITÉ — RandReaper et l'évolution des cyberattaques ***
+         Le zoom d'actualité ouvre le sujet ; la chronologie complète est dans un dépliant (<details>, natif, sans JavaScript).
+         Le tableau est un vrai <table> : sur téléphone, le CSS (css/immersion.css, section 4e) empile chaque ligne avec ses libellés (data-label). -->
+    <section class="sujet" id="cybersecurite">
+      <p class="rubrique__surtitre">Sujet 01 · Cybersécurité</p>
+      <h2>RandReaper et l'évolution des cyberattaques</h2>
 
-      <h3>Le détail de l'article</h3>
-      <p>L'article de Jiří Kropáč présente les observations d'ESET Research au premier semestre 2026. Le rapport s'appuie sur les détections remontées par les produits ESET et sur le travail de ses équipes de recherche. Les tendances éclairent ce que cet éditeur observe sur son périmètre.</p>
-      <p>Les techniques existantes évoluent avec les usages. Les détections de <strong>ClickFix</strong>, une forme d'ingénierie sociale qui s'appuie sur de faux messages d'erreur, ont plus que doublé par rapport au semestre précédent dans la télémétrie ESET. Le rapport relève aussi un niveau record d'hameçonnage par QR code dans ses observations. Le QR code masque l'adresse à l'œil nu et déplace souvent la consultation du lien vers le téléphone, où l'utilisateur doit encore pouvoir identifier la destination.</p>
-      <p>Pour les <strong>rançongiciels</strong>, ESET souligne que des groupes cherchent à rendre les protections du poste inopérantes avant de poursuivre leur attaque. L'équipe a documenté plus de cent outils de ce type observés en circulation. Le rapport mentionne également <strong>PromptSpy</strong>, un cas Android où l'IA générative intervient pendant l'exécution du logiciel malveillant. C'est un exemple d'adaptation à différents appareils, présenté par ESET comme encore rare.</p>
+      <!-- Zoom d'actualité : l'attaque de mars 2026 et l'analyse du 16 décembre sont distinguées -->
+      <div class="zoom">
+        <h3>Zoom d'actualité · RandReaper</h3>
+        <p class="zoom__dates"><span><strong>Mars 2026</strong> · l'attaque</span><span><strong>16 décembre 2026</strong> · l'analyse d'ESET</span></p>
+        <p><strong>Ce qui s'est passé.</strong> Dans son analyse du 16 décembre 2026, ESET revient sur une attaque de mars visant une entreprise israélienne. Le logiciel malveillant, conçu pour effacer des disques avant le chargement de Windows, pouvait présenter l’effacement comme une opération de maintenance à l’écran. ESET explique que les conditions exactes de son exécution restent incertaines. <a href="https://www.eset.com/blog/en/research/randreaper-uefi-wiper-targets-israeli-company/" rel="noopener">Analyse d’ESET</a></p>
+        <p class="sujet__phrase"><strong>La question à défendre à l'oral.</strong> « Si Windows ne démarre plus et que je suspecte une attaque, sur quoi puis-je m’appuyer pour constater les dommages et reconstruire le poste ? » Cette question relie l’actualité à trois responsabilités SISR : vérifier l’intégrité du démarrage, identifier un environnement de récupération de confiance et tester la restauration des données.</p>
+      </div>
+
+      <!-- Chronologie complète, repliée -->
+      <details class="chronologie" id="chronologie">
+        <summary>Explorer 40 ans de cyberattaques</summary>
+        <div class="chronologie__corps">
+          <p class="chronologie__raccourcis">Dans ce dépliant : <a href="#chronologie-tableau">le tableau</a> · <a href="#chronologie-analyse">ce que montre la chronologie</a></p>
+          <h4>Quarante ans de cyberattaques</h4>
+          <p class="chronologie__question">Comment l’évolution des systèmes informatiques a-t-elle changé les cibles des cyberattaques et leurs conséquences ?</p>
+          <p>Cette chronologie retient des incidents pour leur ampleur, leur apport technique ou leurs effets sur des services essentiels. Les dates correspondent à l’incident, à la première observation publique ou à la période indiquée dans la ligne. Chaque nom mène à une publication de référence. Derrière un même nom peuvent se trouver un logiciel malveillant, une campagne, un groupe ou une organisation victime. La colonne « Type » indique ce que désigne chaque entrée.</p>
+          <div class="chronologie__tableau" id="chronologie-tableau">
+<table class="chrono">
+<thead><tr><th scope="col">Date</th><th scope="col">Incident et source principale</th><th scope="col">Type</th><th scope="col">Pourquoi il marque une étape</th></tr></thead>
+<tbody>
+<tr><td data-label="Date">1986</td><td data-label="Incident et source principale"><a href="https://www.computinghistory.org.uk/det/6303/First%20PC%20virus%20is%20released%20with" rel="noopener">Brain · Centre for Computing History</a></td><td data-label="Type">Virus de démarrage</td><td data-label="Pourquoi il marque une étape">Ce virus des PC compatibles IBM circule sur disquettes et illustre la propagation par support physique.</td></tr>
+<tr><td data-label="Date">1988</td><td data-label="Incident et source principale"><a href="https://www.fbi.gov/history/cases-and-criminals/morris-worm" rel="noopener">Ver Morris · FBI</a></td><td data-label="Type">Ver réseau</td><td data-label="Pourquoi il marque une étape">Le programme se propage de machine en machine et perturbe une part importante de l’Internet de l’époque. La connectivité devient elle-même un vecteur de propagation.</td></tr>
+<tr><td data-label="Date">1989</td><td data-label="Incident et source principale"><a href="https://www.watchguard.com/wgrd-security-hub/ransomware-tracker/aids-trojan" rel="noopener">AIDS Trojan, dit PC Cyborg · WatchGuard</a></td><td data-label="Type">Rançongiciel précoce</td><td data-label="Pourquoi il marque une étape">Diffusé sur disquette, il rend des fichiers inaccessibles et réclame un paiement par courrier postal. Le principe de l’extorsion contre restitution de l’accès est déjà présent.</td></tr>
+<tr><td data-label="Date">1998</td><td data-label="Incident et source principale"><a href="https://nsarchive.gwu.edu/briefing-book/cyber-vault/2023-02-28/solar-sunrise-after-25-years-are-we-25-years-wiser" rel="noopener">Solar Sunrise · National Security Archive</a></td><td data-label="Type">Série d’intrusions</td><td data-label="Pourquoi il marque une étape">Des systèmes du département américain de la Défense sont compromis. Les archives de l’enquête montrent la difficulté de mesurer la portée d’un incident et d’identifier ses auteurs.</td></tr>
+<tr><td data-label="Date">1999</td><td data-label="Incident et source principale"><a href="https://www.fbi.gov/news/stories/melissa-virus-20th-anniversary-032519" rel="noopener">Melissa · FBI</a></td><td data-label="Type">Virus à macro</td><td data-label="Pourquoi il marque une étape">Un document Word piégé se propage via les carnets d’adresses Outlook et surcharge des systèmes de messagerie. Un outil de bureau ordinaire devient un moyen de diffusion massive.</td></tr>
+<tr><td data-label="Date">2000</td><td data-label="Incident et source principale"><a href="https://www.gao.gov/assets/t-aimd-00-171.pdf" rel="noopener">ILOVEYOU · GAO</a></td><td data-label="Type">Ver de messagerie</td><td data-label="Pourquoi il marque une étape">Le message attire l’ouverture d’une pièce jointe et se retransmet aux contacts. Le cas montre la combinaison d’un leurre crédible et d’une propagation automatisée.</td></tr>
+<tr><td data-label="Date">2000</td><td data-label="Incident et source principale"><a href="https://attack.mitre.org/campaigns/C0020/" rel="noopener">Maroochy Water Services · MITRE</a></td><td data-label="Type">Sabotage industriel</td><td data-label="Pourquoi il marque une étape">La manipulation du contrôle de stations de pompage provoque des rejets d’eaux usées en Australie. Une commande informatique a un effet physique direct.</td></tr>
+<tr><td data-label="Date">2003</td><td data-label="Incident et source principale"><a href="https://www.caida.org/catalog/papers/2003_sapphire2/sapphire/" rel="noopener">SQL Slammer · CAIDA</a></td><td data-label="Type">Ver réseau</td><td data-label="Pourquoi il marque une étape">Le ver vise des serveurs SQL et se propage en quelques minutes. Sa vitesse fait de l’application des correctifs avant l’incident un enjeu majeur.</td></tr>
+<tr><td data-label="Date">2007</td><td data-label="Incident et source principale"><a href="https://ccdcoe.org/library/publications/analysis-of-the-2007-cyber-attacks-against-estonia-from-the-information-warfare-perspective/" rel="noopener">Déni de service en Estonie · CCDCOE</a></td><td data-label="Type">Campagne de déni de service</td><td data-label="Pourquoi il marque une étape">Des sites publics, bancaires et médiatiques sont perturbés. L’incident met en lumière la dépendance d’un pays à la disponibilité de ses services en ligne.</td></tr>
+<tr><td data-label="Date">2008</td><td data-label="Incident et source principale"><a href="https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=Win32%2FConficker" rel="noopener">Conficker · Microsoft</a></td><td data-label="Type">Ver Windows</td><td data-label="Pourquoi il marque une étape">Conficker se diffuse notamment via des systèmes Windows non corrigés. Ses différents modes de propagation illustrent les limites d’une protection centrée sur la seule exposition à Internet.</td></tr>
+<tr><td data-label="Date">2010</td><td data-label="Incident et source principale"><a href="https://nsarchive2.gwu.edu/NSAEBB/NSAEBB424/docs/Cyber-044.pdf" rel="noopener">Stuxnet · dossier Symantec</a></td><td data-label="Type">Sabotage industriel</td><td data-label="Pourquoi il marque une étape">Le logiciel est conçu pour manipuler le fonctionnement d’automates industriels. Ce cas associé aux centrifugeuses iraniennes de Natanz marque la compréhension du sabotage ciblé par logiciel.</td></tr>
+<tr><td data-label="Date">2013</td><td data-label="Incident et source principale"><a href="https://www.everycrsreport.com/reports/R43496.html" rel="noopener">Fuite de données Target · Congressional Research Service</a></td><td data-label="Type">Intrusion et vol de données</td><td data-label="Pourquoi il marque une étape">Des données de paiement sont dérobées après une intrusion chez le distributeur américain. Le cas soulève la question du périmètre accordé aux accès des prestataires.</td></tr>
+<tr><td data-label="Date">2014</td><td data-label="Incident et source principale"><a href="https://www.fbi.gov/news/press-releases/update-on-sony-investigation" rel="noopener">Sony Pictures · FBI</a></td><td data-label="Type">Vol de données et sabotage</td><td data-label="Pourquoi il marque une étape">L’intrusion associe la diffusion de données internes à des dommages sur les systèmes. La gestion de crise doit couvrir à la fois la confidentialité et la remise en service.</td></tr>
+<tr><td data-label="Date">Avril 2015</td><td data-label="Incident et source principale"><a href="https://www.sgdsn.gouv.fr/publications/les-medias-victimes-de-cyber-sabotage" rel="noopener">TV5MONDE · SGDSN</a></td><td data-label="Type">Sabotage d’un média</td><td data-label="Pourquoi il marque une étape">La cyberattaque interrompt la diffusion de chaînes de télévision. Le système d’information fait partie de l’infrastructure nécessaire à l’activité du média.</td></tr>
+<tr><td data-label="Date">Décembre 2015</td><td data-label="Incident et source principale"><a href="https://www.sans.org/blog/confirmation-of-a-coordinated-attack-on-the-ukrainian-power-grid" rel="noopener">Réseau électrique ukrainien · SANS Institute</a></td><td data-label="Type">Sabotage industriel</td><td data-label="Pourquoi il marque une étape">Des opérateurs électriques subissent une attaque coordonnée suivie de coupures. La téléconduite et la capacité à reprendre la main localement deviennent des enjeux de continuité.</td></tr>
+<tr><td data-label="Date">2016</td><td data-label="Incident et source principale"><a href="https://blog.cloudflare.com/inside-mirai-the-infamous-iot-botnet-a-retrospective-analysis/" rel="noopener">Mirai et l’attaque contre Dyn · Cloudflare</a></td><td data-label="Type">Botnet IoT et déni de service</td><td data-label="Pourquoi il marque une étape">Des objets connectés compromis alimentent un réseau d’attaque. En perturbant le service DNS de Dyn, la campagne rend aussi des sites clients temporairement difficiles à atteindre.</td></tr>
+<tr><td data-label="Date">Mai 2017</td><td data-label="Incident et source principale"><a href="https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/" rel="noopener">WannaCry au NHS · National Audit Office</a></td><td data-label="Type">Rançongiciel à propagation de ver</td><td data-label="Pourquoi il marque une étape">L’épidémie internationale perturbe les soins au Royaume-Uni. Des rendez-vous sont annulés et des services doivent réorganiser leur activité.</td></tr>
+<tr><td data-label="Date">Juin 2017</td><td data-label="Incident et source principale"><a href="https://www.wired.com/story/notpetya-cyberattack-ukraine-russia-code-crashed-the-world/" rel="noopener">NotPetya · enquête de WIRED</a></td><td data-label="Type">Sabotage destructeur à apparence de rançongiciel</td><td data-label="Pourquoi il marque une étape">L’incident part d’un logiciel comptable utilisé en Ukraine et atteint des groupes internationaux comme Maersk. Il combine compromission d’un fournisseur, propagation entre systèmes et paralysie logistique.</td></tr>
+<tr><td data-label="Date">2017</td><td data-label="Incident et source principale"><a href="https://www.gao.gov/products/gao-18-559" rel="noopener">Fuite de données Equifax · GAO</a></td><td data-label="Type">Intrusion et vol de données</td><td data-label="Pourquoi il marque une étape">Le vol de données personnelles à très grande échelle illustre des conséquences qui persistent après la fermeture de l’accès initial.</td></tr>
+<tr><td data-label="Date">2020</td><td data-label="Incident et source principale"><a href="https://www.gao.gov/blog/solarwinds-cyberattack-demands-significant-federal-and-private-sector-response-infographic" rel="noopener">SolarWinds Orion · GAO</a></td><td data-label="Type">Compromission d’une chaîne logicielle</td><td data-label="Pourquoi il marque une étape">Des mises à jour du logiciel de supervision sont compromises. Les clients font entrer le composant malveillant par un canal prévu pour la maintenance.</td></tr>
+<tr><td data-label="Date">2021</td><td data-label="Incident et source principale"><a href="https://www.eia.gov/TodayinEnergy/detail.php?id=47917" rel="noopener">Colonial Pipeline · U.S. Energy Information Administration</a></td><td data-label="Type">Rançongiciel et arrêt opérationnel</td><td data-label="Pourquoi il marque une étape">L’entreprise suspend l’exploitation de son oléoduc après l’incident. Une crise informatique peut interrompre un service physique par décision de sécurité.</td></tr>
+<tr><td data-label="Date">2022</td><td data-label="Incident et source principale"><a href="https://www.viasat.com/perspectives/corporate/2022/ka-sat-network-cyber-attack-overview/" rel="noopener">Réseau satellitaire KA-SAT · Viasat</a></td><td data-label="Type">Sabotage de communications</td><td data-label="Pourquoi il marque une étape">Des modems perdent l’accès au service en Ukraine et ailleurs en Europe. Le cas montre comment une infrastructure de communication partagée étend les conséquences d’une attaque.</td></tr>
+<tr><td data-label="Date">2023</td><td data-label="Incident et source principale"><a href="https://cloud.google.com/blog/topics/threat-intelligence/zero-day-moveit-data-theft" rel="noopener">Campagne MOVEit Transfer · Mandiant</a></td><td data-label="Type">Exploitation d’un logiciel et vol de données</td><td data-label="Pourquoi il marque une étape">Une vulnérabilité d’un outil de transfert de fichiers est exploitée contre de nombreuses organisations. Le vol des fichiers suffit à créer un levier d’extorsion.</td></tr>
+<tr><td data-label="Date">Février 2024</td><td data-label="Incident et source principale"><a href="https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-frequently-asked-questions/index.html" rel="noopener">Change Healthcare · ministère américain de la Santé</a></td><td data-label="Type">Rançongiciel et fuite de données</td><td data-label="Pourquoi il marque une étape">L’attaque contre un intermédiaire de traitement des demandes de remboursement révèle la dépendance de nombreux acteurs de la santé à un même fournisseur.</td></tr>
+<tr><td data-label="Date">Février–mars 2024</td><td data-label="Incident et source principale"><a href="https://www.cnil.fr/fr/france-travail-la-cnil-enquete-sur-la-fuite-de-donnees-et-donne-des-conseils-pour-se-proteger" rel="noopener">France Travail · CNIL</a></td><td data-label="Type">Vol de données personnelles</td><td data-label="Pourquoi il marque une étape">L’exposition de données d’identité et de contact crée un risque d’usurpation et de messages frauduleux longtemps après l’incident.</td></tr>
+<tr><td data-label="Date">Août 2025</td><td data-label="Incident et source principale"><a href="https://cybermonitoringcentre.com/2025/10/22/cyber-monitoring-centre-statement-on-the-jaguar-land-rovercyber-incident-october-2025/" rel="noopener">Jaguar Land Rover · Cyber Monitoring Centre</a></td><td data-label="Type">Interruption d’activité après une intrusion</td><td data-label="Pourquoi il marque une étape">L’arrêt de la production pendant plusieurs semaines affecte les usines, les fournisseurs et les concessionnaires. Le coût dépend aussi du temps nécessaire pour relancer la filière.</td></tr>
+<tr><td data-label="Date">Décembre 2025</td><td data-label="Incident et source principale"><a href="https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/" rel="noopener">Secteur électrique polonais · CERT Polska</a></td><td data-label="Type">Tentatives de sabotage industriel</td><td data-label="Pourquoi il marque une étape">Des attaques perturbent les liaisons de téléconduite de parcs éoliens et solaires. Selon CERT Polska, ces parcs continuent à produire de l’électricité. Le cas distingue clairement perte de supervision et arrêt de production.</td></tr>
+<tr><td data-label="Date">Mars 2026 · analyse publiée le 16 décembre</td><td data-label="Incident et source principale"><a href="https://www.eset.com/blog/en/research/randreaper-uefi-wiper-targets-israeli-company/" rel="noopener">RandReaper · ESET Research</a></td><td data-label="Type">Logiciel d’effacement avant le démarrage de Windows</td><td data-label="Pourquoi il marque une étape">Un logiciel conçu pour effacer des disques avant le chargement de Windows est déployé sur plusieurs machines d’une entreprise israélienne. Le cas remet la chaîne de démarrage au centre de la défense des postes.</td></tr>
+</tbody>
+</table>
+          </div>
+          <h4 id="chronologie-analyse">Ce que montre la chronologie</h4>
+      <p><strong>Les modes de diffusion suivent les usages.</strong> Les disquettes font circuler Brain. Le réseau permet au ver Morris de se propager de machine en machine. Melissa et ILOVEYOU empruntent la messagerie et les carnets d’adresses. Bien plus tard, SolarWinds montre qu’un canal destiné à maintenir les systèmes à jour peut aussi transmettre un composant compromis. MOVEit illustre un autre risque lié aux fournisseurs : de nombreuses organisations utilisent le même produit exposé, qui concentre des données à forte valeur.</p>
+      <p><strong>Un incident peut se propager dans l’économie sans se propager à chaque ordinateur.</strong> En perturbant le DNS de Dyn, Mirai affecte l’accès à de nombreux sites. Chez Change Healthcare, l’interruption touche des acteurs qui dépendent d’un même intermédiaire. Chez Jaguar Land Rover, l’arrêt de la production se répercute sur les fournisseurs et les concessionnaires. Pour une équipe SISR, cela implique de cartographier les services dont dépend l’activité et de prévoir comment travailler pendant leur indisponibilité.</p>
+      <p><strong>Le sabotage et l’extorsion coexistent depuis longtemps.</strong> Le paiement réclamé par PC Cyborg date de 1989. Maroochy montre dès 2000 une conséquence physique. WannaCry rend des fichiers indisponibles, NotPetya provoque des destructions et MOVEit illustre l’extorsion par vol de données. Le premier enjeu lors d’un incident est de déterminer ce qui a été divulgué, détruit ou rendu inaccessible, puis de choisir la réponse adaptée.</p>
+      <p><strong>La protection commence parfois avant le système d’exploitation.</strong> Brain touchait déjà le démarrage du PC. RandReaper montre la persistance de cette surface d’attaque à l’ère de l’UEFI. Secure Boot sert à vérifier les composants autorisés à démarrer. Pour la reprise, une équipe IT doit aussi disposer d’un support de démarrage de confiance, de sauvegardes testées et d’une procédure pour remettre les postes en service.</p>
+        </div>
+      </details>
     </section>
 
-    <!-- *** C. SUJET 02 : L'IA GÉNÉRATIVE ET LA CYBERSÉCURITÉ ***
-         Source : rapport CERTFR-2026-CTI-001 (CERT-FR / ANSSI), publié le 4 février 2026. -->
-    <section class="sujet" id="sujet-ia-cybersecurite">
-      <p class="rubrique__surtitre">Sujet 02</p>
-      <h2>L'intelligence artificielle générative et la cybersécurité</h2>
-      <p class="sujet__phrase">L'IA aide à préparer une attaque sans la mener seule, et les systèmes d'IA sont eux-mêmes exposés : un assistant relié à des documents ou à des outils est une application du système d'information.</p>
-      <p class="sujet__source">Source : CERT-FR (ANSSI), <a href="https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-001/">rapport CERTFR-2026-CTI-001</a>, publié le 4 février 2026 · <a href="https://cyber.gouv.fr/actualites/synthese-de-la-menace-sur-lia-generative-face-aux-attaques-informatiques/">article de l'ANSSI</a>. Synthèse actualisée le 17 décembre 2026.</p>
-      <p class="sujet__sisr"><strong>Application SISR.</strong> Un assistant peut aider à reformuler un signalement ou à préparer une synthèse d'incident. En pratique, vérifier la synthèse à partir des alertes et journaux d'origine, limiter les accès de l'assistant à ses besoins et utiliser un service autorisé pour les données internes. Garder la validation humaine des actions qui affectent les systèmes.</p>
-
-      <h3>Le détail du rapport</h3>
-      <p>Le CERT-FR dresse un état des lieux des usages et des risques observés en 2025. Le rapport distingue les usages de l'IA au cours d'une attaque et les menaces qui visent les systèmes d'IA eux-mêmes.</p>
-      <p>Le rapport décrit une aide à la préparation d'une attaque. La génération de texte peut rendre un message trompeur plus crédible ou faciliter sa traduction. Elle peut aussi accélérer la collecte et l'organisation d'informations. Le gain dépend des compétences et des objectifs de l'attaquant. À la date du rapport, l'ANSSI indiquait n'avoir identifié aucun système capable de réaliser de manière autonome l'ensemble d'une attaque informatique. Ce constat est daté et ne permet pas de conclure sur les capacités futures.</p>
-      <p>Les <strong>systèmes d'IA</strong> sont aussi exposés. Le rapport examine le risque d'altérer leurs données, de compromettre un composant logiciel employé par le système ou d'obtenir des données sensibles auxquelles il a accès. Un assistant relié à des documents ou à des outils doit donc être traité comme une application du système d'information, avec des droits et des accès qui lui sont propres.</p>
+    <!-- *** C. SUJET 02 : INTELLIGENCE ARTIFICIELLE — Gemini Live Duplex 1 et l'assistance en direct ***
+         Source : Google DeepMind, 16 décembre 2026. Les deux exemples sont des usages À ÉVALUER, pas des résultats. -->
+    <section class="sujet" id="intelligence-artificielle">
+      <p class="rubrique__surtitre">Sujet 02 · Intelligence artificielle</p>
+      <h2>Gemini Live Duplex 1 et l'assistance en direct</h2>
+      <p>Le 16 décembre 2026, Google DeepMind a présenté Gemini Live 1 et Gemini Live Duplex 1. Le modèle Duplex traite des flux continus d’audio et de vidéo tout en parlant. Lors d’un partage d’écran, il peut continuer à suivre ce qui s’affiche pendant sa réponse. Google présente cette capacité comme un moyen de rendre les échanges plus naturels lorsqu’un utilisateur montre quelque chose et intervient pendant la conversation. Le modèle Duplex est principalement optimisé pour l’anglais. <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" rel="noopener">Annonce de Google DeepMind</a> · <a href="https://deepmind.google/models/model-cards/gemini-live-duplex-1/" rel="noopener">Fiche technique</a></p>
+      <h3>Exemple en support informatique</h3>
+      <p>L’utilisateur partage l’écran d’un poste qui ne voit plus une imprimante réseau. L’assistant suit les menus ouverts et suggère une vérification d’après ce qui est visible. Le technicien confirme l’état réel du réseau avec ses outils. On peut comparer ce parcours à un support classique en mesurant le temps jusqu’à la première vérification utile et le nombre de relances nécessaires.</p>
+      <h3>Exemple en formation</h3>
+      <p>Un équipier utilise une caisse de démonstration et demande de l’aide à l’étape où il bloque. L’assistant suit les manipulations et indique l’écran suivant. On peut évaluer le temps d’exécution et le nombre d’erreurs sur une tâche identique avec et sans aide en direct.</p>
+      <h3>À suivre</h3>
+      <p>La précision en français et la capacité à suivre une interface métier en direct. Présenter les deux exemples comme des usages à évaluer.</p>
     </section>
 
     <!-- *** D. MA DÉMARCHE : les quatre étapes prévues et les sources suivies ***
@@ -141,7 +193,7 @@
         <li>Analyser leurs conséquences techniques.</li>
         <li>En tirer des enseignements applicables au métier SISR.</li>
       </ol>
-      <p>Sources que je suis : CERT-FR, ANSSI, ESET Research, Google Threat Intelligence.</p>
+      <p>Sources que je suis : CERT-FR, ANSSI, ESET Research, Google DeepMind, Google Threat Intelligence.</p>
     </section>
 
     <!-- *** SUITE DE LA TRAVERSÉE (css/immersion.css, section 6) ***
