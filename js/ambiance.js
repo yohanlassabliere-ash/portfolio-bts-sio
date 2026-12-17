@@ -288,7 +288,7 @@
      Les deux clips finissent sur la salle de la pesée, mais leurs dernières images diffèrent un peu :
      chacun a donc la sienne, et la page des Compétences sait laquelle afficher grâce à la clé
      "douat-raccord" (lue par le petit script de son <head>). */
-  var APOPHIS_COUPS = ["enquete-soc", "glpi", "stay-shift", "nexi", "ashn"];   /* les 5 réalisations (js/apophis.js) */
+  var APOPHIS_COUPS = ["enquete-soc", "glpi", "stay-shift", "nexi", "radar"];   /* les 5 réalisations (js/apophis.js) */
   var CLE_RACCORD = "douat-raccord";
   function apophisVaincu() {
     try {

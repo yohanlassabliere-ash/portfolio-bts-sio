@@ -395,3 +395,26 @@ body.immersif footer { padding: 1rem clamp(1rem, 6vw, 6rem); font-size: 0.9rem; 
   .js .panorama__ligne, .porte.etape-lumiere .porte__lumiere,
   .porte.etape-fondu .porte__lumiere { transition: none !important; }
 }
+
+
+/* ===== 8c. MON ENTREPRISE ET MES MISSIONS (index.html #mon-entreprise, 2026-12-17) =====
+   Pierre sombre, liseré doré. Une lumière chaude parcourt le bas du bloc une seule fois quand il entre
+   à l'écran (js/entreprise.js ajoute .est-eclairee), puis se pose sur « Le Grand Feu ».
+   Mouvement réduit ou sans JavaScript : éclairage fixe, textes lisibles tout de suite. */
+.entreprise { position: relative; overflow: hidden; }
+.entreprise h3 { margin: 1.4rem 0 0.4rem; font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--or); font-weight: 400; }
+.entreprise__nom { margin: 1.8rem 0 0.4rem; text-align: center; font-size: clamp(1.6rem, 4vw, 2.2rem); letter-spacing: 0.06em; color: #faecd3; text-shadow: 0 0 18px rgba(240, 180, 80, 0.45); }
+.entreprise__sources { font-size: 0.9rem; opacity: 0.9; overflow-wrap: anywhere; }
+.entreprise::after {                       /* la lumière chaude, fixe par défaut */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; pointer-events: none; z-index: -1;
+  background: radial-gradient(ellipse at 50% 100%, rgba(240, 170, 70, 0.22), transparent 70%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .entreprise::after { background: radial-gradient(ellipse at 0% 100%, rgba(240, 170, 70, 0.3), transparent 60%); opacity: 0; }
+  .js .entreprise.est-eclairee::after { animation: entreprise-lumiere 3.6s ease-in-out both; }
+}
+@keyframes entreprise-lumiere {
+  0%   { opacity: 0; transform: translateX(-30%); }
+  50%  { opacity: 1; }
+  100% { opacity: 1; transform: translateX(0); background: radial-gradient(ellipse at 50% 100%, rgba(240, 170, 70, 0.22), transparent 70%); }
+}

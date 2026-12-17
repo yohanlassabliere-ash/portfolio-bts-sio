@@ -5,7 +5,7 @@
              sa tête recule, il s'affaiblit ; au dernier coup, il disparaît.
    AUTEUR  : Yohan Lassablière (code intégré avec Claude, 2026-12-12)
    LIÉ À   : realisations.html (décor, 5 fissures, liens a.projet)
-             les cinq fiches (data-blessure sur <body>) : "enquete-soc", "glpi", "stay-shift", "nexi", "ashn"
+             les cinq fiches (data-blessure sur <body>) : "enquete-soc", "glpi", "stay-shift", "nexi", "radar"
              css/immersion.css, section 7 (positions, éclat, dissipation)
              ressources de Work : assets/visuels/apophis/effets/README.md
 
@@ -64,7 +64,7 @@
      Image fixe : pas d'animation pendant la lecture. */
   var FISSURES = [
     ["enquete-soc", "blessure-enquete-soc-hd.png"], ["glpi", "blessure-enquete-soc-hd.png"],
-    ["stay-shift", "blessure-nexi-hd.png"], ["nexi", "blessure-nexi-hd.png"], ["ashn", "blessure-nexi-hd.png"]
+    ["stay-shift", "blessure-nexi-hd.png"], ["nexi", "blessure-nexi-hd.png"], ["radar", "blessure-nexi-hd.png"]
   ];
   if (fiche && document.body.classList.contains("fond-apophis")) {
     var scene = document.createElement("div");
@@ -100,7 +100,7 @@
     "realisation-glpi.html": "glpi",
     "realisation-stay-shift.html": "stay-shift",
     "realisation-nexi-infection.html": "nexi",
-    "realisation-ashn.html": "ashn"
+    "realisation-radar-evenements.html": "radar"
   };
 
   function coupsPortes() {

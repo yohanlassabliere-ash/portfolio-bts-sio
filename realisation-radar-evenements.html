@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<!--
+  ================================================================
+  PAGE : realisation-radar-evenements.html (fiche de réalisation)
+  CATÉGORIE : Projet en alternance · application interne et sécurité
+  CONTENU : brief « Intégration de Radar évènements » (consignes du 17 décembre 2026), texte ANONYMISÉ :
+            ni nom d'entreprise, ni captures de l'outil, ni rapports d'audit (dossier privé du candidat).
+  RÈGLE : rien d'inventé. Ce qui reste à faire ou à vérifier est dit sur la page.
+
+  STYLE : css/realisations.css (rubriques de fiche, section 6), css/immersion.css (décor, liens de traversée)
+
+  PLAN DE LA PAGE
+    1. head   : réglages invisibles pour le navigateur
+    2. header : titre principal et menu latéral
+    3. main   : étiquette de catégorie, puis les 7 rubriques
+                A. Contexte  B. Objectif  C. Démarche  D. Résultat
+                E. Compétences mobilisées  F. Preuves  G. Bilan
+    4. footer : copyright
+  ================================================================
+-->
+
+
+<!-- ===== 1. HEAD : réglages invisibles (titre de l'onglet, accents, mobile) ===== -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radar évènements</title>
+  <!-- Police du site : Cormorant Garamond, servie par le site (css/polices.css + assets/polices/), sans Google.
+       Préchargée pour s'afficher dès le premier écran ; Georgia en repli. -->
+  <link rel="preload" href="assets/polices/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/polices.css?v=20261213-14">
+  <link rel="stylesheet" href="css/realisations.css?v=20261217-3">
+  <link rel="stylesheet" href="css/immersion.css?v=20261217-3">
+  <link rel="stylesheet" href="css/menu.css?v=20261213-14">
+  <script src="js/menu.js?v=20261213-14" defer></script>
+  <!-- Souffle de sable sur les textes (js/souffle.js) et ambiances animées + transitions entre les heures (js/ambiance.js) -->
+  <script src="js/souffle.js?v=20261213-14" defer></script>
+  <script src="js/ambiance.js?v=20261217-3" defer></script>
+  <script src="js/apophis.js?v=20261217-3" defer></script>   <!-- porte le coup à Apophis (data-blessure sur <body>) -->
+  <script src="js/retour.js?v=20261213-14" defer></script>   <!-- « Retour aux compétences » si la fiche a été ouverte depuis les Compétences -->
+</head>
+
+
+<!-- ===== CORPS DE LA PAGE ===== -->
+<!-- VIIe heure (Apophis) en fond. data-blessure : ouvrir cette fiche porte un coup au serpent.
+     La fissure n'apparaît sur la liste que si une image de blessure porte le même nom dans
+     realisations.html (section 3) : à fournir par la session artistique (LIAISON). -->
+<body class="page-fiche immersif fond-apophis" data-blessure="radar">
+
+  <!-- ===== 2. HEADER : titre principal et menu ===== -->
+  <header>
+    <h1>Radar évènements</h1>
+
+    <!-- MENU : panneau latéral ouvrant (css/menu.css, js/menu.js), même bloc sur chaque page -->
+    <details class="menu">
+      <summary class="menu__declencheur"><span class="menu__icone" aria-hidden="true"></span>Menu</summary>
+      <nav class="menu__panneau" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="veille.html">Veille</a></li>
+          <li><a href="realisations.html">Réalisations</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </details>
+  </header>
+
+
+  <!-- ===== 3. MAIN : les 7 rubriques de la fiche ===== -->
+  <main class="fiche">
+
+    <!-- Lien de retour vers la liste des réalisations -->
+    <p class="retour"><a href="realisations.html">&larr; Retour à mes réalisations</a></p>
+
+    <!-- Étiquette (css/realisations.css, .fiche__categorie) -->
+    <p class="fiche__categorie">Projet en alternance · application interne et sécurité</p>
+
+    <!-- *** A. CONTEXTE *** -->
+    <section>
+      <h2>Contexte</h2>
+      <p>Les restaurants d'un réseau franchisé consultaient des sources dispersées pour repérer les événements locaux et suivre leurs démarches. Mon responsable a ouvert une demande pour réunir ces usages dans un outil interne. Il a formulé le besoin et validé les orientations. J'ai eu la liberté de choisir comment réaliser la solution.</p>
+    </section>
+
+    <!-- *** B. OBJECTIF *** -->
+    <section>
+      <h2>Objectif</h2>
+      <p>Regrouper le repérage des événements locaux et le suivi de la prospection dans un parcours commun, avec des accès adaptés au rôle de chacun.</p>
+    </section>
+
+    <!-- *** C. DÉMARCHE *** -->
+    <section>
+      <h2>Démarche</h2>
+      <p>J'ai piloté le projet de bout en bout. J'ai cadré la fusion de deux applications dans un parcours commun, défini les profils d'accès et les règles de confidentialité, rédigé les consignes, relu les résultats et demandé des corrections. J'ai présenté l'avancement à ma hiérarchie.</p>
+      <p>L'essentiel du code a été généré et appliqué par un assistant de développement par IA fourni par l'entreprise. La solution utilise une interface React, un serveur Node.js et une base SQLite.</p>
+    </section>
+
+    <!-- *** D. RÉSULTAT *** -->
+    <section>
+      <h2>Résultat</h2>
+      <p>La version fonctionnelle regroupe la consultation des événements, le suivi des démarches et une vue de pilotage pour le siège. Le serveur vérifie les droits de chaque utilisateur selon son périmètre. Une revue de sécurité interne a été documentée. La revue externe est prévue avant le déploiement.</p>
+    </section>
+
+    <!-- *** E. COMPÉTENCE *** -->
+    <section>
+      <h2>Compétence mobilisée</h2>
+      <p><strong>C4 — Travailler en mode projet.</strong> La demande initiale, le cadrage de la fusion, le suivi des vérifications et la présentation à mon responsable montrent ma contribution.</p>
+    </section>
+
+    <!-- *** F. PREUVES *** -->
+    <section>
+      <h2>Preuves</h2>
+      <p>Les justificatifs peuvent être présentés lors de l'oral, selon le périmètre autorisé par l'entreprise.</p>
+    </section>
+
+    <!-- *** G. BILAN *** -->
+    <section>
+      <h2>Bilan</h2>
+      <p>J'ai transformé un besoin métier en décisions de conception et en critères que je pouvais vérifier. Le contrôle des accès était un choix central pour un service destiné à plusieurs restaurants.</p>
+    </section>
+
+    <!-- *** SUITE DE LA TRAVERSÉE : retour à la liste uniquement. Pas de « Continuer » ici (choix de Yohan, 2026-12-12) :
+         le visiteur repasse par la liste, où il voit le coup porté et, après la dernière fiche, la disparition d'Apophis. *** -->
+    <nav class="traversee" aria-label="Suite de la traversée">
+      <a class="traversee__lien" href="realisations.html">Retour aux réalisations</a>
+    </nav>
+
+  </main>
+
+
+  <!-- ===== 4. FOOTER : pied de page ===== -->
+  <footer>
+    <p>&copy; 2026 - Yohan Lassablière</p>
+  </footer>
+
+</body>
+</html>

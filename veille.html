@@ -40,14 +40,14 @@
        Préchargée pour s'afficher dès le premier écran ; Georgia en repli. -->
   <link rel="preload" href="assets/polices/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/polices.css?v=20261213-14">
-  <link rel="stylesheet" href="css/immersion.css?v=20261217-1">
+  <link rel="stylesheet" href="css/immersion.css?v=20261217-3">
   <link rel="stylesheet" href="css/menu.css?v=20261213-14">
   <script src="js/menu.js?v=20261213-14" defer></script>
   <!-- Souffle de sable sur les textes (js/souffle.js) et ambiances animées + transitions entre les heures (js/ambiance.js) -->
   <script src="js/souffle.js?v=20261213-14" defer></script>
-  <script src="js/ambiance.js?v=20261213-14" defer></script>
+  <script src="js/ambiance.js?v=20261217-3" defer></script>
   <!-- Note que le visiteur vient d'une autre étape : à son entrée dans la VIIe heure, Apophis sera intact (js/apophis.js) -->
-  <script src="js/apophis.js?v=20261213-14" defer></script>
+  <script src="js/apophis.js?v=20261217-3" defer></script>
 </head>
 
 
@@ -88,39 +88,46 @@
        Mise en forme : css/immersion.css, section 4c. -->
   <main>
 
-    <!-- *** A. INTRODUCTION *** -->
+    <!-- *** A. INTRODUCTION + ACCÈS DIRECT AUX DEUX SUJETS (brief du 17/12/2026) *** -->
     <section>
       <p class="rubrique__surtitre">Introduction</p>
       <h2>Anticiper pour mieux se protéger</h2>
       <p>Dans un environnement informatique en constante évolution, la veille technologique permet d'anticiper les nouvelles menaces et d'adapter les mécanismes de protection des systèmes d'information. Ma veille s'articule autour de deux thématiques liées à la cybersécurité.</p>
-      <!-- État de la veille : honnêteté sur ce qui est fait et ce qui reste à faire -->
-      <p class="veille__etat">Veille commencée le 12 décembre 2026. Les synthèses ci-dessous sont une première lecture documentaire, que je relirai et approfondirai.</p>
+      <ul class="veille__acces">
+        <li><a href="#sujet-logiciels-malveillants">Évolution des logiciels malveillants</a></li>
+        <li><a href="#sujet-ia-cybersecurite">IA générative et cybersécurité</a></li>
+      </ul>
+      <p class="veille__etat">Veille commencée le 12 décembre 2026, synthèses actualisées le 17 décembre 2026. Je les relirai et les approfondirai.</p>
     </section>
 
-    <!-- *** B. SUJET 01 : L'ÉVOLUTION DES LOGICIELS MALVEILLANTS *** -->
-    <section class="sujet">
+    <!-- *** B. SUJET 01 : L'ÉVOLUTION DES LOGICIELS MALVEILLANTS ***
+         Source primaire : article d'ESET du 8 juillet 2026 (Jiří Kropáč). Phrase de synthèse, source datée et application SISR en évidence. -->
+    <section class="sujet" id="sujet-logiciels-malveillants">
       <p class="rubrique__surtitre">Sujet 01</p>
       <h2>L'évolution des logiciels malveillants</h2>
-      <p><strong>Problématique :</strong> comment les logiciels malveillants évoluent-ils pour contourner les protections informatiques ?</p>
-      <p><strong>Périmètre :</strong> ransomwares, virus, méthodes d'infection et contournement des protections.</p>
-      <h3>Ce que j'en retiens (première synthèse)</h3>
-      <p>Les attaquants adaptent leurs méthodes aux usages numériques et cherchent notamment à neutraliser les solutions de détection et de réponse aux incidents.</p>
-      <p><strong>Intérêt pour le métier SISR :</strong> la défense en profondeur, la supervision et la gestion des privilèges.</p>
-      <!-- Source + date : exigence du TP -->
-      <p class="sujet__source">Source : ESET Research, <a href="https://www.eset.com/blog/fr/recherche/dernieres-recherches/rapport-eset-sur-les-menaces-premier-semestre-2026">Rapport ESET sur les menaces, premier semestre 2026</a>, publié le 12 août 2026. Synthèse préparée le 12 décembre 2026.</p>
+      <p class="sujet__phrase">Les attaquants font évoluer des techniques connues (faux messages d'erreur, QR codes piégés) et cherchent à rendre les protections du poste inopérantes avant de poursuivre leur attaque.</p>
+      <p class="sujet__source">Source : ESET Research, <a href="https://www.eset.com/blog/en/research/eset-threat-report-h1-2026/">ESET Threat Report H1 2026</a>, 8 juillet 2026 · <a href="https://web-assets.esetstatic.com/blog/en/papers/threat-reports/eset-threat-report-h12026.pdf">rapport complet</a>. Synthèse actualisée le 17 décembre 2026.</p>
+      <p class="sujet__sisr"><strong>Application SISR.</strong> Surveiller les arrêts inhabituels de l'agent de protection, limiter les privilèges sur les postes et tester la restauration des sauvegardes. Inclure les faux messages d'assistance et les QR codes dans la sensibilisation, avec un canal clair pour signaler un doute.</p>
+
+      <h3>Le détail de l'article</h3>
+      <p>L'article de Jiří Kropáč présente les observations d'ESET Research au premier semestre 2026. Le rapport s'appuie sur les détections remontées par les produits ESET et sur le travail de ses équipes de recherche. Les tendances éclairent ce que cet éditeur observe sur son périmètre.</p>
+      <p>Les techniques existantes évoluent avec les usages. Les détections de <strong>ClickFix</strong>, une forme d'ingénierie sociale qui s'appuie sur de faux messages d'erreur, ont plus que doublé par rapport au semestre précédent dans la télémétrie ESET. Le rapport relève aussi un niveau record d'hameçonnage par QR code dans ses observations. Le QR code masque l'adresse à l'œil nu et déplace souvent la consultation du lien vers le téléphone, où l'utilisateur doit encore pouvoir identifier la destination.</p>
+      <p>Pour les <strong>rançongiciels</strong>, ESET souligne que des groupes cherchent à rendre les protections du poste inopérantes avant de poursuivre leur attaque. L'équipe a documenté plus de cent outils de ce type observés en circulation. Le rapport mentionne également <strong>PromptSpy</strong>, un cas Android où l'IA générative intervient pendant l'exécution du logiciel malveillant. C'est un exemple d'adaptation à différents appareils, présenté par ESET comme encore rare.</p>
     </section>
 
-    <!-- *** C. SUJET 02 : L'IA, MENACE ET REMPART ***
-         Prudence demandée par le brief : la détection par IA est un AXE À APPROFONDIR,
-         pas un résultat démontré par cette première source. -->
-    <section class="sujet">
+    <!-- *** C. SUJET 02 : L'IA GÉNÉRATIVE ET LA CYBERSÉCURITÉ ***
+         Source : rapport CERTFR-2026-CTI-001 (CERT-FR / ANSSI), publié le 4 février 2026. -->
+    <section class="sujet" id="sujet-ia-cybersecurite">
       <p class="rubrique__surtitre">Sujet 02</p>
-      <h2>L'intelligence artificielle : menace et rempart pour la cybersécurité</h2>
-      <p><strong>Problématique :</strong> comment l'IA transforme-t-elle les cybermenaces et les moyens de défense des systèmes d'information ?</p>
-      <h3>Ce que j'en retiens (première synthèse)</h3>
-      <p>L'IA générative peut faciliter certaines activités malveillantes, et son intégration dans les usages professionnels introduit de nouveaux risques.</p>
-      <p>L'analyse et la détection des menaces par l'IA forment un axe complémentaire, que je dois encore approfondir.</p>
-      <p class="sujet__source">Source : ANSSI (CERT-FR), <a href="https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-001/">L'intelligence artificielle générative face aux attaques informatiques</a>, rapport de référence CERTFR-2026-CTI-001, publié le 4 février 2026. Synthèse préparée le 12 décembre 2026.</p>
+      <h2>L'intelligence artificielle générative et la cybersécurité</h2>
+      <p class="sujet__phrase">L'IA aide à préparer une attaque sans la mener seule, et les systèmes d'IA sont eux-mêmes exposés : un assistant relié à des documents ou à des outils est une application du système d'information.</p>
+      <p class="sujet__source">Source : CERT-FR (ANSSI), <a href="https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-001/">rapport CERTFR-2026-CTI-001</a>, publié le 4 février 2026 · <a href="https://cyber.gouv.fr/actualites/synthese-de-la-menace-sur-lia-generative-face-aux-attaques-informatiques/">article de l'ANSSI</a>. Synthèse actualisée le 17 décembre 2026.</p>
+      <p class="sujet__sisr"><strong>Application SISR.</strong> Un assistant peut aider à reformuler un signalement ou à préparer une synthèse d'incident. En pratique, vérifier la synthèse à partir des alertes et journaux d'origine, limiter les accès de l'assistant à ses besoins et utiliser un service autorisé pour les données internes. Garder la validation humaine des actions qui affectent les systèmes.</p>
+
+      <h3>Le détail du rapport</h3>
+      <p>Le CERT-FR dresse un état des lieux des usages et des risques observés en 2025. Le rapport distingue les usages de l'IA au cours d'une attaque et les menaces qui visent les systèmes d'IA eux-mêmes.</p>
+      <p>Le rapport décrit une aide à la préparation d'une attaque. La génération de texte peut rendre un message trompeur plus crédible ou faciliter sa traduction. Elle peut aussi accélérer la collecte et l'organisation d'informations. Le gain dépend des compétences et des objectifs de l'attaquant. À la date du rapport, l'ANSSI indiquait n'avoir identifié aucun système capable de réaliser de manière autonome l'ensemble d'une attaque informatique. Ce constat est daté et ne permet pas de conclure sur les capacités futures.</p>
+      <p>Les <strong>systèmes d'IA</strong> sont aussi exposés. Le rapport examine le risque d'altérer leurs données, de compromettre un composant logiciel employé par le système ou d'obtenir des données sensibles auxquelles il a accès. Un assistant relié à des documents ou à des outils doit donc être traité comme une application du système d'information, avec des droits et des accès qui lui sont propres.</p>
     </section>
 
     <!-- *** D. MA DÉMARCHE : les quatre étapes prévues et les sources suivies ***

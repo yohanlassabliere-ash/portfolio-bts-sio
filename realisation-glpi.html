@@ -31,14 +31,14 @@
        Préchargée pour s'afficher dès le premier écran ; Georgia en repli. -->
   <link rel="preload" href="assets/polices/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/polices.css?v=20261213-14">
-  <link rel="stylesheet" href="css/realisations.css?v=20261213-14">
-  <link rel="stylesheet" href="css/immersion.css?v=20261217-1">
+  <link rel="stylesheet" href="css/realisations.css?v=20261217-3">
+  <link rel="stylesheet" href="css/immersion.css?v=20261217-3">
   <link rel="stylesheet" href="css/menu.css?v=20261213-14">
   <script src="js/menu.js?v=20261213-14" defer></script>
   <!-- Souffle de sable sur les textes (js/souffle.js) et ambiances animées + transitions entre les heures (js/ambiance.js) -->
   <script src="js/souffle.js?v=20261213-14" defer></script>
-  <script src="js/ambiance.js?v=20261213-14" defer></script>
-  <script src="js/apophis.js?v=20261213-14" defer></script>   <!-- porte le coup à Apophis (data-blessure sur <body>) -->
+  <script src="js/ambiance.js?v=20261217-3" defer></script>
+  <script src="js/apophis.js?v=20261217-3" defer></script>   <!-- porte le coup à Apophis (data-blessure sur <body>) -->
   <script src="js/retour.js?v=20261213-14" defer></script>   <!-- « Retour aux compétences » si la fiche a été ouverte depuis les Compétences -->
 </head>
 
@@ -133,6 +133,19 @@
         <li>L'instance GLPI de la maquette, avec ses entités, ses équipements et le ticket de test.</li>
         <li>Les captures d'écran et les journaux de GLPI et de GLPI Agent.</li>
       </ul>
+      <!-- figure + figcaption : chaque capture a sa légende (même présentation que la fiche Nexi) -->
+      <figure class="fiche__capture">
+        <img src="assets/visuels/preuves-portfolio/glpi-entites.webp" alt="Capture de GLPI : liste des entités, Entité racine, Restaurant 1, Restaurant 2, Restaurant 3 et Siège" width="756" height="534" loading="lazy">
+        <figcaption>Labo GLPI, 8 décembre 2026. L'arborescence du parc de test regroupe le siège et trois restaurants sous l'entité racine.</figcaption>
+      </figure>
+      <figure class="fiche__capture">
+        <img src="assets/visuels/preuves-portfolio/glpi-catalogue.webp" alt="Capture de GLPI : catalogue de services avec deux choix, Demander un service et Signaler un incident" width="1254" height="496" loading="lazy">
+        <figcaption>Labo GLPI, 8 décembre 2026. Le catalogue distingue la demande de service du signalement d'un incident.</figcaption>
+      </figure>
+      <figure class="fiche__capture">
+        <img src="assets/visuels/preuves-portfolio/glpi-ticket-test.webp" alt="Capture de GLPI : ligne du ticket de test, priorité haute, demandeur Manager 1, attribué au technicien SI" width="501" height="339" loading="lazy">
+        <figcaption>Labo GLPI, 8 décembre 2026. Le ticket de test est déclaré par le profil Manager 1 et attribué au technicien SI.</figcaption>
+      </figure>
     </section>
 
     <!-- *** G. BILAN *** -->

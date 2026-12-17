@@ -256,6 +256,13 @@ body.immersif main h3 { margin: 1.4rem 0 0.4rem; font-size: 1.1rem; color: #f0c0
 /* VEILLE : l'état de la veille (honnêteté : première lecture, à approfondir), en italique avec un filet d'or */
 .veille__etat { margin-top: 1.2rem; padding-left: 0.9rem; border-left: 2px solid rgba(240, 192, 96, 0.6); font-style: italic; opacity: 0.9; }
 /* Source et date d'un sujet : plus petite, séparée par un filet, le lien reste souligné */
+.veille__acces { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; list-style: none; padding: 0; margin: 1.2rem 0 0; }
+.veille__acces a { display: inline-flex; align-items: center; min-height: 44px; color: var(--or, #f0c060); text-underline-offset: 0.3em; }
+/* Phrase de synthèse d'un sujet : mise en évidence (grande, filet d'or) */
+.sujet__phrase { margin: 0.8rem 0; padding-left: 1rem; border-left: 3px solid #f0c060; font-size: 1.2em; font-style: italic; color: #faecd3; }
+/* Application en SISR : encadré discret */
+.sujet__sisr { margin-top: 1rem; padding: 0.7rem 0.9rem; border: 1px solid rgba(240, 192, 96, 0.35); background: rgba(240, 192, 96, 0.06); }
+.sujet h3 { margin-top: 1.6rem; }
 .sujet__source { margin-top: 1rem; padding-top: 0.6rem; border-top: 1px solid rgba(240, 192, 96, 0.35); font-size: 0.92rem; opacity: 0.9; }
 .sujet__source a { text-underline-offset: 0.2em; overflow-wrap: anywhere; }
 body.immersif main a:focus-visible { outline: 3px solid #f0c060; outline-offset: 3px; }
@@ -332,7 +339,7 @@ body.immersif main a:focus-visible { outline: 3px solid #f0c060; outline-offset:
      glpi        : centre (800 ; 445),    120 × 115,     −58°           (boucle haute, à gauche)
      stay-shift  : centre (1135 ; 220),   104 × 122,     miroir + 32°   (cou)
      nexi        : centre (790.5 ; 614.5), 177 × 207,    −22°           (anneau du bas, à gauche)
-     ashn        : centre (1320 ; 548),   105 × 123,     miroir − 12°   (anneau de droite ; abaissée, elle dépassait du corps) */
+     radar       : centre (1320 ; 548),   105 × 123,     miroir − 12°   (anneau de droite ; abaissée, elle dépassait du corps) */
 .blessure { position: absolute; z-index: 2; display: none; }   /* z-index 2 : au-dessus du voile */
 .blessure.est-infligee { display: block; }
 .blessure--enquete-soc {
@@ -355,7 +362,7 @@ body.immersif main a:focus-visible { outline: 3px solid #f0c060; outline-offset:
   width: calc(177 / 1672 * 100%); height: calc(207 / 941 * 100%);
   transform: rotate(-22deg);
 }
-.blessure--ashn {
+.blessure--radar {
   left: calc(1267.5 / 1672 * 100%); top: calc(486.5 / 941 * 100%);
   width: calc(105 / 1672 * 100%); height: calc(123 / 941 * 100%);
   transform: scaleX(-1) rotate(-12deg);

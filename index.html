@@ -30,16 +30,17 @@
        Préchargée pour s'afficher dès le premier écran ; Georgia en repli. -->
   <link rel="preload" href="assets/polices/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/polices.css?v=20261213-14">
-  <link rel="stylesheet" href="css/accueil.css?v=20261213-14">
-  <link rel="stylesheet" href="css/immersion.css?v=20261217-1">
+  <link rel="stylesheet" href="css/accueil.css?v=20261217-2">
+  <link rel="stylesheet" href="css/immersion.css?v=20261217-3">
   <link rel="stylesheet" href="css/menu.css?v=20261213-14">
   <script src="js/accueil.js?v=20261217-1"></script>
+  <script src="js/entreprise.js?v=20261217-2" defer></script>
   <script src="js/menu.js?v=20261213-14" defer></script>
   <!-- Souffle de sable sur les textes (js/souffle.js) et ambiances animées + transitions entre les heures (js/ambiance.js) -->
   <script src="js/souffle.js?v=20261213-14" defer></script>
-  <script src="js/ambiance.js?v=20261213-14" defer></script>
+  <script src="js/ambiance.js?v=20261217-3" defer></script>
   <!-- Note que le visiteur vient d'une autre étape : à son entrée dans la VIIe heure, Apophis sera intact (js/apophis.js) -->
-  <script src="js/apophis.js?v=20261213-14" defer></script>
+  <script src="js/apophis.js?v=20261217-3" defer></script>
 </head>
 
 
@@ -124,12 +125,39 @@
       <p class="rubrique__surtitre">01 — Mon identité</p>
       <h2>Qui suis-je ?</h2>
       <p class="identite__nom">Yohan Lassablière<span>Étudiant BTS SIO — SISR</span></p>
-      <p>En alternance au sein du service informatique d'une enseigne de restauration, je construis mon avenir professionnel autour des systèmes, des réseaux et de la cybersécurité.</p>
+      <p>En alternance au sein du service informatique d'une enseigne de restauration (<a href="#mon-entreprise">voir mon entreprise et mes missions</a>), je construis mon avenir professionnel autour des systèmes, des réseaux et de la cybersécurité.</p>
     </section>
 
-    <!-- *** 02. MON PARCOURS : frise chronologique légère, trait doré fin (pas de dates précises : brief) *** -->
+    <!-- *** 02. MON ENTREPRISE ET MES MISSIONS (brief « Présentation de l'entreprise dans À propos », 17/12/2026) ***
+         Ancre #mon-entreprise. Pierre sombre et accents dorés ; la lumière chaude du bas du bloc se joue une seule fois
+         à l'arrivée à l'écran (js/entreprise.js), éclairage fixe en mouvement réduit (css/accueil.css, section 8c). -->
+    <section id="mon-entreprise" class="entreprise">
+      <p class="rubrique__surtitre">02 — Mon entreprise</p>
+      <h2>Mon entreprise et mes missions</h2>
+
+      <h3>Les débuts à Terrenoire</h3>
+      <p>En 2010, deux associés ouvrent le premier PizzaCosy à Terrenoire, un quartier de Saint-Étienne. La pizzeria devient le point de départ d'un réseau de franchise qui compte aujourd'hui plus de 70 restaurants en France. L'expérience acquise en ouvrant des restaurants et en accompagnant les franchisés est à l'origine du Grand Feu.</p>
+
+      <h3>Les métiers du groupe</h3>
+      <p>Le Grand Feu développe des enseignes de restauration et fournit des produits aux professionnels. Sa cuisine centrale prépare des ingrédients et des produits cuisinés. Sa plateforme logistique organise leur distribution et l'approvisionnement des restaurants. Cette organisation permet de travailler sur la régularité des produits et les besoins des établissements au sein d'une même chaîne.</p>
+      <p>Le groupe développe aussi Square Pizza Club, une offre de pizzas destinée à des lieux comme les bars ou les salles de sport. Ses participations dans Piou! Piou!, spécialisé dans le poulet frit, et Greekia, consacré à la street-food grecque, illustrent son développement dans d'autres types de restauration.</p>
+
+      <h3>Mon rôle au service informatique</h3>
+      <p>J'effectue mon alternance au siège. J'interviens en support aux utilisateurs, notamment sur l'adressage IP et la configuration de tableaux de bord. Je participe aussi à la mise à jour du catalogue de caisse et à l'association des références dans l'outil de suivi des statistiques.</p>
+      <p>J'ai également piloté le <strong>Radar évènements</strong>, un outil interne qui aide les restaurants à repérer les événements locaux et à suivre leurs démarches de prospection.</p>
+
+      <p class="entreprise__nom">Le Grand Feu</p>
+      <p class="entreprise__sources">Sources :
+        <a href="https://www.pizzacosy.fr/wp-content/uploads/2026/04/Plaquette-2026.pdf#page=3">L'histoire de PizzaCosy</a> ·
+        <a href="https://www.legrandfeu.fr/actualites/le-grand-feu-de-la-pizzeria-au-groupe-alimentaire">Du restaurant au groupe alimentaire</a> ·
+        <a href="https://www.legrandfeu.fr/solution-business">Production et distribution</a> ·
+        <a href="https://www.legrandfeu.fr/marques">Marques</a> ·
+        <a href="https://www.legrandfeu.fr/participation">Participations</a></p>
+    </section>
+
+    <!-- *** 03. MON PARCOURS : frise chronologique légère, trait doré fin (pas de dates précises : brief) *** -->
     <section>
-      <p class="rubrique__surtitre">02 — Mon parcours</p>
+      <p class="rubrique__surtitre">03 — Mon parcours</p>
       <h2>Une nouvelle existence</h2>
       <ol class="frise">
         <li class="frise__etape">
@@ -150,7 +178,7 @@
 
     <!-- *** 03. MES UNIVERS : trois vignettes légères (illustrations originales facultatives, par Work) *** -->
     <section>
-      <p class="rubrique__surtitre">03 — Mes univers</p>
+      <p class="rubrique__surtitre">04 — Mes univers</p>
       <h2>Au-delà de l'informatique</h2>
       <ul class="vignettes">
         <li class="vignette">
@@ -170,7 +198,7 @@
 
     <!-- *** 04. MES AMBITIONS : trois symboles dorés, sans cadre. Axes d'intérêt, PAS des expertises acquises *** -->
     <section>
-      <p class="rubrique__surtitre">04 — Mes ambitions</p>
+      <p class="rubrique__surtitre">05 — Mes ambitions</p>
       <h2>Ma destination</h2>
       <p>Évoluer dans la cybersécurité et me spécialiser dans les tests d'intrusion.</p>
       <p class="symboles__intro">Mes axes d'intérêt :</p>
@@ -195,7 +223,7 @@
 
     <!-- *** 05. MON QUOTIDIEN : quatre axes courts, pictogrammes discrets (simples ornements dorés en attendant Work) *** -->
     <section>
-      <p class="rubrique__surtitre">05 — Mon quotidien</p>
+      <p class="rubrique__surtitre">06 — Mon quotidien</p>
       <h2>Au fil de la traversée</h2>
       <dl class="axes">
         <div class="axe"><img class="gravure" src="assets/visuels/gravures-minerales/accueil/apprendre.webp" alt="" width="52" height="52" loading="lazy" decoding="async"><dt>Apprendre</dt><dd>La formation BTS SIO.</dd></div>
@@ -209,7 +237,7 @@
          (<details> : marche sans JavaScript, pas seulement au survol). Logos : à venir avec Work.
          GLPI : découverte, PAS de déploiement professionnel (brief). *** -->
     <section>
-      <p class="rubrique__surtitre">06 — Mes outils</p>
+      <p class="rubrique__surtitre">07 — Mes outils</p>
       <h2>Les instruments de ma traversée</h2>
       <p class="outils__aide">Touchez ou sélectionnez un outil pour voir à quoi il me sert.</p>
       <ul class="outils">
